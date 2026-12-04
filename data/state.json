@@ -1,0 +1,257 @@
+{
+ "started": "2026-12-04T17:35:12Z",
+ "runs": 1,
+ "cohort": [
+  "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+  "0x45d26f28196d226497130c4bac709d808fed4029",
+  "0xd47587702a91731dc1089b5db0932cf820151a91",
+  "0x8e096995c3e4a3f0bc5b3ea1cba94de2aa4d70c9",
+  "0x7dacca323e44f168494c779bb5e7483c468ef410",
+  "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
+  "0xfc667adba8d4837586078f4fdcdc29804337ca06",
+  "0x856c35038594767646266bc7fd68dc26480e910d",
+  "0x939f95036d2e7b6d7419ec072bf9d967352204d2",
+  "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
+  "0xb695651daa495f59dd2725c6fe98322d8b51a92d",
+  "0x010461c14e146ac35fe42271bdc1134ee31c703a",
+  "0xe867fbdad3291530e41530301ecb77693850c78e",
+  "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
+  "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb",
+  "0x418aa6bf98a2b2bc93779f810330d88cde488888",
+  "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2",
+  "0xb0a55f13d22f66e6d495ac98113841b2326e9540",
+  "0x6859da14835424957a1e6b397d8026b1d9ff7e1e",
+  "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
+  "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
+  "0xe86b057f5eb764c9738d6b0d38170befd0723664",
+  "0x024294c53a69c1e6b39810b3fac87385752fffa1",
+  "0x8cc94dc843e1ea7a19805e0cca43001123512b6a",
+  "0x49e96e255ba418d08e66c35b588e2f2f3766e1d0",
+  "0x3fc56e944aa7b1594c85861b2d46a07f82a2c0c1",
+  "0x3dc908374e11623d8eb9f07dfc7a2e5e803a54b0",
+  "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
+  "0x7be1cba648ebe1ab8084244d23f28d68a86480d8",
+  "0x4ba3979955f52158c0e4e3378b18985475182ce2",
+  "0xbfc79c444c41a74516bf31237ebf586a231480b4",
+  "0x936cf4fb95c30ce83f658b5bbb247e4bb381bb0f",
+  "0x7a6d5fc57f6906f337c48fe2763c3a501304f79c",
+  "0xaeae3319f670f1f7aa18b42f9d5f3452f4ee69e6",
+  "0x519c721de735f7c9e6146d167852e60d60496a47",
+  "0xf818fa41af44a1b42ba7433f4ec472be40a2c268",
+  "0x5f94a51948d2376ad34a6fadfa2544e651b74b96",
+  "0x123dbca6a27005a3c4ce10cb66ee8ece8fc13bff",
+  "0xceec48581b3145a575508719f45da07dc57fa7ce",
+  "0x13d032655aca891fad353e19424d2a087eccfa8a",
+  "0xfb941d2344b72ea9101400392b818173772d0ddf",
+  "0xbe19541903f64af97bcf8436f4d15bf3a56b8bd1",
+  "0x015354106478dda69c4aae3c0cf801290b738052",
+  "0xb3e475368ed0fa0ad23c04de0423d48a0758806f",
+  "0x2025137a136bea7446deba681cbfc7cf1970840e",
+  "0xfeec88b13fc0be31695069f02bac18538a154e9c",
+  "0xba5d9cc840745aeeeeedac5712e32f13ab8ea352",
+  "0x4a96036fb1529561fa3eeeb2781fad2d4f25500e",
+  "0x6df99d59cdada18ade521e05edd5e6a2ec91b734",
+  "0x94dac1facdc4afd2614c3119447187b4143bc449",
+  "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d",
+  "0xfce053a5e461683454bf37ad66d20344c0e3f4c0",
+  "0x71dfc07de32c2ebf1c4801f4b1c9e40b76d4a23d",
+  "0xcf90cfecf74e631feea816d02e757c0c8e895c0e",
+  "0xaea8e3bd369217cc6e3e6abddf0da318fba8e59b",
+  "0x8ed318c5eefd8c9b15b6ee351734c8a350b2f23a",
+  "0xaeaab54bbf65bfd6efed7d2eb68372298e3c2416",
+  "0x5bc43f38c2ddcd85857f218674cd384f172c3b0c",
+  "0xeb3648865b1471996e5f65ae845f9eb9226b9a02",
+  "0xead5b7d86c681c036c59cd00a0390541061c69f2",
+  "0x005844b2ffb2e122cf4244be7dbcb4f84924907c",
+  "0x67fcc46ed2a63971697dad2fc7bb0091fe89e51d",
+  "0x47f5a6397b79deaaca5c456503e7c1a49357b942",
+  "0xd487e26c62ed8c28ce3cc70b5791e501c2934982",
+  "0xd1dd6d99c5fb5d31ff52eacce5046c7158859e85",
+  "0x56cd86d6ef24a3f51ce6992b7f1db751b0a0276a",
+  "0xfb8c34145bdea190693325d0ab01e81120909b3f",
+  "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0",
+  "0x6e93ebc8302890ff1d1befd779d1db131ef30d4d",
+  "0xfb1898bb5955fdd11704e397104c6a0e0725eb17",
+  "0x089fe537f4b2af55fa990bc64ff4125800bba4f8",
+  "0xcac1f1c3e4599e044dc2a9d38a9b6ef1af1bdae8",
+  "0x888e000c78b8f1aada5b3c99f880794907b76d77",
+  "0xb0fbfefc6c325964d0ffc3f909bdda80b8421326",
+  "0xcf5343ba750a6e30afbb1dadda08bc78f8c8ee11",
+  "0xcd0673721a489b1cea0e2580fa304bcb6cca3186",
+  "0xd260b2216b735277da6771564a01c04856e78321",
+  "0x404ca2035b37bf2e83505134ebcf8d03babb5f03",
+  "0xd6e56265890b76413d1d527eb9b75e334c0c5b42",
+  "0xd9012a0c82242b04ee09e45e98b24903f982d975",
+  "0x6891ed9ee6a9d0649ffac2bcee814e6899a0e075",
+  "0xd2b2a8ab7a8c903501f4db4ee45c67522a4511ed",
+  "0xf62edeee17968d4c55d1c74936d2110333342f30",
+  "0x6910c590d8503a1f3ef5ea9b64a5d7c7f3b5feda",
+  "0x9aa589355bf745db9784c8ef3c646360f11b58af",
+  "0xdd97539fe9a912166f037d81dcf35b3f0ce5c610",
+  "0xdbd1bac81ad581c7198c9d155ca468f32a0c29dd",
+  "0xae6446c95cc4e455e9cf56f28757ab728d88e81e",
+  "0xa2ceebd0ff814499b471df714f5a7e720c2ad858",
+  "0xacb66d1996501bcc82a0e7819c9e041599f5efbd",
+  "0xdc67ed43d4e81dc9a315cd61f897df69f37a6734",
+  "0x8bcf7a888c66f635ac4a2caf42a8dd12a3b20b14",
+  "0x3440f23a87f1950e7a88cd248fd270e92d1132c5",
+  "0x369daedbefcb30b82154338c8fd613a70c60d251",
+  "0x2fcb6898d5a0623de19c3691904927685014c4d8",
+  "0xf220c9b7b4c0e5e785ebe4b40b17576ce24473e0",
+  "0xf605cd3adabbc3110bc3efb85ebe7be57590a527",
+  "0x325edd95bb016c36027ce3b9f7595af7094a9564",
+  "0x9dea4d13ac1c469b7fe9049d43835df1be143ec0",
+  "0xa20fb0c9e04063eec5be286e9269028d966646fa"
+ ],
+ "cohort_refreshed": "2026-12-04T17:35:12Z",
+ "cohort_size": 100,
+ "books": {
+  "smart_money": {
+   "cash": 10000.0,
+   "holdings": {},
+   "fees_paid": 0.0,
+   "peak": 10000.0,
+   "killed": false,
+   "trades": 0,
+   "note": ""
+  },
+  "perp_flow": {
+   "cash": 10000.0,
+   "holdings": {},
+   "fees_paid": 0.0,
+   "peak": 10000.0,
+   "killed": false,
+   "trades": 0,
+   "note": ""
+  },
+  "etf_flow": {
+   "cash": 10000.0,
+   "holdings": {},
+   "fees_paid": 0.0,
+   "peak": 10000.0,
+   "killed": false,
+   "trades": 0,
+   "note": ""
+  },
+  "combined": {
+   "cash": 10000.0,
+   "holdings": {},
+   "fees_paid": 0.0,
+   "peak": 10000.0,
+   "killed": false,
+   "trades": 0,
+   "note": ""
+  }
+ },
+ "bench": {
+  "btc_qty": 0.19785524909975863,
+  "ew_qty": {
+   "BTC": 0.017986840827250782,
+   "ETH": 0.5850382322484774,
+   "SOL": 14.104710550182444,
+   "XRP": 1147.4798473851804,
+   "DOGE": 16567.7846055459,
+   "ADA": 6673.696293429079,
+   "LINK": 109.45781167564586,
+   "AVAX": 152.1109192823407,
+   "LTC": 23.541210065279778,
+   "SUI": 1476.9957905619967,
+   "DOT": 1548.7068297971196
+  }
+ },
+ "oi_hist": {
+  "BTC": [
+   [
+    "2026-12-04T17:35:12Z",
+    45910.07352
+   ]
+  ],
+  "ETH": [
+   [
+    "2026-12-04T17:35:12Z",
+    814607.1631999998
+   ]
+  ],
+  "SOL": [
+   [
+    "2026-12-04T17:35:12Z",
+    4448106.92
+   ]
+  ],
+  "AVAX": [
+   [
+    "2026-12-04T17:35:12Z",
+    1777250.02
+   ]
+  ],
+  "LTC": [
+   [
+    "2026-12-04T17:35:12Z",
+    272617.3
+   ]
+  ],
+  "DOGE": [
+   [
+    "2026-12-04T17:35:12Z",
+    393544714.0
+   ]
+  ],
+  "SUI": [
+   [
+    "2026-12-04T17:35:12Z",
+    27652607.0
+   ]
+  ],
+  "LINK": [
+   [
+    "2026-12-04T17:35:12Z",
+    3368865.6
+   ]
+  ],
+  "XRP": [
+   [
+    "2026-12-04T17:35:12Z",
+    74749758.0
+   ]
+  ],
+  "DOT": [
+   [
+    "2026-12-04T17:35:12Z",
+    8237627.0
+   ]
+  ],
+  "ADA": [
+   [
+    "2026-12-04T17:35:12Z",
+    148605302.0
+   ]
+  ]
+ },
+ "shadow_ls": {
+  "equity": 9985.5,
+  "pos": {
+   "BTC": -1250.0,
+   "ETH": -1250.0,
+   "SOL": -1250.0,
+   "XRP": -1250.0,
+   "DOGE": -1250.0,
+   "LINK": -1250.0,
+   "LTC": -1250.0,
+   "DOT": -1250.0
+  },
+  "last_px": {
+   "BTC": 50542.0,
+   "ETH": 1553.9,
+   "SOL": 64.453,
+   "AVAX": 5.9765,
+   "LTC": 38.617,
+   "DOGE": 0.054871,
+   "SUI": 0.6155,
+   "LINK": 8.3054,
+   "XRP": 0.79225,
+   "DOT": 0.587,
+   "ADA": 0.13622
+  },
+  "fees": 14.499999999999998
+ }
+}

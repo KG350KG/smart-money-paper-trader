@@ -1,0 +1,705 @@
+{
+ "refreshed": "2026-12-04T17:35:12Z",
+ "traders": [
+  {
+   "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+   "account_value": 46513473.65077599,
+   "alltime_pnl": 192684352.390776,
+   "month_pnl": 34741201.723154,
+   "month_roi": 0.7822885115
+  },
+  {
+   "address": "0x45d26f28196d226497130c4bac709d808fed4029",
+   "account_value": 56270251.396181,
+   "alltime_pnl": 109898366.366181,
+   "month_pnl": 46553396.628862,
+   "month_roi": 1.4445639222
+  },
+  {
+   "address": "0xd47587702a91731dc1089b5db0932cf820151a91",
+   "account_value": 10855304.797714,
+   "alltime_pnl": 82976815.018066,
+   "month_pnl": 13754622.053635001,
+   "month_roi": 0.9236057235
+  },
+  {
+   "address": "0x8e096995c3e4a3f0bc5b3ea1cba94de2aa4d70c9",
+   "account_value": 6642917.459319,
+   "alltime_pnl": 63944810.199319,
+   "month_pnl": 4288763.083342,
+   "month_roi": 1.4489768491
+  },
+  {
+   "address": "0x7dacca323e44f168494c779bb5e7483c468ef410",
+   "account_value": 26808634.674264,
+   "alltime_pnl": 61935912.04426399,
+   "month_pnl": 2301306.362495,
+   "month_roi": 0.6311137167
+  },
+  {
+   "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
+   "account_value": 43858034.205323,
+   "alltime_pnl": 58827062.625323005,
+   "month_pnl": 8683785.587091,
+   "month_roi": 2.1067485657
+  },
+  {
+   "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
+   "account_value": 85828288.77453901,
+   "alltime_pnl": 52028423.304539,
+   "month_pnl": 11061021.013307,
+   "month_roi": 0.1181262549
+  },
+  {
+   "address": "0x856c35038594767646266bc7fd68dc26480e910d",
+   "account_value": 58305121.15346499,
+   "alltime_pnl": 50600144.04346499,
+   "month_pnl": 7246309.626764998,
+   "month_roi": 0.1406433843
+  },
+  {
+   "address": "0x939f95036d2e7b6d7419ec072bf9d967352204d2",
+   "account_value": 4306648.116614,
+   "alltime_pnl": 50037272.716614,
+   "month_pnl": 897256.903928,
+   "month_roi": 0.1126925872
+  },
+  {
+   "address": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
+   "account_value": 43871407.036073,
+   "alltime_pnl": 48644476.066073,
+   "month_pnl": 32163994.60922,
+   "month_roi": 0.764023072
+  },
+  {
+   "address": "0xb695651daa495f59dd2725c6fe98322d8b51a92d",
+   "account_value": 18150141.73862,
+   "alltime_pnl": 47368271.32491,
+   "month_pnl": 35401852.403041,
+   "month_roi": 1.0579874282
+  },
+  {
+   "address": "0x010461c14e146ac35fe42271bdc1134ee31c703a",
+   "account_value": 3186641.785253,
+   "alltime_pnl": 46168893.425253,
+   "month_pnl": 158899.066812,
+   "month_roi": 0.0524810334
+  },
+  {
+   "address": "0xe867fbdad3291530e41530301ecb77693850c78e",
+   "account_value": 68645597.213936,
+   "alltime_pnl": 45060189.623936,
+   "month_pnl": 34148.47,
+   "month_roi": 0.1835668437
+  },
+  {
+   "address": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
+   "account_value": 54086409.24792901,
+   "alltime_pnl": 43864985.72996,
+   "month_pnl": 41595125.29813701,
+   "month_roi": 0.9100779939
+  },
+  {
+   "address": "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb",
+   "account_value": 42832746.606682,
+   "alltime_pnl": 42395769.730000004,
+   "month_pnl": 23566712.245308,
+   "month_roi": 0.6279738249
+  },
+  {
+   "address": "0x418aa6bf98a2b2bc93779f810330d88cde488888",
+   "account_value": 2728435.271547,
+   "alltime_pnl": 41065563.029986,
+   "month_pnl": 4660487.606924,
+   "month_roi": 1.3938308522
+  },
+  {
+   "address": "0x218a65e21eddeece7a9df38c6bbdd89f692b7da2",
+   "account_value": 10566912.469755,
+   "alltime_pnl": 34716999.042844,
+   "month_pnl": 25685744.29326,
+   "month_roi": 2.1528377794
+  },
+  {
+   "address": "0xb0a55f13d22f66e6d495ac98113841b2326e9540",
+   "account_value": 30000000.0,
+   "alltime_pnl": 32825872.91,
+   "month_pnl": 2003115.964941,
+   "month_roi": 0.0667705285
+  },
+  {
+   "address": "0x6859da14835424957a1e6b397d8026b1d9ff7e1e",
+   "account_value": 8329005.216092001,
+   "alltime_pnl": 32692392.156092003,
+   "month_pnl": 8345546.785553,
+   "month_roi": 2.3116127252
+  },
+  {
+   "address": "0xca4903c207a0df58bf37d4bc8bbc5210726f53c8",
+   "account_value": 14138142.603966001,
+   "alltime_pnl": 29266719.723781,
+   "month_pnl": 21598318.760828,
+   "month_roi": 1.2062681496
+  },
+  {
+   "address": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
+   "account_value": 46544555.122026,
+   "alltime_pnl": 27308294.946233,
+   "month_pnl": 18058453.415048998,
+   "month_roi": 0.845277091
+  },
+  {
+   "address": "0xe86b057f5eb764c9738d6b0d38170befd0723664",
+   "account_value": 5110236.349543,
+   "alltime_pnl": 25973623.197847005,
+   "month_pnl": 1761902.8100230002,
+   "month_roi": 0.2994693002
+  },
+  {
+   "address": "0x024294c53a69c1e6b39810b3fac87385752fffa1",
+   "account_value": 27144992.97739,
+   "alltime_pnl": 25648451.405453,
+   "month_pnl": 15411418.221,
+   "month_roi": 0.7599841718
+  },
+  {
+   "address": "0x8cc94dc843e1ea7a19805e0cca43001123512b6a",
+   "account_value": 6780274.514161,
+   "alltime_pnl": 23399331.244161,
+   "month_pnl": 4858019.583677,
+   "month_roi": 0.7253627876
+  },
+  {
+   "address": "0x49e96e255ba418d08e66c35b588e2f2f3766e1d0",
+   "account_value": 32113797.169607002,
+   "alltime_pnl": 23394055.009607002,
+   "month_pnl": 9745150.542965,
+   "month_roi": 0.1802931396
+  },
+  {
+   "address": "0x3fc56e944aa7b1594c85861b2d46a07f82a2c0c1",
+   "account_value": 8129362.05183,
+   "alltime_pnl": 23160734.39183,
+   "month_pnl": 3670285.272121,
+   "month_roi": 2.1601707387
+  },
+  {
+   "address": "0x3dc908374e11623d8eb9f07dfc7a2e5e803a54b0",
+   "account_value": 32569808.338011,
+   "alltime_pnl": 23043959.738011,
+   "month_pnl": 17955204.183449,
+   "month_roi": 0.928721591
+  },
+  {
+   "address": "0x469e9a7f624b04c24f0e64edf8d8a277e6bf58a5",
+   "account_value": 12475115.765948,
+   "alltime_pnl": 22260972.895948,
+   "month_pnl": 5903440.775283,
+   "month_roi": 1.7670164617
+  },
+  {
+   "address": "0x7be1cba648ebe1ab8084244d23f28d68a86480d8",
+   "account_value": 14820674.730671998,
+   "alltime_pnl": 21511385.510672003,
+   "month_pnl": 15733.81,
+   "month_roi": 52.4460333333
+  },
+  {
+   "address": "0x4ba3979955f52158c0e4e3378b18985475182ce2",
+   "account_value": 24804357.767997,
+   "alltime_pnl": 19884133.250733003,
+   "month_pnl": 13589311.23157,
+   "month_roi": 1.9878719233
+  },
+  {
+   "address": "0xbfc79c444c41a74516bf31237ebf586a231480b4",
+   "account_value": 3977429.726508,
+   "alltime_pnl": 19264020.956508,
+   "month_pnl": 6163878.161639,
+   "month_roi": 1.8597695352
+  },
+  {
+   "address": "0x936cf4fb95c30ce83f658b5bbb247e4bb381bb0f",
+   "account_value": 5798646.868447,
+   "alltime_pnl": 18726647.248447,
+   "month_pnl": 3188644.159233,
+   "month_roi": 0.1174447913
+  },
+  {
+   "address": "0x7a6d5fc57f6906f337c48fe2763c3a501304f79c",
+   "account_value": 2556472.892625,
+   "alltime_pnl": 18293412.172625,
+   "month_pnl": 1767367.339159,
+   "month_roi": 0.5901757817
+  },
+  {
+   "address": "0xaeae3319f670f1f7aa18b42f9d5f3452f4ee69e6",
+   "account_value": 1000442.495532,
+   "alltime_pnl": 17523838.025532,
+   "month_pnl": 370597.083854,
+   "month_roi": 0.0450300352
+  },
+  {
+   "address": "0x519c721de735f7c9e6146d167852e60d60496a47",
+   "account_value": 24415018.197182,
+   "alltime_pnl": 17210971.907182,
+   "month_pnl": 2141775.586907,
+   "month_roi": 0.1804788879
+  },
+  {
+   "address": "0xf818fa41af44a1b42ba7433f4ec472be40a2c268",
+   "account_value": 43351914.825544,
+   "alltime_pnl": 16855165.625544,
+   "month_pnl": 10654545.972509999,
+   "month_roi": 0.3258533132
+  },
+  {
+   "address": "0x5f94a51948d2376ad34a6fadfa2544e651b74b96",
+   "account_value": 6890732.359907,
+   "alltime_pnl": 16168159.849907,
+   "month_pnl": 851517.798121,
+   "month_roi": 0.2146294922
+  },
+  {
+   "address": "0x123dbca6a27005a3c4ce10cb66ee8ece8fc13bff",
+   "account_value": 2085057.718446,
+   "alltime_pnl": 16133679.418446,
+   "month_pnl": 783000.093201,
+   "month_roi": 0.1686747074
+  },
+  {
+   "address": "0xceec48581b3145a575508719f45da07dc57fa7ce",
+   "account_value": 13586050.016422,
+   "alltime_pnl": 15685013.056422,
+   "month_pnl": 5957468.35,
+   "month_roi": 2.8401355597
+  },
+  {
+   "address": "0x13d032655aca891fad353e19424d2a087eccfa8a",
+   "account_value": 709560.609241,
+   "alltime_pnl": 15621534.109241,
+   "month_pnl": 5141.118394,
+   "month_roi": 2.2830743869
+  },
+  {
+   "address": "0xfb941d2344b72ea9101400392b818173772d0ddf",
+   "account_value": 2788532.670354,
+   "alltime_pnl": 15496013.600354,
+   "month_pnl": 3041014.550073,
+   "month_roi": 1.0335658067
+  },
+  {
+   "address": "0xbe19541903f64af97bcf8436f4d15bf3a56b8bd1",
+   "account_value": 14247850.410418,
+   "alltime_pnl": 14490790.210418,
+   "month_pnl": 4535504.077613,
+   "month_roi": 0.6847237653
+  },
+  {
+   "address": "0x015354106478dda69c4aae3c0cf801290b738052",
+   "account_value": 7540739.057833,
+   "alltime_pnl": 14480893.217833,
+   "month_pnl": 1672457.259404,
+   "month_roi": 0.2696759078
+  },
+  {
+   "address": "0xb3e475368ed0fa0ad23c04de0423d48a0758806f",
+   "account_value": 6291477.725234,
+   "alltime_pnl": 14392804.725233998,
+   "month_pnl": 1169567.929568,
+   "month_roi": 0.5671601989
+  },
+  {
+   "address": "0x2025137a136bea7446deba681cbfc7cf1970840e",
+   "account_value": 3678836.9148030006,
+   "alltime_pnl": 13869568.704803,
+   "month_pnl": 45529.187961,
+   "month_roi": 0.0078823144
+  },
+  {
+   "address": "0xfeec88b13fc0be31695069f02bac18538a154e9c",
+   "account_value": 333910.106794,
+   "alltime_pnl": 13256251.276794,
+   "month_pnl": 1295266.538068,
+   "month_roi": 2.2173260065
+  },
+  {
+   "address": "0xba5d9cc840745aeeeeedac5712e32f13ab8ea352",
+   "account_value": 5752720.877918,
+   "alltime_pnl": 13197215.987918,
+   "month_pnl": 12395684.110426,
+   "month_roi": 1.9104816091
+  },
+  {
+   "address": "0x4a96036fb1529561fa3eeeb2781fad2d4f25500e",
+   "account_value": 2636644.004665,
+   "alltime_pnl": 13175148.674665,
+   "month_pnl": 1561772.352373,
+   "month_roi": 2.1249745697
+  },
+  {
+   "address": "0x6df99d59cdada18ade521e05edd5e6a2ec91b734",
+   "account_value": 7094414.804021001,
+   "alltime_pnl": 12883240.311118,
+   "month_pnl": 8012293.3957,
+   "month_roi": 2.3894397996
+  },
+  {
+   "address": "0x94dac1facdc4afd2614c3119447187b4143bc449",
+   "account_value": 8605574.871292,
+   "alltime_pnl": 12833513.541292,
+   "month_pnl": 54303.822979,
+   "month_roi": 0.0284568653
+  },
+  {
+   "address": "0x8bae3527e5a33fa0cf184f37bc112d071463ab6d",
+   "account_value": 3199131.285228,
+   "alltime_pnl": 12785544.36,
+   "month_pnl": 285380.072743,
+   "month_roi": 0.6372526306
+  },
+  {
+   "address": "0xfce053a5e461683454bf37ad66d20344c0e3f4c0",
+   "account_value": 5404989.426888,
+   "alltime_pnl": 12547129.476462,
+   "month_pnl": 2959426.805702,
+   "month_roi": 4.6165707121
+  },
+  {
+   "address": "0x71dfc07de32c2ebf1c4801f4b1c9e40b76d4a23d",
+   "account_value": 3296866.085848,
+   "alltime_pnl": 12004155.025848,
+   "month_pnl": 825998.143875,
+   "month_roi": 0.9500068096
+  },
+  {
+   "address": "0xcf90cfecf74e631feea816d02e757c0c8e895c0e",
+   "account_value": 11525073.898373,
+   "alltime_pnl": 11577531.121274,
+   "month_pnl": 8525073.121429,
+   "month_roi": 2.8416903045
+  },
+  {
+   "address": "0xaea8e3bd369217cc6e3e6abddf0da318fba8e59b",
+   "account_value": 1874577.998181,
+   "alltime_pnl": 10275133.179717,
+   "month_pnl": 2021305.773063,
+   "month_roi": 4.6475380055
+  },
+  {
+   "address": "0x8ed318c5eefd8c9b15b6ee351734c8a350b2f23a",
+   "account_value": 1683755.096679,
+   "alltime_pnl": 10065752.122176,
+   "month_pnl": 1012833.892596,
+   "month_roi": 0.1728687519
+  },
+  {
+   "address": "0xaeaab54bbf65bfd6efed7d2eb68372298e3c2416",
+   "account_value": 14570598.503591,
+   "alltime_pnl": 10055927.093591,
+   "month_pnl": 2362207.676129,
+   "month_roi": 0.1062220596
+  },
+  {
+   "address": "0x5bc43f38c2ddcd85857f218674cd384f172c3b0c",
+   "account_value": 2832025.946033,
+   "alltime_pnl": 9872174.347089,
+   "month_pnl": 1575762.525498,
+   "month_roi": 0.2785871888
+  },
+  {
+   "address": "0xeb3648865b1471996e5f65ae845f9eb9226b9a02",
+   "account_value": 5963967.87234,
+   "alltime_pnl": 9672065.63234,
+   "month_pnl": 8753.95,
+   "month_roi": 0.0224687917
+  },
+  {
+   "address": "0xead5b7d86c681c036c59cd00a0390541061c69f2",
+   "account_value": 7598415.390792,
+   "alltime_pnl": 9567492.280792,
+   "month_pnl": 561937.38789,
+   "month_roi": 0.1758118407
+  },
+  {
+   "address": "0x005844b2ffb2e122cf4244be7dbcb4f84924907c",
+   "account_value": 5235381.319063,
+   "alltime_pnl": 9559514.559062999,
+   "month_pnl": 945859.869951,
+   "month_roi": 2.2121754799
+  },
+  {
+   "address": "0x67fcc46ed2a63971697dad2fc7bb0091fe89e51d",
+   "account_value": 2928047.946475,
+   "alltime_pnl": 9316187.776475,
+   "month_pnl": 1029842.026497,
+   "month_roi": 0.2396091505
+  },
+  {
+   "address": "0x47f5a6397b79deaaca5c456503e7c1a49357b942",
+   "account_value": 2384719.481058,
+   "alltime_pnl": 9132106.201058,
+   "month_pnl": 2984888.176011,
+   "month_roi": 0.9643890575
+  },
+  {
+   "address": "0xd487e26c62ed8c28ce3cc70b5791e501c2934982",
+   "account_value": 1513004.265502,
+   "alltime_pnl": 9112253.885502,
+   "month_pnl": 55150.439779,
+   "month_roi": 0.1150051556
+  },
+  {
+   "address": "0xd1dd6d99c5fb5d31ff52eacce5046c7158859e85",
+   "account_value": 11749195.345224999,
+   "alltime_pnl": 8967786.165225,
+   "month_pnl": 4138973.771169,
+   "month_roi": 0.5694695652
+  },
+  {
+   "address": "0x56cd86d6ef24a3f51ce6992b7f1db751b0a0276a",
+   "account_value": 1760476.251178,
+   "alltime_pnl": 8914799.341178,
+   "month_pnl": 217292.734825,
+   "month_roi": 0.8788479473
+  },
+  {
+   "address": "0xfb8c34145bdea190693325d0ab01e81120909b3f",
+   "account_value": 374346.7225879999,
+   "alltime_pnl": 8888622.972587999,
+   "month_pnl": 369019.899978,
+   "month_roi": 1.6710204326
+  },
+  {
+   "address": "0xd8c5228c515db3043dfa0c8cd6f22450ee9a99b0",
+   "account_value": 21786464.565886,
+   "alltime_pnl": 8546332.285886,
+   "month_pnl": 1078520.910339,
+   "month_roi": 0.0748349837
+  },
+  {
+   "address": "0x6e93ebc8302890ff1d1befd779d1db131ef30d4d",
+   "account_value": 11000809.146681,
+   "alltime_pnl": 8272635.196681,
+   "month_pnl": 3848.8,
+   "month_roi": 0.0089922725
+  },
+  {
+   "address": "0xfb1898bb5955fdd11704e397104c6a0e0725eb17",
+   "account_value": 2808681.615134,
+   "alltime_pnl": 8172739.595134,
+   "month_pnl": 8474712.323709,
+   "month_roi": 2.5797552524
+  },
+  {
+   "address": "0x089fe537f4b2af55fa990bc64ff4125800bba4f8",
+   "account_value": 14824727.317416,
+   "alltime_pnl": 7986501.77,
+   "month_pnl": 21612.358196,
+   "month_roi": 0.0127030732
+  },
+  {
+   "address": "0xcac1f1c3e4599e044dc2a9d38a9b6ef1af1bdae8",
+   "account_value": 1657128.040104,
+   "alltime_pnl": 7933365.360104,
+   "month_pnl": 630819.702,
+   "month_roi": 2.1124186385
+  },
+  {
+   "address": "0x888e000c78b8f1aada5b3c99f880794907b76d77",
+   "account_value": 3497362.184083,
+   "alltime_pnl": 7813425.734083,
+   "month_pnl": 2056691.218388,
+   "month_roi": 0.8629690468
+  },
+  {
+   "address": "0xb0fbfefc6c325964d0ffc3f909bdda80b8421326",
+   "account_value": 738211.245173,
+   "alltime_pnl": 7710392.825173,
+   "month_pnl": 1876366.106072,
+   "month_roi": 2.8629426733
+  },
+  {
+   "address": "0xcf5343ba750a6e30afbb1dadda08bc78f8c8ee11",
+   "account_value": 11749905.775865,
+   "alltime_pnl": 7581345.575865,
+   "month_pnl": 5749146.968395,
+   "month_roi": 1.5446630552
+  },
+  {
+   "address": "0xcd0673721a489b1cea0e2580fa304bcb6cca3186",
+   "account_value": 1020219.515657,
+   "alltime_pnl": 7236289.509419,
+   "month_pnl": 170361.876465,
+   "month_roi": 0.4680256636
+  },
+  {
+   "address": "0xd260b2216b735277da6771564a01c04856e78321",
+   "account_value": 8322164.997114,
+   "alltime_pnl": 7140518.357114,
+   "month_pnl": 420316.48,
+   "month_roi": 0.1858643339
+  },
+  {
+   "address": "0x404ca2035b37bf2e83505134ebcf8d03babb5f03",
+   "account_value": 1280259.387983,
+   "alltime_pnl": 7035515.367983,
+   "month_pnl": 3124356.723097,
+   "month_roi": 2.3230287066
+  },
+  {
+   "address": "0xd6e56265890b76413d1d527eb9b75e334c0c5b42",
+   "account_value": 7377779.424396,
+   "alltime_pnl": 6903801.474396,
+   "month_pnl": 56790.959575,
+   "month_roi": 0.0076162275
+  },
+  {
+   "address": "0xd9012a0c82242b04ee09e45e98b24903f982d975",
+   "account_value": 4251715.961882,
+   "alltime_pnl": 6763571.501882,
+   "month_pnl": 2259124.756974,
+   "month_roi": 5.0390164903
+  },
+  {
+   "address": "0x6891ed9ee6a9d0649ffac2bcee814e6899a0e075",
+   "account_value": 2970242.171541,
+   "alltime_pnl": 6734277.401541,
+   "month_pnl": 428345.0346,
+   "month_roi": 1.2671194087
+  },
+  {
+   "address": "0xd2b2a8ab7a8c903501f4db4ee45c67522a4511ed",
+   "account_value": 6752130.045059,
+   "alltime_pnl": 6566599.585059,
+   "month_pnl": 588634.013923,
+   "month_roi": 1.2761780196
+  },
+  {
+   "address": "0xf62edeee17968d4c55d1c74936d2110333342f30",
+   "account_value": 345574.50177,
+   "alltime_pnl": 6473192.67177,
+   "month_pnl": 603420.818704,
+   "month_roi": 1.3431202986
+  },
+  {
+   "address": "0x6910c590d8503a1f3ef5ea9b64a5d7c7f3b5feda",
+   "account_value": 11288336.1187,
+   "alltime_pnl": 6448338.5587,
+   "month_pnl": 5177395.576739,
+   "month_roi": 0.8472338327
+  },
+  {
+   "address": "0x9aa589355bf745db9784c8ef3c646360f11b58af",
+   "account_value": 8700953.502089,
+   "alltime_pnl": 6335633.922089,
+   "month_pnl": 3939393.735183,
+   "month_roi": 0.3392648201
+  },
+  {
+   "address": "0xdd97539fe9a912166f037d81dcf35b3f0ce5c610",
+   "account_value": 2255306.643333,
+   "alltime_pnl": 6155633.763333,
+   "month_pnl": 548835.975708,
+   "month_roi": 2.0163420857
+  },
+  {
+   "address": "0xdbd1bac81ad581c7198c9d155ca468f32a0c29dd",
+   "account_value": 2758517.8545589997,
+   "alltime_pnl": 6088890.514559,
+   "month_pnl": 852744.209462,
+   "month_roi": 0.4168825491
+  },
+  {
+   "address": "0xae6446c95cc4e455e9cf56f28757ab728d88e81e",
+   "account_value": 12497738.706566999,
+   "alltime_pnl": 6076372.386567,
+   "month_pnl": 2512507.4133180003,
+   "month_roi": 0.1980131624
+  },
+  {
+   "address": "0xa2ceebd0ff814499b471df714f5a7e720c2ad858",
+   "account_value": 1828303.625876,
+   "alltime_pnl": 5919644.525876,
+   "month_pnl": 450518.801274,
+   "month_roi": 1.8129408567
+  },
+  {
+   "address": "0xacb66d1996501bcc82a0e7819c9e041599f5efbd",
+   "account_value": 4423097.361901,
+   "alltime_pnl": 5878842.451901,
+   "month_pnl": 1577747.734383,
+   "month_roi": 0.3546013948
+  },
+  {
+   "address": "0xdc67ed43d4e81dc9a315cd61f897df69f37a6734",
+   "account_value": 3569314.654373,
+   "alltime_pnl": 5762143.304373,
+   "month_pnl": 15017.91,
+   "month_roi": 0.5071342992
+  },
+  {
+   "address": "0x8bcf7a888c66f635ac4a2caf42a8dd12a3b20b14",
+   "account_value": 4519754.328413,
+   "alltime_pnl": 5651119.978413,
+   "month_pnl": 418417.458232,
+   "month_roi": 0.0950638327
+  },
+  {
+   "address": "0x3440f23a87f1950e7a88cd248fd270e92d1132c5",
+   "account_value": 1589995.55521,
+   "alltime_pnl": 5646041.15521,
+   "month_pnl": 3630474.733308,
+   "month_roi": 1.3912405615
+  },
+  {
+   "address": "0x369daedbefcb30b82154338c8fd613a70c60d251",
+   "account_value": 1812177.965641,
+   "alltime_pnl": 5605571.262857,
+   "month_pnl": 265429.92273,
+   "month_roi": 1.1717999984
+  },
+  {
+   "address": "0x2fcb6898d5a0623de19c3691904927685014c4d8",
+   "account_value": 2620785.697099,
+   "alltime_pnl": 5513304.237099,
+   "month_pnl": 641415.57926,
+   "month_roi": 0.2951811726
+  },
+  {
+   "address": "0xf220c9b7b4c0e5e785ebe4b40b17576ce24473e0",
+   "account_value": 2881292.946503,
+   "alltime_pnl": 5505616.736503,
+   "month_pnl": 1368687.677976,
+   "month_roi": 0.6387958821
+  },
+  {
+   "address": "0xf605cd3adabbc3110bc3efb85ebe7be57590a527",
+   "account_value": 31230588.01416,
+   "alltime_pnl": 5426026.64416,
+   "month_pnl": 114845.922355,
+   "month_roi": 1.5011004874
+  },
+  {
+   "address": "0x325edd95bb016c36027ce3b9f7595af7094a9564",
+   "account_value": 10879479.892003,
+   "alltime_pnl": 5388619.782003,
+   "month_pnl": 434840.946446,
+   "month_roi": 0.0404701267
+  },
+  {
+   "address": "0x9dea4d13ac1c469b7fe9049d43835df1be143ec0",
+   "account_value": 1054358.151005,
+   "alltime_pnl": 5234432.821005,
+   "month_pnl": 135274.600679,
+   "month_roi": 0.0965039931
+  },
+  {
+   "address": "0xa20fb0c9e04063eec5be286e9269028d966646fa",
+   "account_value": 1577959.606504,
+   "alltime_pnl": 5208151.526504,
+   "month_pnl": 2734606.227564,
+   "month_roi": 1.034893571
+  }
+ ]
+}
