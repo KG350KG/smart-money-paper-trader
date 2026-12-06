@@ -1,31 +1,31 @@
 # Crypto signal paper trading report
 
-Last run: 2026-12-05T22:41:58Z UTC. Started: 2026-12-04T17:35:12Z. Runs: 8. PAPER TRADING ONLY: no real orders.
+Last run: 2026-12-06T04:37:48Z UTC. Started: 2026-12-04T17:35:12Z. Runs: 9. PAPER TRADING ONLY: no real orders.
 
 | Portfolio | Value (USD) | Return | Drawdown from peak | Fees paid | Trades | Holding |
 |---|---:|---:|---:|---:|---:|---|
 | smart_money | 10,000.00 | +0.00% | 0.0% | 0.00 | 0 | cash |
-| perp_flow | 10,000.00 | +0.00% | 0.0% | 0.00 | 0 | cash |
+| perp_flow | 9,987.50 | -0.12% | 0.1% | 12.50 | 1 | SOL |
 | etf_flow | 10,000.00 | +0.00% | 0.0% | 0.00 | 0 | cash |
 | combined | 10,000.00 | +0.00% | 0.0% | 0.00 | 0 | cash |
-| BTC buy and hold (benchmark) | 8,601.56 | -13.98% | | | | BTC |
-| Equal-weight hold (benchmark) | 8,751.10 | -12.49% | | | | all 11 |
-| Shadow long/short smart money (research only) | 11,298.66 | +12.99% | | 18.74 | | |
+| BTC buy and hold (benchmark) | 8,750.74 | -12.49% | | | | BTC |
+| Equal-weight hold (benchmark) | 8,893.22 | -11.07% | | | | all 11 |
+| Shadow long/short smart money (research only) | 11,084.12 | +10.84% | | 19.05 | | |
 
 ## Signals this run
 
 | Coin | Price | Smart money consensus (longs/shorts) | 24h price | 24h OI | Funding (ann.) | ETF 5-day flow ($M) | Votes |
 |---|---:|---|---:|---:|---:|---:|---|
-| BTC | 43,474.00 | -0.91 (9/36) | -8.3% | +11.9% | +11.0% | -1,799 | - |
-| ETH | 1,334.75 | -0.91 (5/33) | -9.4% | -6.5% | +11.0% | -365 | - |
-| SOL | 56.69 | -0.85 (4/17) | -5.8% | -2.7% | +10.6% | -5 | - |
-| XRP | 0.7356 | -0.45 (4/10) | -3.2% | -14.9% | +5.0% |  | - |
-| DOGE | 0.04468 | -0.67 (3/7) | -13.2% | +4.8% | -9.4% |  | - |
-| ADA | 0.1216 | +0.17 (6/3) | -6.4% | +7.5% | -86.9% |  | - |
-| LINK | 7.305 | -0.90 (2/11) | -6.9% | -14.7% | +3.5% |  | - |
-| AVAX | 5.353 | +0.56 (4/6) | -7.1% | -16.2% | -16.1% |  | - |
-| LTC | 32.47 | -1.00 (0/8) | -10.3% | -1.0% | -5.8% |  | - |
-| SUI | 0.5595 | -0.59 (5/6) | -5.4% | -23.0% | -6.8% |  | - |
-| DOT | 0.509 | -0.76 (2/4) | -7.5% | -7.5% | -28.7% |  | - |
+| BTC | 44,228.00 | -0.92 (7/36) | -0.9% | +11.8% | +11.0% | -1,799 | - |
+| ETH | 1,395.80 | -0.91 (5/33) | -0.9% | +2.0% | +11.0% | -365 | - |
+| SOL | 58.89 | -0.85 (4/17) | +3.0% | +8.4% | -0.7% | -5 | perp_flow |
+| XRP | 0.7416 | -0.45 (4/10) | +1.0% | -2.9% | -0.5% |  | - |
+| DOGE | 0.04529 | -0.67 (3/7) | -1.5% | +7.3% | -12.7% |  | - |
+| ADA | 0.1215 | +0.18 (6/3) | +0.3% | +13.7% | -55.8% |  | - |
+| LINK | 7.415 | -0.90 (2/11) | -0.7% | -6.6% | -3.4% |  | - |
+| AVAX | 5.443 | +0.56 (4/6) | +0.1% | -2.2% | -17.5% |  | - |
+| LTC | 32.94 | -1.00 (0/8) | -3.8% | -1.2% | -15.3% |  | - |
+| SUI | 0.5665 | -0.59 (5/6) | +1.4% | -17.4% | -20.0% |  | - |
+| DOT | 0.5081 | -0.76 (2/4) | -0.7% | +3.1% | -29.6% |  | - |
 
 Smart money cohort: 100 traders, refreshed 2026-12-04T17:35:12Z. 24h open-interest change needs about a day of runs before perp_flow can enter.
