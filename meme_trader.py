@@ -21,6 +21,8 @@ Prices are only checked when the job runs, so stops and targets fill late, like 
 Usage: python meme_trader.py --data-dir data [--fixture meme_fixture.json]
 """
 import argparse, csv, json, os, sys, time, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import smart_wallets as sw
 from datetime import datetime, timezone
 
 DS = "https://api.dexscreener.com"
@@ -31,6 +33,8 @@ CFG = {
     "min_liq_mcap": 0.05, "min_vol_h1": 25_000, "min_txns_h1": 200, "min_buy_sell": 1.2,
     "min_chg_h1": 0.0, "max_chg_h1": 1000.0, "min_chg_m5": -25.0,
     "tp1": 2.0, "stop": 0.75, "trail": 0.40, "max_hold_h": 72, "rug_liq": 5_000, "cost": 0.03,
+    "min_smart": 2, "smart_bootstrap": 30, "winner_mcap": 1_000_000, "winner_mult": 5.0,
+    "max_wallet_checks_per_run": 8, "max_checks_per_token": 4, "watch_days": 7,
 }
 
 
@@ -115,6 +119,19 @@ def passes(p, t, c):
     return True, "ok"
 
 
+def passes_liq(p, t, c):
+    """Liquidity and safety only (no momentum): used for the smart-wallet path."""
+    liq = (p.get("liquidity") or {}).get("usd") or 0
+    mcap = p.get("marketCap") or p.get("fdv") or 0
+    created = p.get("pairCreatedAt")
+    if not created or not p.get("priceUsd"):
+        return False
+    age_min = (t.timestamp() * 1000 - created) / 60000
+    return (c["min_age_min"] <= age_min <= c["max_age_h"] * 60 and liq >= c["min_liq"]
+            and c["min_mcap"] <= mcap <= c["max_mcap"] and liq / mcap >= c["min_liq_mcap"]
+            and ((p.get("priceChange") or {}).get("m5") or 0) > c["min_chg_m5"])
+
+
 def append(path, header, rows):
     new = not os.path.exists(path)
     with open(path, "a", newline="") as f:
@@ -154,6 +171,9 @@ def main():
             st["wins" if pos.get("took_profit") or pnl > 0 else "losses"] += 1
             del st["open"][addr]
 
+    reg = sw.Registry(st)
+    notes = []
+
     # ---- manage open positions
     held = list(st["open"])
     cur = pairs_for(held, {"pairs": fx["held_pairs"]} if fx and "held_pairs" in fx else None) if held else {}
@@ -188,7 +208,17 @@ def main():
             # the free-ride remainder exits when the run looks over: 40% off its peak,
             # or sellers outnumber buyers while price is 25%+ off the peak
             off_peak = 1 - px / pos["peak_px"]
-            if off_peak >= c["trail"]:
+            sold_frac = 0.0
+            if sw.enabled() and pos.get("smart"):
+                try:
+                    gone = sw.recent_sellers(addr, pos["smart"]); reg.credits += 1
+                    pos["smart_sold"] = sorted(set(pos.get("smart_sold", [])) | gone)
+                    sold_frac = len(pos["smart_sold"]) / len(pos["smart"])
+                except Exception as e:
+                    print(f"warn: seller check {addr}: {e}", file=sys.stderr)
+            if sold_frac >= 0.5:
+                sell(addr, 1.0, px, f"rider exit {mult:.1f}x (smart wallets sold)")
+            elif off_peak >= c["trail"]:
                 sell(addr, 1.0, px, f"rider exit {mult:.1f}x ({off_peak:.0%} off peak)")
             elif off_peak >= 0.25 and tx.get("sells", 0) > tx.get("buys", 0):
                 sell(addr, 1.0, px, f"rider exit {mult:.1f}x (sellers took over)")
@@ -199,13 +229,54 @@ def main():
         new_pairs = pairs_for(addrs, fx) if addrs else {}
     except Exception as e:
         print(f"warn: discovery failed: {e}", file=sys.stderr); new_pairs = {}
-    picks = []
+    watch = st.setdefault("watch", {})
     for addr, p in new_pairs.items():
-        ok, why = passes(p, t, c)
-        if ok:
-            picks.append((((p.get("volume") or {}).get("h1") or 0), addr, p))
-    picks.sort(reverse=True)
-    for _, addr, p in picks[: c["max_new_per_run"]]:
+        mc = p.get("marketCap") or p.get("fdv") or 0
+        if p.get("pairCreatedAt") and mc:
+            watch[addr] = {"mcap0": mc, "t0": ts, "checks": 0, "sym": p["baseToken"]["symbol"]}
+    # drop old watch entries
+    for addr in [a for a, w in watch.items()
+                 if (t - datetime.strptime(w["t0"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).days >= c["watch_days"]]:
+        del watch[addr]
+
+    picks = []
+    if sw.enabled():
+        try:
+            # 1) winners: refresh watched tokens (oldest first, 90 per run) + anything fresh that already ran
+            ids = sorted(watch, key=lambda a: watch[a].get("last_check", ""))[:90]
+            live = dict(new_pairs)
+            live.update(pairs_for([a for a in ids if a not in live], None) if not fx else {})
+            for a in ids:
+                watch[a]["last_check"] = ts
+            for addr, p in live.items():
+                mc = p.get("marketCap") or p.get("fdv") or 0
+                mc0 = (watch.get(addr) or {}).get("mcap0") or mc
+                age_d = (t.timestamp() * 1000 - (p.get("pairCreatedAt") or 0)) / 86400000
+                h24 = (p.get("priceChange") or {}).get("h24") or 0
+                if mc >= c["winner_mcap"] and (mc >= c["winner_mult"] * mc0 or (age_d <= 3 and h24 >= 500)) \
+                        and addr not in reg.winners and len(reg.winners) < 10_000:
+                    n = reg.add_winner(addr)
+                    notes.append(f"winner {p['baseToken']['symbol']} ({n} early buyers credited)")
+            # 2) candidates: liquid fresh tokens, checked for smart early buyers (limited per run)
+            cands = [(a, p) for a, p in live.items() if a in watch and passes_liq(p, t, c)
+                     and watch[a]["checks"] < c["max_checks_per_token"] and a not in st["open"]
+                     and a not in st.setdefault("bought", [])]
+            for addr, p in cands[: c["max_wallet_checks_per_run"]]:
+                smart = reg.check_candidate(addr, watch[addr]["checks"] == 0)
+                watch[addr]["checks"] += 1
+                if len(smart) >= c["min_smart"]:
+                    picks.append((len(smart), addr, p, smart))
+        except Exception as e:
+            print(f"warn: smart wallet layer failed: {e}", file=sys.stderr)
+            notes.append(f"wallet layer error: {str(e)[:120]}")
+    # bootstrap: until enough smart wallets are known, also take momentum picks
+    if not sw.enabled() or reg.smart_count() < c["smart_bootstrap"]:
+        for addr, p in new_pairs.items():
+            ok, why = passes(p, t, c)
+            if ok and addr not in [x[1] for x in picks]:
+                picks.append((0, addr, p, []))
+    picks.sort(key=lambda x: (-x[0], -(((x[2].get("volume") or {}).get("h1")) or 0)))
+    for nsmart, addr, p, smart in picks[: c["max_new_per_run"]]:
         if len(st["open"]) >= c["max_open"] or st["cash"] < c["bet"]:
             break
         px = float(p["priceUsd"])
@@ -213,10 +284,12 @@ def main():
         qty = (c["bet"] - fee) / px
         st["cash"] -= c["bet"]; st["fees"] += fee
         st["open"][addr] = {"symbol": p["baseToken"]["symbol"], "qty": qty, "entry_px": px, "last_px": px,
-                            "cost_basis": c["bet"], "opened": ts, "url": p.get("url", "")}
+                            "cost_basis": c["bet"], "opened": ts, "url": p.get("url", ""), "smart": smart}
+        st.setdefault("bought", []).append(addr)
+        why = f"{nsmart} smart wallets" if nsmart else "momentum (wallet list still building)"
         trades.append([ts, "meme", "BUY", p["baseToken"]["symbol"], addr, f"{qty:.6g}", f"{px:.10g}",
                        f"{c['bet']:.2f}", f"{fee:.2f}",
-                       f"liq ${p['liquidity']['usd']:,.0f}, mcap ${p.get('marketCap') or p.get('fdv'):,.0f}, 1h {p['priceChange'].get('h1')}%", ""])
+                       f"{why}; liq ${p['liquidity']['usd']:,.0f}, mcap ${p.get('marketCap') or p.get('fdv'):,.0f}", ""])
     # remember everything we looked at so we never chase a token later
     st["seen"] = (st["seen"] + list(new_pairs))[-5000:]
 
@@ -228,10 +301,14 @@ def main():
     if trades:
         append(os.path.join(d, "meme_trades.csv"),
                ["ts", "portfolio", "side", "symbol", "token", "qty", "price", "notional_usd", "fee_usd", "reason", "pnl_usd"], trades)
-    json.dump(st, open(sp, "w"), indent=1)
+    reg.prune(); reg.save_into(st)
+    json.dump(st, open(sp, "w"))
     lines = [f"# Meme coin paper account", "", f"Last run {ts} UTC. PAPER ONLY.", "",
              f"Equity ${eq:,.2f} ({eq/c['start_cash']-1:+.1%}) · cash ${st['cash']:,.2f} · open {len(st['open'])} · "
              f"realized P&L ${st['realized']:+,.2f} · fees ${st['fees']:,.2f} · closed wins/losses {st['wins']}/{st['losses']}", "",
+             f"Wallet layer: {'on' if sw.enabled() else 'off (no HELIUS_API_KEY)'} · winners logged {len(reg.winners)} · "
+             f"wallets tracked {len(reg.s)} · smart wallets {reg.smart_count()} · Helius calls so far {reg.credits}", ""]
+    lines += [f"- {n}" for n in notes] + ([""] if notes else []) + [
              "| Token | Entry | Now | x | Value | Opened |", "|---|---:|---:|---:|---:|---|"]
     for addr, pos in st["open"].items():
         lines.append(f"| [{pos['symbol']}]({pos['url']}) | {pos['entry_px']:.6g} | {pos['last_px']:.6g} | "
