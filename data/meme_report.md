@@ -1,13 +1,12 @@
 # Meme coin paper account
 
-Last run 2026-12-07T14:42:06Z UTC. PAPER ONLY.
+Last run 2026-12-07T16:37:49Z UTC. PAPER ONLY.
 
-Equity $1,990.50 (-0.5%) · cash $1,900.00 · open 1 · realized P&L $+0.00 · fees $3.00 · closed wins/losses 0/0
+Equity $1,972.25 (-1.4%) · cash $1,800.00 · open 2 · realized P&L $+0.00 · fees $6.00 · closed wins/losses 0/0
 
-Wallet layer: on · winners logged 1 · wallets tracked 10 · smart wallets 0 · Helius calls so far 1
-
-- winner LAURA (10 early buyers credited)
+Wallet layer: on · winners logged 1 · wallets tracked 10 · smart wallets 0 · Helius calls so far 2
 
 | Token | Entry | Now | x | Value | Opened |
 |---|---:|---:|---:|---:|---|
-| [SCHROD](https://dexscreener.com/solana/jcdusenmir6edbcoullxqutlgsbfxs3cl7pthzte9uuf) | 0.0002582 | 0.0002409 | 0.93 | $90.50 | 2026-12-07T14:33:55Z |
+| [SCHROD](https://dexscreener.com/solana/jcdusenmir6edbcoullxqutlgsbfxs3cl7pthzte9uuf) | 0.0002582 | 0.0002003 | 0.78 | $75.25 | 2026-12-07T14:33:55Z |
+| [Poppy](https://dexscreener.com/solana/gr2fb1rpzx6xqwfex1tf3hnauckdhxvg21vqf2ynz5jl) | 0.0002104 | 0.0002104 | 1.00 | $97.00 | 2026-12-07T16:37:49Z |
