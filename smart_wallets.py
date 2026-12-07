@@ -57,7 +57,7 @@ def _deltas(tx, mint):
 def _txs(mint, order, limit=100):
     res = _rpc("getTransactionsForAddress", [mint, {"transactionDetails": "full", "sortOrder": order,
                                                      "limit": limit, "encoding": "json",
-                                                     "maxSupportedTransactionVersion": 0}])
+                                                     "maxSupportedTransactionVersion": 1}])
     return (res or {}).get("data") or []
 
 
