@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""
+Fresh meme coin paper trader (Solana). PAPER ONLY: no wallet, no real orders.
+
+$2,000 paper account, $100 per bet. Expect most bets to go to zero.
+
+Each run:
+  1. Discovery: newest Solana tokens with a DexScreener profile or boost (free API, no key).
+  2. Entry filters (liquidity + early momentum):
+       age 30 min to 24 h, liquidity >= $25k, market cap $100k to $5M, liquidity/market cap >= 5%,
+       1h volume >= $25k, >= 200 trades in 1h, buys >= 1.2x sells in 1h, 1h price change between 0% and +1000%,
+       not dumping in the last 5 min (> -25%), has a website or X account. One entry per token, ever.
+  3. Exits (Kevin's rules): at 2x sell enough to recover the original $100 and let the rest ride;
+     the rider exits 40% off its peak, or 25% off peak with sellers outnumbering buyers (proxy for
+     'the wallets sell' until wallet tracking is added). Before 2x: -25% stop, 72 h time exit.
+     Pool liquidity under $5k = rug (sell at half the quoted price).
+  4. Costs: 3% per side (DEX fee + slippage + priority fee on small pools).
+
+Prices are only checked when the job runs, so stops and targets fill late, like a slow human would.
+
+Usage: python meme_trader.py --data-dir data [--fixture meme_fixture.json]
+"""
+import argparse, csv, json, os, sys, time, urllib.request
+from datetime import datetime, timezone
+
+DS = "https://api.dexscreener.com"
+UA = "Mozilla/5.0 (paper-trader research bot)"
+CFG = {
+    "start_cash": 2000.0, "bet": 100.0, "max_new_per_run": 5, "max_open": 15,
+    "min_age_min": 30, "max_age_h": 24, "min_liq": 25_000, "min_mcap": 100_000, "max_mcap": 5_000_000,
+    "min_liq_mcap": 0.05, "min_vol_h1": 25_000, "min_txns_h1": 200, "min_buy_sell": 1.2,
+    "min_chg_h1": 0.0, "max_chg_h1": 1000.0, "min_chg_m5": -25.0,
+    "tp1": 2.0, "stop": 0.75, "trail": 0.40, "max_hold_h": 72, "rug_liq": 5_000, "cost": 0.03,
+}
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def get(path):
+    req = urllib.request.Request(DS + path, headers={"User-Agent": UA, "Accept": "application/json"})
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read())
+        except Exception:
+            if i == 2:
+                raise
+            time.sleep(2 * (i + 1))
+
+
+def candidates(fx):
+    if fx:
+        return fx["candidates"]
+    addrs = []
+    for path in ("/token-profiles/latest/v1", "/token-boosts/latest/v1", "/token-boosts/top/v1"):
+        try:
+            for x in get(path):
+                if x.get("chainId") == "solana" and x["tokenAddress"] not in addrs:
+                    addrs.append(x["tokenAddress"])
+        except Exception as e:
+            print(f"warn: {path} failed: {e}", file=sys.stderr)
+    return addrs
+
+
+def pairs_for(addrs, fx):
+    """Best (most liquid) pair per token address."""
+    if fx:
+        raw = fx["pairs"]
+    else:
+        raw = []
+        for i in range(0, len(addrs), 30):
+            raw += get("/tokens/v1/solana/" + ",".join(addrs[i:i + 30])) or []
+            time.sleep(0.3)
+    best = {}
+    for p in raw:
+        a = p["baseToken"]["address"]
+        liq = (p.get("liquidity") or {}).get("usd") or 0
+        if a not in best or liq > ((best[a].get("liquidity") or {}).get("usd") or 0):
+            best[a] = p
+    return best
+
+
+def passes(p, t, c):
+    liq = (p.get("liquidity") or {}).get("usd") or 0
+    mcap = p.get("marketCap") or p.get("fdv") or 0
+    created = p.get("pairCreatedAt")
+    if not created or not p.get("priceUsd"):
+        return False, "no data"
+    age_min = (t.timestamp() * 1000 - created) / 60000
+    tx = (p.get("txns") or {}).get("h1") or {}
+    buys, sells = tx.get("buys", 0), tx.get("sells", 0)
+    ch = p.get("priceChange") or {}
+    info = p.get("info") or {}
+    checks = [
+        (c["min_age_min"] <= age_min <= c["max_age_h"] * 60, "age"),
+        (liq >= c["min_liq"], "liquidity"),
+        (c["min_mcap"] <= mcap <= c["max_mcap"], "mcap"),
+        (mcap and liq / mcap >= c["min_liq_mcap"], "liq/mcap"),
+        (((p.get("volume") or {}).get("h1") or 0) >= c["min_vol_h1"], "volume"),
+        (buys + sells >= c["min_txns_h1"], "txns"),
+        (buys >= c["min_buy_sell"] * max(sells, 1), "buy pressure"),
+        (c["min_chg_h1"] < (ch.get("h1") or 0) <= c["max_chg_h1"], "1h change"),
+        ((ch.get("m5") or 0) > c["min_chg_m5"], "5m dump"),
+        (bool(info.get("websites") or info.get("socials")), "socials"),
+    ]
+    for ok, name in checks:
+        if not ok:
+            return False, name
+    return True, "ok"
+
+
+def append(path, header, rows):
+    new = not os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(header)
+        w.writerows(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data-dir", default="data")
+    ap.add_argument("--fixture")
+    a = ap.parse_args()
+    c, d = CFG, a.data_dir
+    os.makedirs(d, exist_ok=True)
+    fx = json.load(open(a.fixture)) if a.fixture else None
+    t = datetime.fromtimestamp(fx["now"] / 1000, timezone.utc) if fx and "now" in fx else now(); ts = iso(t)
+    sp = os.path.join(d, "meme_state.json")
+    st = json.load(open(sp)) if os.path.exists(sp) else {
+        "started": ts, "runs": 0, "cash": c["start_cash"], "open": {}, "seen": [], "fees": 0.0,
+        "realized": 0.0, "wins": 0, "losses": 0}
+    trades = []
+
+    def sell(addr, frac, price, why):
+        pos = st["open"][addr]
+        qty = pos["qty"] * frac
+        gross = qty * price
+        fee = gross * c["cost"]
+        st["cash"] += gross - fee; st["fees"] += fee
+        pnl = gross - fee - pos["cost_basis"] * frac
+        st["realized"] += pnl
+        pos["qty"] -= qty; pos["cost_basis"] *= (1 - frac)
+        trades.append([ts, "meme", "SELL", pos["symbol"], addr, f"{qty:.6g}", f"{price:.10g}",
+                       f"{gross:.2f}", f"{fee:.2f}", why, f"{pnl:+.2f}"])
+        if pos["qty"] <= 1e-12 or frac >= 0.999:
+            st["wins" if pos.get("took_profit") or pnl > 0 else "losses"] += 1
+            del st["open"][addr]
+
+    # ---- manage open positions
+    held = list(st["open"])
+    cur = pairs_for(held, {"pairs": fx["held_pairs"]} if fx and "held_pairs" in fx else None) if held else {}
+    for addr in held:
+        pos = st["open"][addr]
+        p = cur.get(addr)
+        if not p or not p.get("priceUsd"):
+            pos["missing"] = pos.get("missing", 0) + 1
+            if pos["missing"] >= 3:  # pair delisted: count as total loss
+                sell(addr, 1.0, 0.0, "delisted")
+            continue
+        pos["missing"] = 0
+        px = float(p["priceUsd"]); liq = (p.get("liquidity") or {}).get("usd") or 0
+        pos["last_px"] = px
+        mult = px / pos["entry_px"]
+        held_h = (t - datetime.strptime(pos["opened"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 3600
+        pos["peak_px"] = max(pos.get("peak_px", pos["entry_px"]), px)
+        if liq < c["rug_liq"]:
+            sell(addr, 1.0, px * 0.5, f"rug (liquidity ${liq:,.0f})")
+        elif not pos.get("took_profit"):
+            if mult >= c["tp1"]:
+                # sell just enough to get the original $100 back, after costs
+                frac = min(1.0, c["bet"] / (pos["qty"] * px * (1 - c["cost"])))
+                pos["took_profit"] = True
+                sell(addr, frac, px, f"took out original $100 at {mult:.1f}x")
+            elif mult <= c["stop"]:
+                sell(addr, 1.0, px, f"stop loss {mult:.2f}x")
+            elif held_h >= c["max_hold_h"]:
+                sell(addr, 1.0, px, f"time exit {mult:.2f}x")
+        else:
+            tx = (p.get("txns") or {}).get("h1") or {}
+            # the free-ride remainder exits when the run looks over: 40% off its peak,
+            # or sellers outnumber buyers while price is 25%+ off the peak
+            off_peak = 1 - px / pos["peak_px"]
+            if off_peak >= c["trail"]:
+                sell(addr, 1.0, px, f"rider exit {mult:.1f}x ({off_peak:.0%} off peak)")
+            elif off_peak >= 0.25 and tx.get("sells", 0) > tx.get("buys", 0):
+                sell(addr, 1.0, px, f"rider exit {mult:.1f}x (sellers took over)")
+
+    # ---- new entries
+    try:
+        addrs = [x for x in candidates(fx) if x not in st["seen"] and x not in st["open"]]
+        new_pairs = pairs_for(addrs, fx) if addrs else {}
+    except Exception as e:
+        print(f"warn: discovery failed: {e}", file=sys.stderr); new_pairs = {}
+    picks = []
+    for addr, p in new_pairs.items():
+        ok, why = passes(p, t, c)
+        if ok:
+            picks.append((((p.get("volume") or {}).get("h1") or 0), addr, p))
+    picks.sort(reverse=True)
+    for _, addr, p in picks[: c["max_new_per_run"]]:
+        if len(st["open"]) >= c["max_open"] or st["cash"] < c["bet"]:
+            break
+        px = float(p["priceUsd"])
+        fee = c["bet"] * c["cost"]
+        qty = (c["bet"] - fee) / px
+        st["cash"] -= c["bet"]; st["fees"] += fee
+        st["open"][addr] = {"symbol": p["baseToken"]["symbol"], "qty": qty, "entry_px": px, "last_px": px,
+                            "cost_basis": c["bet"], "opened": ts, "url": p.get("url", "")}
+        trades.append([ts, "meme", "BUY", p["baseToken"]["symbol"], addr, f"{qty:.6g}", f"{px:.10g}",
+                       f"{c['bet']:.2f}", f"{fee:.2f}",
+                       f"liq ${p['liquidity']['usd']:,.0f}, mcap ${p.get('marketCap') or p.get('fdv'):,.0f}, 1h {p['priceChange'].get('h1')}%", ""])
+    # remember everything we looked at so we never chase a token later
+    st["seen"] = (st["seen"] + list(new_pairs))[-5000:]
+
+    open_val = sum(pos["qty"] * pos["last_px"] for pos in st["open"].values())
+    eq = st["cash"] + open_val
+    st["runs"] += 1
+    append(os.path.join(d, "meme_equity.csv"), ["ts", "equity", "cash", "open_positions", "realized_pnl"],
+           [[ts, f"{eq:.2f}", f"{st['cash']:.2f}", len(st["open"]), f"{st['realized']:.2f}"]])
+    if trades:
+        append(os.path.join(d, "meme_trades.csv"),
+               ["ts", "portfolio", "side", "symbol", "token", "qty", "price", "notional_usd", "fee_usd", "reason", "pnl_usd"], trades)
+    json.dump(st, open(sp, "w"), indent=1)
+    lines = [f"# Meme coin paper account", "", f"Last run {ts} UTC. PAPER ONLY.", "",
+             f"Equity ${eq:,.2f} ({eq/c['start_cash']-1:+.1%}) · cash ${st['cash']:,.2f} · open {len(st['open'])} · "
+             f"realized P&L ${st['realized']:+,.2f} · fees ${st['fees']:,.2f} · closed wins/losses {st['wins']}/{st['losses']}", "",
+             "| Token | Entry | Now | x | Value | Opened |", "|---|---:|---:|---:|---:|---|"]
+    for addr, pos in st["open"].items():
+        lines.append(f"| [{pos['symbol']}]({pos['url']}) | {pos['entry_px']:.6g} | {pos['last_px']:.6g} | "
+                     f"{pos['last_px']/pos['entry_px']:.2f} | ${pos['qty']*pos['last_px']:,.2f} | {pos['opened']} |")
+    open(os.path.join(d, "meme_report.md"), "w").write("\n".join(lines) + "\n")
+    print(f"{ts} meme equity={eq:.2f} open={len(st['open'])} trades={len(trades)}")
+
+
+if __name__ == "__main__":
+    main()
