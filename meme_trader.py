@@ -145,7 +145,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default="data")
     ap.add_argument("--fixture")
+    ap.add_argument("--probe", help="print early buyers of a mint via Helius and exit")
     a = ap.parse_args()
+    if a.probe:
+        b = sw.early_buyers(a.probe); print(f"probe {a.probe}: {len(b)} early buyers, e.g. {b[:3]}"); return
     c, d = CFG, a.data_dir
     os.makedirs(d, exist_ok=True)
     fx = json.load(open(a.fixture)) if a.fixture else None
@@ -225,10 +228,11 @@ def main():
 
     # ---- new entries
     try:
-        addrs = [x for x in candidates(fx) if x not in st["seen"] and x not in st["open"]]
-        new_pairs = pairs_for(addrs, fx) if addrs else {}
+        all_addrs = candidates(fx)
+        all_pairs = pairs_for(all_addrs, fx) if all_addrs else {}
+        new_pairs = {a: p for a, p in all_pairs.items() if a not in st["seen"] and a not in st["open"]}
     except Exception as e:
-        print(f"warn: discovery failed: {e}", file=sys.stderr); new_pairs = {}
+        print(f"warn: discovery failed: {e}", file=sys.stderr); new_pairs = {}; all_pairs = {}
     watch = st.setdefault("watch", {})
     for addr, p in new_pairs.items():
         mc = p.get("marketCap") or p.get("fdv") or 0
@@ -244,7 +248,7 @@ def main():
         try:
             # 1) winners: refresh watched tokens (oldest first, 90 per run) + anything fresh that already ran
             ids = sorted(watch, key=lambda a: watch[a].get("last_check", ""))[:90]
-            live = dict(new_pairs)
+            live = dict(all_pairs)
             live.update(pairs_for([a for a in ids if a not in live], None) if not fx else {})
             for a in ids:
                 watch[a]["last_check"] = ts
