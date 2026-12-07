@@ -259,14 +259,14 @@ def main():
                 h24 = (p.get("priceChange") or {}).get("h24") or 0
                 if mc >= c["winner_mcap"] and (mc >= c["winner_mult"] * mc0 or (age_d <= 3 and h24 >= 500)) \
                         and addr not in reg.winners and len(reg.winners) < 10_000:
-                    n = reg.add_winner(addr)
+                    n = reg.add_winner(addr, exclude={p.get("pairAddress")})
                     notes.append(f"winner {p['baseToken']['symbol']} ({n} early buyers credited)")
             # 2) candidates: liquid fresh tokens, checked for smart early buyers (limited per run)
             cands = [(a, p) for a, p in live.items() if a in watch and passes_liq(p, t, c)
                      and watch[a]["checks"] < c["max_checks_per_token"] and a not in st["open"]
                      and a not in st.setdefault("bought", [])]
             for addr, p in cands[: c["max_wallet_checks_per_run"]]:
-                smart = reg.check_candidate(addr, watch[addr]["checks"] == 0)
+                smart = reg.check_candidate(addr, watch[addr]["checks"] == 0, exclude={p.get("pairAddress")})
                 watch[addr]["checks"] += 1
                 if len(smart) >= c["min_smart"]:
                     picks.append((len(smart), addr, p, smart))

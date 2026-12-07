@@ -61,7 +61,7 @@ def _txs(mint, order, limit=100):
     return (res or {}).get("data") or []
 
 
-def early_buyers(mint, n=100):
+def early_buyers(mint, n=100, exclude=()):
     """Wallets whose balance of `mint` rose in its first n transactions (pools excluded)."""
     txs = _txs(mint, "asc", n)
     ups, downs = {}, {}
@@ -73,7 +73,7 @@ def early_buyers(mint, n=100):
                 downs[owner] = downs.get(owner, 0) + 1
     # the pool/bonding curve sends tokens out on nearly every buy: drop accounts that mostly decrease
     pools = {o for o, k in downs.items() if k >= 0.3 * max(1, len(txs))}
-    return [o for o in ups if o not in pools]
+    return [o for o in ups if o not in pools and o not in exclude]
 
 
 def recent_sellers(mint, wallets, n=100):
@@ -96,10 +96,10 @@ class Registry:
         e = self.s.setdefault(w, {"wins": 0, "seen": 0})
         e[key] += 1
 
-    def add_winner(self, mint):
+    def add_winner(self, mint, exclude=()):
         if mint in self.winners:
             return 0
-        buyers = early_buyers(mint); self.credits += 1
+        buyers = early_buyers(mint, exclude=exclude); self.credits += 1
         for w in buyers:
             self._bump(w, "wins"); self._bump(w, "seen")
         self.winners.append(mint)
@@ -112,9 +112,9 @@ class Registry:
     def smart_count(self):
         return sum(1 for w in self.s if self.is_smart(w))
 
-    def check_candidate(self, mint, first_check):
+    def check_candidate(self, mint, first_check, exclude=()):
         """Returns the smart wallets among this token's early buyers."""
-        buyers = early_buyers(mint); self.credits += 1
+        buyers = early_buyers(mint, exclude=exclude); self.credits += 1
         if first_check:
             for w in buyers:
                 if w in self.s:
