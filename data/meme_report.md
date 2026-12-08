@@ -1,13 +1,14 @@
 # Meme coin paper account
 
-Last run 2026-12-08T19:37:42Z UTC. PAPER ONLY.
+Last run 2026-12-08T20:38:22Z UTC. PAPER ONLY.
 
-Equity $1,600.95 (-20.0%) · cash $1,600.95 · open 0 · realized P&L $-399.05 · fees $24.22 · closed wins/losses 0/6
+Equity $1,597.95 (-20.1%) · cash $1,500.95 · open 1 · realized P&L $-399.05 · fees $27.22 · closed wins/losses 0/6
 
-Wallet layer: on · winners logged 1 · wallets tracked 10 · smart wallets 0 · Helius calls so far 39
+Wallet layer: on · winners logged 1 · wallets tracked 10 · smart wallets 0 · Helius calls so far 41
 
 | Token | Entry | Now | x | Value | Opened |
 |---|---:|---:|---:|---:|---|
+| [SATS](https://dexscreener.com/solana/2tudx36xs36grmvtjfs7m9kwmk3sdpqfzaptdmbnwg4q) | 0.000229 | 0.000229 | 1.00 | $97.00 | 2026-12-08T20:38:22Z |
 
 ## Sold coins: what holding would have done (tracked 7 days after the sale)
 
