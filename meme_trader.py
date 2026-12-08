@@ -12,7 +12,7 @@ Each run:
        not dumping in the last 5 min (> -25%), has a website or X account. One entry per token, ever.
   3. Exits (Kevin's rules): at 2x sell enough to recover the original $100 and let the rest ride;
      the rider exits 40% off its peak, or 25% off peak with sellers outnumbering buyers (proxy for
-     'the wallets sell' until wallet tracking is added). Before 2x: -25% stop, 72 h time exit.
+     'the wallets sell' until wallet tracking is added). Before 2x: -50% stop (Kevin widened it from -25% on 2026-12-08), 72 h time exit.
      Pool liquidity under $5k = rug (sell at half the quoted price).
   4. Costs: 3% per side (DEX fee + slippage + priority fee on small pools).
 
@@ -32,9 +32,9 @@ CFG = {
     "min_age_min": 30, "max_age_h": 24, "min_liq": 25_000, "min_mcap": 100_000, "max_mcap": 5_000_000,
     "min_liq_mcap": 0.05, "min_vol_h1": 25_000, "min_txns_h1": 200, "min_buy_sell": 1.2,
     "min_chg_h1": 0.0, "max_chg_h1": 1000.0, "min_chg_m5": -25.0,
-    "tp1": 2.0, "stop": 0.75, "trail": 0.40, "max_hold_h": 72, "rug_liq": 5_000, "cost": 0.03,
+    "tp1": 2.0, "stop": 0.50, "trail": 0.40, "max_hold_h": 72, "rug_liq": 5_000, "cost": 0.03,
     "min_smart": 2, "smart_bootstrap": 30, "winner_mcap": 1_000_000, "winner_mult": 5.0,
-    "max_wallet_checks_per_run": 8, "max_checks_per_token": 4, "watch_days": 7,
+    "max_wallet_checks_per_run": 8, "max_checks_per_token": 4, "watch_days": 7, "after_days": 7,
 }
 
 
@@ -172,6 +172,10 @@ def main():
                        f"{gross:.2f}", f"{fee:.2f}", why, f"{pnl:+.2f}"])
         if pos["qty"] <= 1e-12 or frac >= 0.999:
             st["wins" if pos.get("took_profit") or pnl > 0 else "losses"] += 1
+            # keep watching the coin after we sell it, to see whether holding would have done better
+            st.setdefault("after", {})[addr] = {
+                "symbol": pos["symbol"], "entry_px": pos["entry_px"], "exit_px": price, "exit_ts": ts,
+                "why": why, "qty": pos.get("qty0", qty), "last_px": price, "peak_px": price, "url": pos.get("url", "")}
             del st["open"][addr]
 
     reg = sw.Registry(st)
@@ -225,6 +229,39 @@ def main():
                 sell(addr, 1.0, px, f"rider exit {mult:.1f}x ({off_peak:.0%} off peak)")
             elif off_peak >= 0.25 and tx.get("sells", 0) > tx.get("buys", 0):
                 sell(addr, 1.0, px, f"rider exit {mult:.1f}x (sellers took over)")
+
+    # ---- after-sale tracking: what would holding have done?
+    after = st.setdefault("after", {})
+    if not st.get("after_backfilled"):
+        st["after_backfilled"] = True
+        tp = os.path.join(d, "meme_trades.csv")
+        if os.path.exists(tp):
+            buys = {}
+            for r in csv.DictReader(open(tp)):
+                if r["side"] == "BUY":
+                    buys[r["token"]] = r
+                elif r["token"] in buys and r["token"] not in st["open"] and r["token"] not in after:
+                    b = buys[r["token"]]
+                    after[r["token"]] = {"symbol": r["symbol"], "entry_px": float(b["price"]),
+                                         "exit_px": float(r["price"]), "exit_ts": r["ts"], "why": r["reason"],
+                                         "qty": float(b["qty"]), "last_px": float(r["price"]),
+                                         "peak_px": float(r["price"]), "url": ""}
+    for a_ in [a_ for a_, x in after.items() if (t - datetime.strptime(x["exit_ts"], "%Y-%m-%dT%H:%M:%SZ")
+               .replace(tzinfo=timezone.utc)).days >= c["after_days"]]:
+        after[a_]["done"] = True
+    live_after = [a_ for a_, x in after.items() if not x.get("done")]
+    if live_after and not fx:
+        try:
+            ap_ = pairs_for(live_after, None)
+            for a_ in live_after:
+                p = ap_.get(a_)
+                if p and p.get("priceUsd"):
+                    x = after[a_]; x["last_px"] = float(p["priceUsd"]); x["last_ts"] = ts
+                    x["peak_px"] = max(x["peak_px"], x["last_px"])
+                    x["liq"] = (p.get("liquidity") or {}).get("usd") or 0
+                    x["url"] = x.get("url") or p.get("url", "")
+        except Exception as e:
+            print(f"warn: after-sale tracking failed: {e}", file=sys.stderr)
 
     # ---- new entries
     try:
@@ -287,7 +324,7 @@ def main():
         fee = c["bet"] * c["cost"]
         qty = (c["bet"] - fee) / px
         st["cash"] -= c["bet"]; st["fees"] += fee
-        st["open"][addr] = {"symbol": p["baseToken"]["symbol"], "qty": qty, "entry_px": px, "last_px": px,
+        st["open"][addr] = {"symbol": p["baseToken"]["symbol"], "qty": qty, "qty0": qty, "entry_px": px, "last_px": px,
                             "cost_basis": c["bet"], "opened": ts, "url": p.get("url", ""), "smart": smart}
         st.setdefault("bought", []).append(addr)
         why = f"{nsmart} smart wallets" if nsmart else "momentum (wallet list still building)"
@@ -317,6 +354,21 @@ def main():
     for addr, pos in st["open"].items():
         lines.append(f"| [{pos['symbol']}]({pos['url']}) | {pos['entry_px']:.6g} | {pos['last_px']:.6g} | "
                      f"{pos['last_px']/pos['entry_px']:.2f} | ${pos['qty']*pos['last_px']:,.2f} | {pos['opened']} |")
+    af = st.get("after", {})
+    if af:
+        sold_v = held_v = 0.0
+        lines += ["", "## Sold coins: what holding would have done (tracked 7 days after the sale)", "",
+                  "| Token | Sold | Why | Entry | Sold at | Now | Best since | Now vs entry | Best vs entry |",
+                  "|---|---|---|---:|---:|---:|---:|---:|---:|"]
+        for addr, x in sorted(af.items(), key=lambda kv: kv[1]["exit_ts"]):
+            e = x["entry_px"]
+            lines.append(f"| {x['symbol']} | {x['exit_ts'][:16].replace('T', ' ')} | {x['why']} | {e:.4g} | "
+                         f"{x['exit_px']:.4g} | {x['last_px']:.4g} | {x['peak_px']:.4g} | {x['last_px']/e:.2f}x | {x['peak_px']/e:.2f}x |")
+            sold_v += x["qty"] * x["exit_px"]; held_v += x["qty"] * x["last_px"]
+        lines += ["", f"Sold for ${sold_v:,.2f} in total; holding every one to now would be worth ${held_v:,.2f} "
+                      f"({'holding better' if held_v > sold_v else 'selling better'} by ${abs(held_v - sold_v):,.2f}, before costs)."]
+        st["after_summary"] = {"sold": round(sold_v, 2), "held": round(held_v, 2), "n": len(af)}
+        json.dump(st, open(sp, "w"))
     open(os.path.join(d, "meme_report.md"), "w").write("\n".join(lines) + "\n")
     print(f"{ts} meme equity={eq:.2f} open={len(st['open'])} trades={len(trades)}")
 
