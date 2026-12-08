@@ -12,3 +12,8 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-08T15:37:30Z,meme,SELL,Flokimas,8euSAnEHb8TGUR2KiXN8jvSmKQJAMqqnJFs2TLPGpump,171712,0.0002826,48.53,1.46,stop loss 0.50x,-52.93
 2026-12-08T16:38:22Z,meme,SELL,Poppy,6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8,461027,0.0001404,64.73,1.94,stop loss 0.67x,-37.21
 2026-12-08T20:38:22Z,meme,BUY,SATS,DZmXWwSuzxfCw7WFVT4V2WqUYeFogYnbnYKiru7JETCH,423581,0.000229,100.00,3.00,"momentum (wallet list still building); liq $39,812, mcap $229,064",
+2026-12-08T22:37:35Z,meme,BUY,Cepsey,59ZDQGCSnABkmSHx5WZNQ2hR1NfK5q8nFYxxMwgcpump,93992.2,0.001032,100.00,3.00,"7 smart wallets; liq $67,612, mcap $1,032,446",
+2026-12-08T22:37:35Z,meme,BUY,ALM,BqAxNGA9h6Aib8ByZTg4tre3v98iH3vijMceF568pump,94083.4,0.001031,100.00,3.00,"6 smart wallets; liq $268,743, mcap $1,031,039",
+2026-12-08T22:37:35Z,meme,BUY,UEI,9djms1XRzFfGYBbZAnBKHtFHemJtmat9DDq2N4rZpump,171955,0.0005641,100.00,3.00,"6 smart wallets; liq $48,783, mcap $563,916",
+2026-12-08T22:37:35Z,meme,BUY,SI,J1CZoX5MAuyhrakEvXjKwRspV4yQNFW2BfTCXn3jpump,329372,0.0002945,100.00,3.00,"5 smart wallets; liq $35,812, mcap $294,466",
+2026-12-08T22:37:35Z,meme,BUY,RWA,HgvzPNvSUq6QPdSxcjavAwi6CHGVdH8kANqZtbWZpump,409455,0.0002369,100.00,3.00,"5 smart wallets; liq $31,320, mcap $236,911",
