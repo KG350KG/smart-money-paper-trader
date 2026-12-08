@@ -1,6 +1,6 @@
 # Meme coin paper account
 
-Last run 2026-12-08T18:37:53Z UTC. PAPER ONLY.
+Last run 2026-12-08T19:37:42Z UTC. PAPER ONLY.
 
 Equity $1,600.95 (-20.0%) · cash $1,600.95 · open 0 · realized P&L $-399.05 · fees $24.22 · closed wins/losses 0/6
 
@@ -16,8 +16,8 @@ Wallet layer: on · winners logged 1 · wallets tracked 10 · smart wallets 0 ·
 | SCHROD | 2026-12-08 01:37 | rug (liquidity $1,512) | 0.0002582 | 6.455e-07 | 1.283e-06 | 1.283e-06 | 0.00x | 0.00x |
 | SANTAPEPE | 2026-12-08 01:37 | rug (liquidity $1,335) | 0.0002434 | 6.285e-07 | 1.212e-06 | 1.212e-06 | 0.00x | 0.00x |
 | BitJesus | 2026-12-08 07:37 | stop loss 0.40x | 0.0003349 | 0.0001351 | 1.189e-06 | 0.0001351 | 0.00x | 0.40x |
-| MIM | 2026-12-08 08:38 | stop loss 0.56x | 0.0003961 | 0.0002217 | 1.694e-06 | 0.0002217 | 0.00x | 0.56x |
-| Flokimas | 2026-12-08 15:37 | stop loss 0.50x | 0.0005649 | 0.0002826 | 1.375e-06 | 0.0002826 | 0.00x | 0.50x |
-| Poppy | 2026-12-08 16:38 | stop loss 0.67x | 0.0002104 | 0.0001404 | 0.000115 | 0.0001404 | 0.55x | 0.67x |
+| MIM | 2026-12-08 08:38 | stop loss 0.56x | 0.0003961 | 0.0002217 | 1.63e-06 | 0.0002217 | 0.00x | 0.56x |
+| Flokimas | 2026-12-08 15:37 | stop loss 0.50x | 0.0005649 | 0.0002826 | 1.371e-06 | 0.0002826 | 0.00x | 0.50x |
+| Poppy | 2026-12-08 16:38 | stop loss 0.67x | 0.0002104 | 0.0001404 | 0.0001167 | 0.0001404 | 0.55x | 0.67x |
 
-Sold for $207.17 in total; holding every one to now would be worth $54.98 (selling better by $152.19, before costs).
+Sold for $207.17 in total; holding every one to now would be worth $55.75 (selling better by $151.42, before costs).
