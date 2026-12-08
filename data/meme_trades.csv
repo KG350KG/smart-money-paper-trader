@@ -5,3 +5,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-08T01:37:39Z,meme,SELL,SCHROD,467MibxQuzAGcHPCyCrisDMkgq457Do2fR42E12qpump,375678,6.455e-07,0.24,0.01,"rug (liquidity $1,512)",-99.76
 2026-12-08T01:37:39Z,meme,SELL,SANTAPEPE,ES6yxEFnwSY7bB37wwdDVhFQmyJhw39FHYLSoY6ypump,398521,6.285e-07,0.25,0.01,"rug (liquidity $1,335)",-99.76
 2026-12-08T01:37:39Z,meme,BUY,BitJesus,CcGypbPxD7Q4iMBNjwwsNyLQoMLdZVJyy4kYDqDMpump,289639,0.0003349,100.00,3.00,"momentum (wallet list still building); liq $37,460, mcap $334,918",
+2026-12-08T03:38:32Z,meme,BUY,Flokimas,8euSAnEHb8TGUR2KiXN8jvSmKQJAMqqnJFs2TLPGpump,171712,0.0005649,100.00,3.00,"momentum (wallet list still building); liq $48,757, mcap $564,906",
