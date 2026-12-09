@@ -4,12 +4,15 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          for m in 6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8 ES6yxEFnwSY7bB37wwdDVhFQmyJhw39FHYLSoY6ypump; do
-            echo "== $m"
-            curl -s -m 30 -A "Mozilla/5.0" "https://api.rugcheck.xyz/v1/tokens/$m/report" -o r.json -w "HTTP %{http_code}\n"
-            jq -c '{mintAuthority, freezeAuthority, score, score_normalised, rugged, totalHolders, totalLPProviders, totalMarketLiquidity, creator, creatorBalance, risks: [.risks[]? | {name, level, value}], top: [.topHolders[]? | {pct, insider, owner}][0:12], markets: [.markets[]? | {marketType, lp: (.lp | {lpLockedPct, lpLocked, lpUnlocked, lpTotalSupply})}], graphInsidersDetected, insiderNetworks: (.insiderNetworks|length)}' r.json | head -c 6000
-            echo
-            jq -c 'keys' r.json
-            curl -s -m 30 -A "Mozilla/5.0" "https://api.rugcheck.xyz/v1/tokens/$m/report/summary" | head -c 1500; echo
-          done
+          python3 - <<'PY'
+          import meme_trader as m
+          for a in ["6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8", "ES6yxEFnwSY7bB37wwdDVhFQmyJhw39FHYLSoY6ypump",
+                    "9djms1XRzFfGYBbZAnBKHtFHemJtmat9DDq2N4rZpump", "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+                    "CcGypbPxD7Q4iMBNjwwsNyLQoMLdZVJyy4kYDqDMpump", "8euSAnEHb8TGUR2KiXN8jvSmKQJAMqqnJFs2TLPGpump"]:
+              try:
+                  print(a[:8], m.rug_check(a, None, m.CFG))
+              except Exception as e:
+                  print(a[:8], "ERR", e)
+          PY

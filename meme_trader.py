@@ -29,12 +29,15 @@ DS = "https://api.dexscreener.com"
 UA = "Mozilla/5.0 (paper-trader research bot)"
 CFG = {
     "start_cash": 2000.0, "bet": 100.0, "max_new_per_run": 5, "max_open": 15,
-    "min_age_min": 30, "max_age_h": 24, "min_liq": 25_000, "min_mcap": 100_000, "max_mcap": 5_000_000,
+    "min_age_min": 60, "max_age_h": 24, "min_liq": 50_000, "min_mcap": 100_000, "max_mcap": 5_000_000,
     "min_liq_mcap": 0.05, "min_vol_h1": 25_000, "min_txns_h1": 200, "min_buy_sell": 1.2,
     "min_chg_h1": 0.0, "max_chg_h1": 1000.0, "min_chg_m5": -25.0,
     "tp1": 2.0, "stop": 0.50, "trail": 0.40, "max_hold_h": 72, "rug_liq": 5_000, "cost": 0.03,
     "min_smart": 2, "smart_bootstrap": 30, "winner_mcap": 1_000_000, "winner_mult": 5.0,
     "max_wallet_checks_per_run": 8, "max_checks_per_token": 4, "watch_days": 7, "after_days": 7,
+    # anti-rug (Kevin, 2026-12-09): RugCheck must show LP >= 90% locked/burned, mint+freeze revoked,
+    # top 10 holders (pools excluded) <= 25%, no "danger" risks; momentum picks paused
+    "min_lp_locked": 90.0, "max_top10": 25.0, "max_rug_checks_per_run": 12, "momentum_picks": False,
 }
 
 
@@ -56,6 +59,61 @@ def get(path):
             if i == 2:
                 raise
             time.sleep(2 * (i + 1))
+
+
+RC = "https://api.rugcheck.xyz/v1/tokens/"
+
+
+def get_url(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read())
+        except Exception:
+            if i == 2:
+                raise
+            time.sleep(2 * (i + 1))
+
+
+def _addrs(x, out):
+    if isinstance(x, str) and 32 <= len(x) <= 44:
+        out.add(x)
+    elif isinstance(x, dict):
+        for v in x.values():
+            _addrs(v, out)
+    elif isinstance(x, list):
+        for v in x:
+            _addrs(v, out)
+    return out
+
+
+def rug_check(mint, pair_addr, c):
+    """RugCheck.xyz safety screen. Returns (ok, reason)."""
+    rep = get_url(RC + mint + "/report")
+    summ = get_url(RC + mint + "/report/summary")
+    if rep.get("rugged"):
+        return False, "flagged rugged"
+    if rep.get("mintAuthority"):
+        return False, "mint authority not revoked"
+    if rep.get("freezeAuthority"):
+        return False, "freeze authority not revoked"
+    lp = summ.get("lpLockedPct")
+    if lp is None or lp < c["min_lp_locked"]:
+        return False, f"LP only {lp or 0:.0f}% locked"
+    danger = [r.get("name", "?") for r in (summ.get("risks") or []) if r.get("level") == "danger"]
+    if danger:
+        return False, "danger: " + ", ".join(danger)[:80]
+    pools = _addrs(rep.get("markets") or [], {pair_addr} if pair_addr else set())
+    for a, v in (rep.get("knownAccounts") or {}).items():
+        if isinstance(v, dict) and str(v.get("type", "")).upper() in ("AMM", "LOCKER"):
+            pools.add(a)
+    hold = [h for h in (rep.get("topHolders") or [])
+            if h.get("owner") not in pools and h.get("address") not in pools][:10]
+    top10 = sum(h.get("pct") or 0 for h in hold)
+    if top10 > c["max_top10"]:
+        return False, f"top 10 holders own {top10:.0f}%"
+    return True, f"LP {lp:.0f}% locked, top10 {top10:.0f}%"
 
 
 def candidates(fx):
@@ -311,15 +369,29 @@ def main():
             print(f"warn: smart wallet layer failed: {e}", file=sys.stderr)
             notes.append(f"wallet layer error: {str(e)[:120]}")
     # bootstrap: until enough smart wallets are known, also take momentum picks
-    if not sw.enabled() or reg.smart_count() < c["smart_bootstrap"]:
+    if c["momentum_picks"] and (not sw.enabled() or reg.smart_count() < c["smart_bootstrap"]):
         for addr, p in new_pairs.items():
             ok, why = passes(p, t, c)
             if ok and addr not in [x[1] for x in picks]:
                 picks.append((0, addr, p, []))
     picks.sort(key=lambda x: (-x[0], -(((x[2].get("volume") or {}).get("h1")) or 0)))
-    for nsmart, addr, p, smart in picks[: c["max_new_per_run"]]:
-        if len(st["open"]) >= c["max_open"] or st["cash"] < c["bet"]:
+    rc_left = c["max_rug_checks_per_run"]; n_new = 0
+    for nsmart, addr, p, smart in picks:
+        if n_new >= c["max_new_per_run"] or len(st["open"]) >= c["max_open"] or st["cash"] < c["bet"]:
             break
+        if not fx:
+            if rc_left <= 0:
+                break
+            rc_left -= 1
+            try:
+                ok, why_rc = rug_check(addr, p.get("pairAddress"), c)
+            except Exception as e:
+                ok, why_rc = False, f"rugcheck error {str(e)[:60]}"
+            if not ok:
+                notes.append(f"skipped {p['baseToken']['symbol']} ({nsmart} smart wallets): {why_rc}")
+                st.setdefault("bought", []).append(addr)  # do not re-check every run
+                continue
+        n_new += 1
         px = float(p["priceUsd"])
         fee = c["bet"] * c["cost"]
         qty = (c["bet"] - fee) / px
