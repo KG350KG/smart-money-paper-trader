@@ -22,3 +22,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-08T23:37:43Z,meme,BUY,BITCAT,EiM3h4mnZR9xuWysArnUSJoR577gWNxDfY2QLFTYpump,330607,0.0002934,100.00,3.00,"4 smart wallets; liq $35,820, mcap $293,370",
 2026-12-09T00:38:33Z,meme,SELL,Cepsey,59ZDQGCSnABkmSHx5WZNQ2hR1NfK5q8nFYxxMwgcpump,93992.2,6.355e-07,0.06,0.00,"rug (liquidity $1,388)",-99.94
 2026-12-09T05:37:38Z,meme,SELL,SATS,DZmXWwSuzxfCw7WFVT4V2WqUYeFogYnbnYKiru7JETCH,423581,0.0001079,45.70,1.37,stop loss 0.47x,-55.67
+2026-12-09T06:37:31Z,meme,BUY,SATOSHIT,GABCTXA7oYhbcEK1QXwk64aVkR8wPgMdnR4av8HTpump,532674,0.0001821,100.00,3.00,"2 smart wallets; liq $28,094, mcap $182,056",
