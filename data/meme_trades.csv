@@ -27,3 +27,5 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-09T15:38:31Z,meme,SELL,BITCAT,EiM3h4mnZR9xuWysArnUSJoR577gWNxDfY2QLFTYpump,330607,7.1e-07,0.23,0.01,"rug (liquidity $1,675)",-99.77
 2026-12-09T15:38:31Z,meme,SELL,SATOSHIT,GABCTXA7oYhbcEK1QXwk64aVkR8wPgMdnR4av8HTpump,246162,0.0004188,103.09,3.09,took out original $100 at 2.3x,+53.79
 2026-12-09T17:37:42Z,meme,BUY,BUFDOG,8VYWv4je4PqcQuCWaTJFL5G7E8FsuMCBXNn3Cnnopump,600619,0.0001615,100.00,3.00,"momentum (wallet list still building); liq $25,598, mcap $161,527",
+2026-12-09T18:37:40Z,meme,SELL,BUFDOG,8VYWv4je4PqcQuCWaTJFL5G7E8FsuMCBXNn3Cnnopump,600619,5.92e-07,0.36,0.01,"rug (liquidity $1,223)",-99.66
+2026-12-09T18:37:40Z,meme,BUY,SAH,4Sbf8k333496oVVrL152txSpkbFbmCBkz93N8SJSpump,641534,0.0001512,100.00,3.00,"momentum (wallet list still building); liq $26,781, mcap $151,220",
