@@ -1,0 +1,15 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for m in 6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8 ES6yxEFnwSY7bB37wwdDVhFQmyJhw39FHYLSoY6ypump; do
+            echo "== $m"
+            curl -s -m 30 -A "Mozilla/5.0" "https://api.rugcheck.xyz/v1/tokens/$m/report" -o r.json -w "HTTP %{http_code}\n"
+            jq -c '{mintAuthority, freezeAuthority, score, score_normalised, rugged, totalHolders, totalLPProviders, totalMarketLiquidity, creator, creatorBalance, risks: [.risks[]? | {name, level, value}], top: [.topHolders[]? | {pct, insider, owner}][0:12], markets: [.markets[]? | {marketType, lp: (.lp | {lpLockedPct, lpLocked, lpUnlocked, lpTotalSupply})}], graphInsidersDetected, insiderNetworks: (.insiderNetworks|length)}' r.json | head -c 6000
+            echo
+            jq -c 'keys' r.json
+            curl -s -m 30 -A "Mozilla/5.0" "https://api.rugcheck.xyz/v1/tokens/$m/report/summary" | head -c 1500; echo
+          done
