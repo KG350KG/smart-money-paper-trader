@@ -2,3 +2,5 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-10T04:29:28Z,meme,BUY,CLAWDE,HScgBMFKFLQnN3LkU4mBmDTfrSiwzRzGT3ZM5a3apump,135079,0.0007181,100.00,3.00,"2 smart wallets; liq $57,675, mcap $716,757",
 2026-12-10T08:37:36Z,meme,BUY,Cupsey,8nLYWB1q3aAHuMJznxQJpGgazyWo6uxEKxQchmuypump,59655.6,0.001626,100.00,3.00,"3 smart wallets; liq $87,703, mcap $1,609,327",
 2026-12-10T16:10:17Z,meme,SELL,Cupsey,8nLYWB1q3aAHuMJznxQJpGgazyWo6uxEKxQchmuypump,59655.6,6.485e-07,0.04,0.00,"rug (liquidity $1,652)",-99.96
+2026-12-10T19:37:52Z,meme,BUY,BITPE,4y9vKsAbgB4nZNQ8s2QxWm5BVN4hPexvhAFK56UPpump,145014,0.0006689,100.00,3.00,"6 smart wallets; liq $54,517, mcap $668,839",
+2026-12-10T19:37:52Z,meme,BUY,QLAUDIA,5EvEufqrXMHktjVvsZEG1RJPq13tTJvrxvCqRATgpump,144668,0.0006705,100.00,3.00,"4 smart wallets; liq $53,664, mcap $670,257",
