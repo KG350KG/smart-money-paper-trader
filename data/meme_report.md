@@ -1,6 +1,6 @@
 # Meme coin paper account
 
-Last run 2026-12-10T17:37:40Z UTC. PAPER ONLY.
+Last run 2026-12-10T18:37:48Z UTC. PAPER ONLY.
 
 Equity $1,939.44 (-3.0%) · cash $1,800.04 · open 1 · realized P&L $-99.96 · fees $6.00 · closed wins/losses 0/1
 
@@ -14,6 +14,6 @@ Wallet layer: on · winners logged 9 · wallets tracked 86 · smart wallets 13 �
 
 | Token | Sold | Why | Entry | Sold at | Now | Best since | Now vs entry | Best vs entry |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| Cupsey | 2026-12-10 16:10 | rug (liquidity $1,652) | 0.001626 | 6.485e-07 | 1.262e-06 | 1.262e-06 | 0.00x | 0.00x |
+| Cupsey | 2026-12-10 16:10 | rug (liquidity $1,652) | 0.001626 | 6.485e-07 | 1.269e-06 | 1.269e-06 | 0.00x | 0.00x |
 
 Sold for $0.04 in total; holding every one to now would be worth $0.08 (holding better by $0.04, before costs).
