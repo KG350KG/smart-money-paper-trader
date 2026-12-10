@@ -203,6 +203,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default="data")
     ap.add_argument("--fixture")
+    ap.add_argument("--exits-only", action="store_true",
+                    help="quick price check of open positions only (no scanning, no buys)")
     ap.add_argument("--probe", help="print early buyers of a mint via Helius and exit")
     a = ap.parse_args()
     if a.probe:
@@ -307,7 +309,7 @@ def main():
     for a_ in [a_ for a_, x in after.items() if (t - datetime.strptime(x["exit_ts"], "%Y-%m-%dT%H:%M:%SZ")
                .replace(tzinfo=timezone.utc)).days >= c["after_days"]]:
         after[a_]["done"] = True
-    live_after = [a_ for a_, x in after.items() if not x.get("done")]
+    live_after = [] if a.exits_only else [a_ for a_, x in after.items() if not x.get("done")]
     if live_after and not fx:
         try:
             ap_ = pairs_for(live_after, None)
@@ -323,7 +325,7 @@ def main():
 
     # ---- new entries
     try:
-        all_addrs = candidates(fx)
+        all_addrs = [] if a.exits_only else candidates(fx)
         all_pairs = pairs_for(all_addrs, fx) if all_addrs else {}
         new_pairs = {a: p for a, p in all_pairs.items() if a not in st["seen"] and a not in st["open"]}
     except Exception as e:
@@ -339,7 +341,7 @@ def main():
         del watch[addr]
 
     picks = []
-    if sw.enabled():
+    if sw.enabled() and not a.exits_only:
         try:
             # 1) winners: refresh watched tokens (oldest first, 90 per run) + anything fresh that already ran
             ids = sorted(watch, key=lambda a: watch[a].get("last_check", ""))[:90]
