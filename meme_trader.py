@@ -38,7 +38,15 @@ CFG = {
     # anti-rug (Kevin, 2026-12-09): RugCheck must show LP >= 90% locked/burned, mint+freeze revoked,
     # top 10 holders (pools excluded) <= 25%, no "danger" risks; momentum picks paused
     "min_lp_locked": 90.0, "max_top10": 25.0, "max_rug_checks_per_run": 12, "momentum_picks": False,
+    # blocked wallet group (Kevin, 2026-12-11): the same 3 wallets led us into CLAWDE, Cupsey, PQC,
+    # BITPE and QLAUDIA in run 2 (net -$200 on $500, 4 of 5 lost over 50%). They never count as smart.
+    "blocked_wallets": [
+        "7NNzakXLFv2VfhUuoZ9i4Uy4f63BDJcR96tMCucXa6KL",
+        "DhWHbyRna55vPQaSyMFVHuZWWatxqYNXztxRP9ruf9Z4",
+        "Fn9n3ftUzjhcmoLwXbTqJdATzamCp3xPEu4LmLSS8ELr",
+    ],
 }
+sw.BLOCKED.update(CFG["blocked_wallets"])
 
 
 def now():

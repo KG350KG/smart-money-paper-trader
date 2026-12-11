@@ -1,12 +1,1 @@
 ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
-2026-12-10T04:29:28Z,meme,BUY,CLAWDE,HScgBMFKFLQnN3LkU4mBmDTfrSiwzRzGT3ZM5a3apump,135079,0.0007181,100.00,3.00,"2 smart wallets; liq $57,675, mcap $716,757",
-2026-12-10T08:37:36Z,meme,BUY,Cupsey,8nLYWB1q3aAHuMJznxQJpGgazyWo6uxEKxQchmuypump,59655.6,0.001626,100.00,3.00,"3 smart wallets; liq $87,703, mcap $1,609,327",
-2026-12-10T16:10:17Z,meme,SELL,Cupsey,8nLYWB1q3aAHuMJznxQJpGgazyWo6uxEKxQchmuypump,59655.6,6.485e-07,0.04,0.00,"rug (liquidity $1,652)",-99.96
-2026-12-10T19:37:52Z,meme,BUY,BITPE,4y9vKsAbgB4nZNQ8s2QxWm5BVN4hPexvhAFK56UPpump,145014,0.0006689,100.00,3.00,"6 smart wallets; liq $54,517, mcap $668,839",
-2026-12-10T19:37:52Z,meme,BUY,QLAUDIA,5EvEufqrXMHktjVvsZEG1RJPq13tTJvrxvCqRATgpump,144668,0.0006705,100.00,3.00,"4 smart wallets; liq $53,664, mcap $670,257",
-2026-12-10T20:00:15Z,meme,SELL,CLAWDE,HScgBMFKFLQnN3LkU4mBmDTfrSiwzRzGT3ZM5a3apump,135079,0.0002499,33.76,1.01,stop loss 0.35x,-67.26
-2026-12-10T20:04:26Z,meme,BUY,PQC,ERwKjzpVXddxt5bt24Pd8VSCFqZpEEQZGxbuSZuzpump,146570,0.0006618,100.00,3.00,"4 smart wallets; liq $54,820, mcap $661,627",
-2026-12-10T20:20:19Z,meme,SELL,PQC,ERwKjzpVXddxt5bt24Pd8VSCFqZpEEQZGxbuSZuzpump,146570,7.865e-05,11.53,0.35,stop loss 0.12x,-88.82
-2026-12-11T02:30:15Z,meme,SELL,BITPE,4y9vKsAbgB4nZNQ8s2QxWm5BVN4hPexvhAFK56UPpump,64919.9,0.001588,103.09,3.09,took out original $100 at 2.4x,+55.23
-2026-12-11T08:10:18Z,meme,SELL,BITPE,4y9vKsAbgB4nZNQ8s2QxWm5BVN4hPexvhAFK56UPpump,80094.3,0.001408,112.77,3.38,rider exit 2.1x (sellers took over),+54.16
-2026-12-11T21:10:15Z,meme,SELL,QLAUDIA,5EvEufqrXMHktjVvsZEG1RJPq13tTJvrxvCqRATgpump,144668,0.000264,38.19,1.15,stop loss 0.39x,-62.95

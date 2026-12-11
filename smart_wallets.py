@@ -17,6 +17,8 @@ import json, os, time, urllib.request
 
 KEY = os.environ.get("HELIUS_API_KEY", "").strip()
 RPC = "https://mainnet.helius-rpc.com/?api-key="
+# Wallets that never count as smart (set by meme_trader from CFG["blocked_wallets"]).
+BLOCKED = set()
 
 
 def enabled():
@@ -106,6 +108,8 @@ class Registry:
         return len(buyers)
 
     def is_smart(self, w):
+        if w in BLOCKED:
+            return False
         e = self.s.get(w)
         return bool(e) and e["wins"] >= 2 and e["wins"] / max(1, e["seen"]) >= 0.25
 
