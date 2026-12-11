@@ -7,3 +7,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-10T20:00:15Z,meme,SELL,CLAWDE,HScgBMFKFLQnN3LkU4mBmDTfrSiwzRzGT3ZM5a3apump,135079,0.0002499,33.76,1.01,stop loss 0.35x,-67.26
 2026-12-10T20:04:26Z,meme,BUY,PQC,ERwKjzpVXddxt5bt24Pd8VSCFqZpEEQZGxbuSZuzpump,146570,0.0006618,100.00,3.00,"4 smart wallets; liq $54,820, mcap $661,627",
 2026-12-10T20:20:19Z,meme,SELL,PQC,ERwKjzpVXddxt5bt24Pd8VSCFqZpEEQZGxbuSZuzpump,146570,7.865e-05,11.53,0.35,stop loss 0.12x,-88.82
+2026-12-11T02:30:15Z,meme,SELL,BITPE,4y9vKsAbgB4nZNQ8s2QxWm5BVN4hPexvhAFK56UPpump,64919.9,0.001588,103.09,3.09,took out original $100 at 2.4x,+55.23
