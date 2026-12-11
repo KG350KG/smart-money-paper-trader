@@ -9,3 +9,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-10T20:20:19Z,meme,SELL,PQC,ERwKjzpVXddxt5bt24Pd8VSCFqZpEEQZGxbuSZuzpump,146570,7.865e-05,11.53,0.35,stop loss 0.12x,-88.82
 2026-12-11T02:30:15Z,meme,SELL,BITPE,4y9vKsAbgB4nZNQ8s2QxWm5BVN4hPexvhAFK56UPpump,64919.9,0.001588,103.09,3.09,took out original $100 at 2.4x,+55.23
 2026-12-11T08:10:18Z,meme,SELL,BITPE,4y9vKsAbgB4nZNQ8s2QxWm5BVN4hPexvhAFK56UPpump,80094.3,0.001408,112.77,3.38,rider exit 2.1x (sellers took over),+54.16
+2026-12-11T21:10:15Z,meme,SELL,QLAUDIA,5EvEufqrXMHktjVvsZEG1RJPq13tTJvrxvCqRATgpump,144668,0.000264,38.19,1.15,stop loss 0.39x,-62.95

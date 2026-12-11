@@ -1,14 +1,13 @@
 # Meme coin paper account
 
-Last run 2026-12-11T20:37:37Z UTC. PAPER ONLY.
+Last run 2026-12-11T21:10:15Z UTC. PAPER ONLY.
 
-Equity $1,820.81 (-9.0%) · cash $1,753.35 · open 1 · realized P&L $-146.65 · fees $22.84 · closed wins/losses 1/3
+Equity $1,790.40 (-10.5%) · cash $1,790.40 · open 0 · realized P&L $-209.60 · fees $23.98 · closed wins/losses 1/4
 
 Wallet layer: on · winners logged 12 · wallets tracked 154 · smart wallets 13 · Helius calls so far 125
 
 | Token | Entry | Now | x | Value | Opened |
 |---|---:|---:|---:|---:|---|
-| [QLAUDIA](https://dexscreener.com/solana/6wzsmoqwfnf8bocbdchfhjk6ex7tg8x6fz9zfiy93jc8) | 0.0006705 | 0.0004663 | 0.70 | $67.46 | 2026-12-10T19:37:52Z |
 
 ## Sold coins: what holding would have done (tracked 7 days after the sale)
 
@@ -18,5 +17,6 @@ Wallet layer: on · winners logged 12 · wallets tracked 154 · smart wallets 13
 | CLAWDE | 2026-12-10 20:00 | stop loss 0.35x | 0.0007181 | 0.0002499 | 1.203e-06 | 0.0002844 | 0.00x | 0.40x |
 | PQC | 2026-12-10 20:20 | stop loss 0.12x | 0.0006618 | 7.865e-05 | 1.201e-06 | 7.865e-05 | 0.00x | 0.12x |
 | BITPE | 2026-12-11 08:10 | rider exit 2.1x (sellers took over) | 0.0006689 | 0.001408 | 3.086e-05 | 0.00178 | 0.05x | 2.66x |
+| QLAUDIA | 2026-12-11 21:10 | stop loss 0.39x | 0.0006705 | 0.000264 | 0.000264 | 0.000264 | 0.39x | 0.39x |
 
-Sold for $249.50 in total; holding every one to now would be worth $4.88 (selling better by $244.62, before costs).
+Sold for $287.69 in total; holding every one to now would be worth $43.08 (selling better by $244.62, before costs).
