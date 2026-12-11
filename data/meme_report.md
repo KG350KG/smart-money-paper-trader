@@ -1,15 +1,15 @@
 # Meme coin paper account
 
-Last run 2026-12-11T07:30:16Z UTC. PAPER ONLY.
+Last run 2026-12-11T07:50:14Z UTC. PAPER ONLY.
 
-Equity $1,918.23 (-4.1%) · cash $1,643.96 · open 2 · realized P&L $-200.81 · fees $19.45 · closed wins/losses 0/3
+Equity $1,912.08 (-4.4%) · cash $1,643.96 · open 2 · realized P&L $-200.81 · fees $19.45 · closed wins/losses 0/3
 
-Wallet layer: on · winners logged 12 · wallets tracked 154 · smart wallets 13 · Helius calls so far 121
+Wallet layer: on · winners logged 12 · wallets tracked 154 · smart wallets 13 · Helius calls so far 122
 
 | Token | Entry | Now | x | Value | Opened |
 |---|---:|---:|---:|---:|---|
-| [BITPE](https://dexscreener.com/solana/bmjsp7h1terxaipu2sakiew2t1nnrivhhyfsek3cz5ds) | 0.0006689 | 0.001488 | 2.22 | $119.18 | 2026-12-10T19:37:52Z |
-| [QLAUDIA](https://dexscreener.com/solana/6wzsmoqwfnf8bocbdchfhjk6ex7tg8x6fz9zfiy93jc8) | 0.0006705 | 0.001072 | 1.60 | $155.08 | 2026-12-10T19:37:52Z |
+| [BITPE](https://dexscreener.com/solana/bmjsp7h1terxaipu2sakiew2t1nnrivhhyfsek3cz5ds) | 0.0006689 | 0.001348 | 2.02 | $107.97 | 2026-12-10T19:37:52Z |
+| [QLAUDIA](https://dexscreener.com/solana/6wzsmoqwfnf8bocbdchfhjk6ex7tg8x6fz9zfiy93jc8) | 0.0006705 | 0.001107 | 1.65 | $160.15 | 2026-12-10T19:37:52Z |
 
 ## Sold coins: what holding would have done (tracked 7 days after the sale)
 
