@@ -1,14 +1,14 @@
 # Meme coin paper account
 
-Last run 2026-12-11T10:37:47Z UTC. PAPER ONLY.
+Last run 2026-12-11T11:37:52Z UTC. PAPER ONLY.
 
-Equity $1,890.96 (-5.5%) · cash $1,753.35 · open 1 · realized P&L $-146.65 · fees $22.84 · closed wins/losses 1/3
+Equity $1,871.23 (-6.4%) · cash $1,753.35 · open 1 · realized P&L $-146.65 · fees $22.84 · closed wins/losses 1/3
 
-Wallet layer: on · winners logged 12 · wallets tracked 154 · smart wallets 13 · Helius calls so far 123
+Wallet layer: on · winners logged 12 · wallets tracked 154 · smart wallets 13 · Helius calls so far 124
 
 | Token | Entry | Now | x | Value | Opened |
 |---|---:|---:|---:|---:|---|
-| [QLAUDIA](https://dexscreener.com/solana/6wzsmoqwfnf8bocbdchfhjk6ex7tg8x6fz9zfiy93jc8) | 0.0006705 | 0.0009512 | 1.42 | $137.61 | 2026-12-10T19:37:52Z |
+| [QLAUDIA](https://dexscreener.com/solana/6wzsmoqwfnf8bocbdchfhjk6ex7tg8x6fz9zfiy93jc8) | 0.0006705 | 0.0008148 | 1.22 | $117.88 | 2026-12-10T19:37:52Z |
 
 ## Sold coins: what holding would have done (tracked 7 days after the sale)
 
@@ -17,6 +17,6 @@ Wallet layer: on · winners logged 12 · wallets tracked 154 · smart wallets 13
 | Cupsey | 2026-12-10 16:10 | rug (liquidity $1,652) | 0.001626 | 6.485e-07 | 1.188e-06 | 1.294e-06 | 0.00x | 0.00x |
 | CLAWDE | 2026-12-10 20:00 | stop loss 0.35x | 0.0007181 | 0.0002499 | 1.503e-06 | 0.0002844 | 0.00x | 0.40x |
 | PQC | 2026-12-10 20:20 | stop loss 0.12x | 0.0006618 | 7.865e-05 | 1.202e-06 | 7.865e-05 | 0.00x | 0.12x |
-| BITPE | 2026-12-11 08:10 | rider exit 2.1x (sellers took over) | 0.0006689 | 0.001408 | 0.00178 | 0.00178 | 2.66x | 2.66x |
+| BITPE | 2026-12-11 08:10 | rider exit 2.1x (sellers took over) | 0.0006689 | 0.001408 | 0.001762 | 0.00178 | 2.63x | 2.66x |
 
-Sold for $249.50 in total; holding every one to now would be worth $258.58 (holding better by $9.07, before costs).
+Sold for $249.50 in total; holding every one to now would be worth $255.97 (holding better by $6.46, before costs).
