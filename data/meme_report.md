@@ -1,17 +1,15 @@
 # Meme coin paper account
 
-Last run 2026-12-11T04:37:43Z UTC. PAPER ONLY.
+Last run 2026-12-11T05:37:35Z UTC. PAPER ONLY.
 
-Equity $1,964.18 (-1.8%) · cash $1,643.96 · open 2 · realized P&L $-200.81 · fees $19.45 · closed wins/losses 0/3
+Equity $1,938.29 (-3.1%) · cash $1,643.96 · open 2 · realized P&L $-200.81 · fees $19.45 · closed wins/losses 0/3
 
-Wallet layer: on · winners logged 12 · wallets tracked 154 · smart wallets 13 · Helius calls so far 118
-
-- winner QLAUDIA (32 early buyers credited)
+Wallet layer: on · winners logged 12 · wallets tracked 154 · smart wallets 13 · Helius calls so far 119
 
 | Token | Entry | Now | x | Value | Opened |
 |---|---:|---:|---:|---:|---|
-| [BITPE](https://dexscreener.com/solana/bmjsp7h1terxaipu2sakiew2t1nnrivhhyfsek3cz5ds) | 0.0006689 | 0.001975 | 2.95 | $158.19 | 2026-12-10T19:37:52Z |
-| [QLAUDIA](https://dexscreener.com/solana/6wzsmoqwfnf8bocbdchfhjk6ex7tg8x6fz9zfiy93jc8) | 0.0006705 | 0.00112 | 1.67 | $162.03 | 2026-12-10T19:37:52Z |
+| [BITPE](https://dexscreener.com/solana/bmjsp7h1terxaipu2sakiew2t1nnrivhhyfsek3cz5ds) | 0.0006689 | 0.001641 | 2.45 | $131.43 | 2026-12-10T19:37:52Z |
+| [QLAUDIA](https://dexscreener.com/solana/6wzsmoqwfnf8bocbdchfhjk6ex7tg8x6fz9zfiy93jc8) | 0.0006705 | 0.001126 | 1.68 | $162.90 | 2026-12-10T19:37:52Z |
 
 ## Sold coins: what holding would have done (tracked 7 days after the sale)
 
