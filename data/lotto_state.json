@@ -1,17 +1,19 @@
 {
  "started": "2026-12-12T00:26:09Z",
- "runs": 1,
+ "runs": 2,
  "cash": 980.0,
  "open": {
   "CuCQoyKWEBoLbRjMZeVzs5kfp3MB4uwVmfpU3gcEE7AS": {
    "symbol": "CRYPTO",
    "qty": 173674.5886654479,
    "entry_px": 0.0001094,
-   "peak_px": 0.0001094,
-   "last_px": 0.0001094,
+   "peak_px": 0.0001487,
+   "last_px": 0.0001487,
    "cost_left": 20.0,
    "opened": "2026-12-12T00:26:09Z",
-   "url": "https://dexscreener.com/solana/fpdxk73d1zoml8prirls1qdwxabafxvydqcd43jyklvf"
+   "url": "https://dexscreener.com/solana/fpdxk73d1zoml8prirls1qdwxabafxvydqcd43jyklvf",
+   "missing": 0,
+   "checked_ts": 1797035253.242072
   }
  },
  "fees": 1.0,
