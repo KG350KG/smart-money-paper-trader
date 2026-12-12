@@ -17,8 +17,8 @@ from datetime import datetime, timezone
 import meme_trader as mt
 
 CFG = {
-    "start_cash": 1000.0, "ticket": 20.0, "cost": 0.05,
-    "max_new_per_run": 3, "max_new_per_day": 15, "max_open": 40,
+    "start_cash": 5000.0, "ticket": 20.0, "cost": 0.05,
+    "max_new_per_run": 3, "max_new_per_day": 10**6, "max_open": 250,  # no daily cap (Kevin 2026-12-12)
     "min_age_min": 5, "max_age_min": 60, "min_liq": 5_000, "max_liq": 100_000,
     "min_mcap": 10_000, "max_mcap": 300_000, "min_txns_h1": 50, "min_chg_m5": -30.0,
     "tp1": 5.0, "tp1_frac": 0.40, "tp2": 20.0, "tp2_frac": 0.30, "trail": 0.60,
@@ -86,6 +86,11 @@ def main():
     st = json.load(open(sp)) if os.path.exists(sp) else {
         "started": ts, "runs": 0, "cash": c["start_cash"], "open": {}, "fees": 0.0, "realized": 0.0,
         "tickets": 0, "winners_5x": 0, "rugs": 0, "seen": [], "daily": {}}
+    st.setdefault("capital", 1000.0)  # money put in so far; raising start_cash tops the account up
+    if c["start_cash"] > st["capital"]:
+        st["cash"] += c["start_cash"] - st["capital"]
+        st.setdefault("topups", []).append([ts, c["start_cash"] - st["capital"]])
+        st["capital"] = c["start_cash"]
     st["runs"] += 1
     rows = []
 
@@ -188,8 +193,8 @@ def main():
               [[ts, f"{eq:.2f}", f"{st['cash']:.2f}", len(st["open"]), f"{st['realized']:.2f}"]])
     json.dump(st, open(sp, "w"), indent=1)
     lines = [f"# Lotto meme account (paper only)", "",
-             f"Last run {ts}. Started {st['started']} with ${c['start_cash']:,.0f}, ${c['ticket']:.0f} tickets.", "",
-             f"Equity ${eq:,.2f} ({eq / c['start_cash'] - 1:+.1%}) · cash ${st['cash']:,.2f} · open {len(st['open'])} · "
+             f"Last run {ts}. Started {st['started']} with $1,000, topped up to ${st['capital']:,.0f}; ${c['ticket']:.0f} tickets.", "",
+             f"Equity ${eq:,.2f} ({eq / st['capital'] - 1:+.1%}) · P&L ${eq - st['capital']:+,.2f} · cash ${st['cash']:,.2f} · open {len(st['open'])} · "
              f"tickets bought {st['tickets']} · hit 5x {st['winners_5x']} · rugs {st['rugs']}", "",
              "| Coin | Opened | Entry | Now | Peak | Value |", "|---|---|---:|---:|---:|---:|"]
     for addr, p in sorted(st["open"].items(), key=lambda kv: -kv[1]["last_px"] / kv[1]["entry_px"]):
