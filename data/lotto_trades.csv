@@ -1,5 +1,0 @@
-ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
-2026-12-12T00:24:43Z,lotto,BUY,CRYPTO,CuCQoyKWEBoLbRjMZeVzs5kfp3MB4uwVmfpU3gcEE7AS,169492,0.0001121,20.00,1.00,"36 min old, liq $22,419, mcap $112,112",
-2026-12-12T00:25:15Z,lotto,SELL,CRYPTO,CuCQoyKWEBoLbRjMZeVzs5kfp3MB4uwVmfpU3gcEE7AS,67796.6,0.0005605,38.00,1.90,lotto hit 5x (peak 7491.4x): sold 40%,+28.10
-2026-12-12T00:25:15Z,lotto,SELL,CRYPTO,CuCQoyKWEBoLbRjMZeVzs5kfp3MB4uwVmfpU3gcEE7AS,50847.5,0.002242,114.00,5.70,lotto hit 20x (peak 7491.4x): sold another 30%,+102.30
-2026-12-12T00:25:15Z,lotto,SELL,CRYPTO,CuCQoyKWEBoLbRjMZeVzs5kfp3MB4uwVmfpU3gcEE7AS,50847.5,0.000112,5.69,0.28,rider exit 1.0x (peak 7491.4x),-0.59

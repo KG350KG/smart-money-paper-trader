@@ -48,14 +48,16 @@ def entry_ok(p, t, c):
 GT = "https://api.geckoterminal.com/api/v2/networks/solana/pools/"
 
 
-def candle_high_since(pair, since_ts):
-    """Highest price in 5-minute candles since the last run (GeckoTerminal), or None.
-    Lets take-profits fill like resting limit orders without checking every few minutes."""
+def candle_high_since(pair, mint, since_ts):
+    """Highest 5-minute candle CLOSE (USD price of our coin) since the last run, from GeckoTerminal, or None.
+    Lets take-profits fill like resting limit orders without checking every few minutes.
+    Closes, not wicks: one-trade spikes on thin pools are not fills we could count on.
+    Only candles that start after since_ts, so nothing from before we bought counts."""
     try:
-        o = mt.get_url(GT + pair + "/ohlcv/minute?aggregate=5&limit=300")
+        o = mt.get_url(GT + pair + f"/ohlcv/minute?aggregate=5&limit=300&currency=usd&token={mint}")
         time.sleep(2.2)  # free tier: 30 calls a minute
         rows = o["data"]["attributes"]["ohlcv_list"]
-        hs = [r[2] for r in rows if r[0] >= since_ts]
+        hs = [r[4] for r in rows if r[0] >= since_ts]
         return max(hs) if hs else None
     except Exception as e:
         print(f"warn: candles {pair}: {e}", file=sys.stderr)
@@ -113,8 +115,10 @@ def main():
         pos["missing"] = 0
         px = float(p["priceUsd"]); liq = (p.get("liquidity") or {}).get("usd") or 0
         since = pos.get("checked_ts") or datetime.strptime(pos["opened"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
-        hi = candle_high_since(p.get("pairAddress", ""), since - 300) if p.get("pairAddress") else None
+        hi = candle_high_since(p.get("pairAddress", ""), addr, since) if p.get("pairAddress") else None
         pos["checked_ts"] = t.timestamp()
+        if hi and hi > 50 * max(px, pos["peak_px"]):
+            print(f"warn: ignoring implausible candle {hi} for {pos['symbol']}", file=sys.stderr); hi = None
         pos["last_px"] = px; pos["peak_px"] = max(pos["peak_px"], px, hi or 0)
         mult = px / pos["entry_px"]; peak = pos["peak_px"] / pos["entry_px"]
         held_h = (t - datetime.strptime(pos["opened"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 3600
