@@ -14,3 +14,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-12T07:38:00Z,lotto,SELL,DUBS,DMtUDp8f1PJXyjRuvt9Ax3DpuCB19WtfBJ9Wyj1yNnq7,52019.2,0.001047,54.46,2.72,lotto hit 5x (peak 7.2x): sold 40%,+43.74
 2026-12-12T07:38:00Z,lotto,BUY,MM,AnXu9xA4ShbGrPAUoKx4ic91J7hTUxiRcB717chUpump,275362,6.9e-05,20.00,1.00,"30 min old, liq $16,467, mcap $68,791",
 2026-12-12T07:38:00Z,lotto,BUY,SNOWBALL,5HnWfbLFUoNcY7SZsWyrqTMRgZf9ATNUP1GyonuZpump,957661,1.984e-05,20.00,1.00,"21 min old, liq $8,071, mcap $19,775",
+2026-12-12T08:37:48Z,lotto,BUY,WDOG,2j4aTp4AkEFGmPcAHyyRnJuMnzpZyV3kdUFnfrP2r2nQ,619700,3.066e-05,20.00,1.00,"39 min old, liq $10,255, mcap $30,497",
