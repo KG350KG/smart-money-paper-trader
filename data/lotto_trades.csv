@@ -11,3 +11,6 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-12T05:37:33Z,lotto,BUY,PUMPCAT,2iQUdwhgR2r4fWZgVNkSsZ3Wjb1JRwYZoGnyC8oqpump,1.4902e+06,1.275e-05,20.00,1.00,"55 min old, liq $6,212, mcap $12,000",
 2026-12-12T06:37:43Z,lotto,BUY,DUBS,DMtUDp8f1PJXyjRuvt9Ax3DpuCB19WtfBJ9Wyj1yNnq7,130048,0.0001461,20.00,1.00,"56 min old, liq $18,438, mcap $146,119",
 2026-12-12T06:37:43Z,lotto,BUY,Pablo,9TKhP1GyjztJucJNfzqEePMd7r2ffRemU8WfqWdupump,1.07955e+06,1.76e-05,20.00,1.00,"55 min old, liq $7,480, mcap $17,607",
+2026-12-12T07:38:00Z,lotto,SELL,DUBS,DMtUDp8f1PJXyjRuvt9Ax3DpuCB19WtfBJ9Wyj1yNnq7,52019.2,0.001047,54.46,2.72,lotto hit 5x (peak 7.2x): sold 40%,+43.74
+2026-12-12T07:38:00Z,lotto,BUY,MM,AnXu9xA4ShbGrPAUoKx4ic91J7hTUxiRcB717chUpump,275362,6.9e-05,20.00,1.00,"30 min old, liq $16,467, mcap $68,791",
+2026-12-12T07:38:00Z,lotto,BUY,SNOWBALL,5HnWfbLFUoNcY7SZsWyrqTMRgZf9ATNUP1GyonuZpump,957661,1.984e-05,20.00,1.00,"21 min old, liq $8,071, mcap $19,775",
