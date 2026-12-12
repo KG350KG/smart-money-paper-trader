@@ -21,6 +21,8 @@ jobs:
       - run: python meme_trader.py --data-dir data ${{ inputs.mode == 'exits' && '--exits-only' || '' }}
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Lotto account ($20 tickets on very young coins)
+        run: python lotto_trader.py --data-dir data ${{ inputs.mode == 'exits' && '--exits-only' || '' }} || echo "lotto run failed"
       - name: Commit results
         run: |
           git config user.name "paper-trader-bot"

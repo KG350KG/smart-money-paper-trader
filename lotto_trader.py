@@ -1,0 +1,201 @@
+"""
+Lotto meme account (Kevin, 2026-12-12). PAPER TRADING ONLY: no real orders.
+
+Idea: tiny tickets on very young Solana coins, no stop loss, hold for a rare 10x+.
+Most tickets are expected to go to zero; the ticket size is the risk control.
+Runs next to the main meme account (meme_trader.py), with its own $1,000 and its own files:
+data/lotto_state.json, lotto_trades.csv, lotto_equity.csv, lotto_report.md.
+
+Entry: pair 5-60 minutes old, liquidity $5k-$100k, market cap $10k-$300k, real trading in the
+last hour, buyers >= sellers, and RugCheck shows mint + freeze authority revoked (so it can be sold).
+Exits: at 5x sell 40% (gets the ticket back about twice), at 20x sell another 30%,
+after 5x the rest rides until 60% off its peak; liquidity pulled = rug; 7-day time limit.
+"""
+import argparse, json, os, sys, time
+from datetime import datetime, timezone
+
+import meme_trader as mt
+
+CFG = {
+    "start_cash": 1000.0, "ticket": 20.0, "cost": 0.05,
+    "max_new_per_run": 3, "max_new_per_day": 15, "max_open": 40,
+    "min_age_min": 5, "max_age_min": 60, "min_liq": 5_000, "max_liq": 100_000,
+    "min_mcap": 10_000, "max_mcap": 300_000, "min_txns_h1": 50, "min_chg_m5": -30.0,
+    "tp1": 5.0, "tp1_frac": 0.40, "tp2": 20.0, "tp2_frac": 0.30, "trail": 0.60,
+    "rug_liq": 1_000, "max_hold_h": 168, "max_rug_checks_per_run": 10,
+}
+
+
+def entry_ok(p, t, c):
+    liq = (p.get("liquidity") or {}).get("usd") or 0
+    mcap = p.get("marketCap") or p.get("fdv") or 0
+    created = p.get("pairCreatedAt")
+    if not created or not p.get("priceUsd"):
+        return False, "no data"
+    age = (t.timestamp() * 1000 - created) / 60000
+    tx = (p.get("txns") or {}).get("h1") or {}
+    b, s = tx.get("buys", 0), tx.get("sells", 0)
+    m5 = (p.get("priceChange") or {}).get("m5") or 0
+    for ok, name in [(c["min_age_min"] <= age <= c["max_age_min"], "age"),
+                     (c["min_liq"] <= liq <= c["max_liq"], "liquidity"),
+                     (c["min_mcap"] <= mcap <= c["max_mcap"], "mcap"),
+                     (b + s >= c["min_txns_h1"], "txns"), (b >= s, "sellers"), (m5 > c["min_chg_m5"], "5m dump")]:
+        if not ok:
+            return False, name
+    return True, f"{age:.0f} min old, liq ${liq:,.0f}, mcap ${mcap:,.0f}"
+
+
+GT = "https://api.geckoterminal.com/api/v2/networks/solana/pools/"
+
+
+def candle_high_since(pair, since_ts):
+    """Highest price in 5-minute candles since the last run (GeckoTerminal), or None.
+    Lets take-profits fill like resting limit orders without checking every few minutes."""
+    try:
+        o = mt.get_url(GT + pair + "/ohlcv/minute?aggregate=5&limit=300")
+        time.sleep(2.2)  # free tier: 30 calls a minute
+        rows = o["data"]["attributes"]["ohlcv_list"]
+        hs = [r[2] for r in rows if r[0] >= since_ts]
+        return max(hs) if hs else None
+    except Exception as e:
+        print(f"warn: candles {pair}: {e}", file=sys.stderr)
+        return None
+
+
+def safe_to_sell(mint):
+    rep = mt.get_url(mt.RC + mint + "/report")
+    if rep.get("rugged"):
+        return False, "flagged rugged"
+    if rep.get("mintAuthority"):
+        return False, "mint authority not revoked"
+    if rep.get("freezeAuthority"):
+        return False, "freeze authority not revoked"
+    return True, "ok"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data-dir", default="data")
+    ap.add_argument("--exits-only", action="store_true")
+    a = ap.parse_args()
+    d, c = a.data_dir, CFG
+    t = mt.now(); ts = mt.iso(t); day = ts[:10]
+    sp = os.path.join(d, "lotto_state.json")
+    st = json.load(open(sp)) if os.path.exists(sp) else {
+        "started": ts, "runs": 0, "cash": c["start_cash"], "open": {}, "fees": 0.0, "realized": 0.0,
+        "tickets": 0, "winners_5x": 0, "rugs": 0, "seen": [], "daily": {}}
+    st["runs"] += 1
+    rows = []
+
+    def sell(addr, frac, price, why):
+        pos = st["open"][addr]
+        qty = pos["qty"] * frac
+        gross = qty * price; fee = gross * c["cost"]
+        st["cash"] += gross - fee; st["fees"] += fee
+        basis = pos["cost_left"] * frac
+        pnl = gross - fee - basis
+        pos["qty"] -= qty; pos["cost_left"] -= basis; st["realized"] += pnl
+        rows.append([ts, "lotto", "SELL", pos["symbol"], addr, f"{qty:.6g}", f"{price:.6g}",
+                     f"{gross:.2f}", f"{fee:.2f}", why, f"{pnl:+.2f}"])
+        if pos["qty"] <= 1e-12 or frac >= 0.999:
+            del st["open"][addr]
+
+    # ---- manage open tickets
+    held = list(st["open"])
+    cur = mt.pairs_for(held, None) if held else {}
+    for addr in held:
+        pos = st["open"][addr]; p = cur.get(addr)
+        if not p or not p.get("priceUsd"):
+            pos["missing"] = pos.get("missing", 0) + 1
+            if pos["missing"] >= 3:
+                st["rugs"] += 1; sell(addr, 1.0, 0.0, "delisted")
+            continue
+        pos["missing"] = 0
+        px = float(p["priceUsd"]); liq = (p.get("liquidity") or {}).get("usd") or 0
+        since = pos.get("checked_ts") or datetime.strptime(pos["opened"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+        hi = candle_high_since(p.get("pairAddress", ""), since - 300) if p.get("pairAddress") else None
+        pos["checked_ts"] = t.timestamp()
+        pos["last_px"] = px; pos["peak_px"] = max(pos["peak_px"], px, hi or 0)
+        mult = px / pos["entry_px"]; peak = pos["peak_px"] / pos["entry_px"]
+        held_h = (t - datetime.strptime(pos["opened"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 3600
+        if liq < c["rug_liq"]:
+            st["rugs"] += 1; sell(addr, 1.0, px * 0.5, f"rug (liquidity ${liq:,.0f})")
+        elif held_h >= c["max_hold_h"]:
+            sell(addr, 1.0, px, f"time exit {mult:.2f}x")
+        else:
+            # take-profits act like resting limit orders: filled at the target if the price touched it
+            # at any point since the last run (from 5-min candle highs), else at the current price
+            if peak >= c["tp1"] and not pos.get("tp1"):
+                pos["tp1"] = True; st["winners_5x"] += 1
+                fill = max(px, pos["entry_px"] * c["tp1"])
+                sell(addr, c["tp1_frac"], fill, f"lotto hit {c['tp1']:.0f}x (peak {peak:.1f}x): sold {c['tp1_frac']:.0%}")
+            if addr in st["open"] and peak >= c["tp2"] and not pos.get("tp2"):
+                pos["tp2"] = True
+                fill = max(px, pos["entry_px"] * c["tp2"])
+                sell(addr, c["tp2_frac"] / (1 - c["tp1_frac"]), fill, f"lotto hit {c['tp2']:.0f}x (peak {peak:.1f}x): sold another {c['tp2_frac']:.0%}")
+            if addr in st["open"] and pos.get("tp1") and px <= pos["peak_px"] * (1 - c["trail"]):
+                sell(addr, 1.0, px, f"rider exit {mult:.1f}x (peak {peak:.1f}x)")
+
+    # ---- buy new tickets
+    notes = []
+    if not a.exits_only:
+        bought_today = st["daily"].get(day, 0)
+        room = min(c["max_new_per_run"], c["max_new_per_day"] - bought_today, c["max_open"] - len(st["open"]),
+                   int(st["cash"] // c["ticket"]))
+        if room > 0:
+            addrs = [x for x in mt.candidates(None) if x not in st["seen"] and x not in st["open"]]
+            pairs = mt.pairs_for(addrs, None) if addrs else {}
+            picks = []
+            for addr, p in pairs.items():
+                ok, why = entry_ok(p, t, c)
+                if ok:
+                    tx = (p.get("txns") or {}).get("h1") or {}
+                    picks.append((tx.get("buys", 0) + tx.get("sells", 0), addr, p, why))
+            picks.sort(reverse=True)
+            checks = 0
+            for _, addr, p, why in picks:
+                if room <= 0 or checks >= c["max_rug_checks_per_run"]:
+                    break
+                st["seen"].append(addr); checks += 1
+                try:
+                    ok, rc = safe_to_sell(addr)
+                except Exception as e:
+                    ok, rc = False, f"rugcheck failed: {e}"
+                if not ok:
+                    notes.append(f"skipped {p['baseToken']['symbol']}: {rc}")
+                    continue
+                px = float(p["priceUsd"]); fee = c["ticket"] * c["cost"]
+                qty = (c["ticket"] - fee) / px
+                st["cash"] -= c["ticket"]; st["fees"] += fee; st["tickets"] += 1
+                st["open"][addr] = {"symbol": p["baseToken"]["symbol"], "qty": qty, "entry_px": px, "peak_px": px,
+                                    "last_px": px, "cost_left": c["ticket"], "opened": ts, "url": p.get("url", "")}
+                rows.append([ts, "lotto", "BUY", p["baseToken"]["symbol"], addr, f"{qty:.6g}", f"{px:.6g}",
+                             f"{c['ticket']:.2f}", f"{fee:.2f}", why, ""])
+                st["daily"][day] = st["daily"].get(day, 0) + 1; room -= 1
+            st["seen"] = st["seen"][-3000:]
+    st["daily"] = {k: v for k, v in st["daily"].items() if k >= day[:8] + "01" or k == day}
+
+    # ---- save
+    mt.append(os.path.join(d, "lotto_trades.csv"),
+              ["ts", "portfolio", "side", "symbol", "token", "qty", "price", "notional_usd", "fee_usd", "reason", "pnl_usd"], rows)
+    held_v = sum(p["qty"] * p["last_px"] for p in st["open"].values())
+    eq = st["cash"] + held_v
+    mt.append(os.path.join(d, "lotto_equity.csv"), ["ts", "equity", "cash", "open_positions", "realized_pnl"],
+              [[ts, f"{eq:.2f}", f"{st['cash']:.2f}", len(st["open"]), f"{st['realized']:.2f}"]])
+    json.dump(st, open(sp, "w"), indent=1)
+    lines = [f"# Lotto meme account (paper only)", "",
+             f"Last run {ts}. Started {st['started']} with ${c['start_cash']:,.0f}, ${c['ticket']:.0f} tickets.", "",
+             f"Equity ${eq:,.2f} ({eq / c['start_cash'] - 1:+.1%}) · cash ${st['cash']:,.2f} · open {len(st['open'])} · "
+             f"tickets bought {st['tickets']} · hit 5x {st['winners_5x']} · rugs {st['rugs']}", "",
+             "| Coin | Opened | Entry | Now | Peak | Value |", "|---|---|---:|---:|---:|---:|"]
+    for addr, p in sorted(st["open"].items(), key=lambda kv: -kv[1]["last_px"] / kv[1]["entry_px"]):
+        lines.append(f"| {p['symbol']} | {p['opened'][:16]} | {p['entry_px']:.4g} | {p['last_px'] / p['entry_px']:.2f}x | "
+                     f"{p['peak_px'] / p['entry_px']:.2f}x | ${p['qty'] * p['last_px']:,.2f} |")
+    if notes:
+        lines += ["", "Skipped this run:"] + [f"- {n}" for n in notes]
+    open(os.path.join(d, "lotto_report.md"), "w").write("\n".join(lines) + "\n")
+    print(f"lotto: equity {eq:.2f}, open {len(st['open'])}, trades this run {len(rows)}")
+
+
+if __name__ == "__main__":
+    main()
