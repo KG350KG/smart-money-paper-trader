@@ -1,6 +1,6 @@
 {
  "started": "2026-12-12T00:26:09Z",
- "runs": 5,
+ "runs": 6,
  "cash": 860.0,
  "open": {
   "CuCQoyKWEBoLbRjMZeVzs5kfp3MB4uwVmfpU3gcEE7AS": {
@@ -8,80 +8,84 @@
    "qty": 173674.5886654479,
    "entry_px": 0.0001094,
    "peak_px": 0.0001487,
-   "last_px": 3.848e-06,
+   "last_px": 3.701e-06,
    "cost_left": 20.0,
    "opened": "2026-12-12T00:26:09Z",
    "url": "https://dexscreener.com/solana/fpdxk73d1zoml8prirls1qdwxabafxvydqcd43jyklvf",
    "missing": 0,
-   "checked_ts": 1797046657.679541
+   "checked_ts": 1797046816.683121
   },
   "2terCBHMzv4E3bcCaBFHYFmJCEb4Ls2V9sPpYtfupump": {
    "symbol": "niggly",
    "qty": 562796.2085308057,
    "entry_px": 3.376e-05,
    "peak_px": 3.376e-05,
-   "last_px": 1.53e-05,
+   "last_px": 1.585e-05,
    "cost_left": 20.0,
    "opened": "2026-12-12T01:37:54Z",
    "url": "https://dexscreener.com/solana/7xvubi2ttb2i8kgadxzd37fj6rvnmb1lgktysuspjnpd",
    "missing": 0,
-   "checked_ts": 1797046657.679541
+   "checked_ts": 1797046816.683121
   },
   "8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump": {
    "symbol": "mayaworld",
    "qty": 1016042.7807486631,
    "entry_px": 1.87e-05,
    "peak_px": 2.274706215766426e-05,
-   "last_px": 5.467e-06,
+   "last_px": 5.248e-06,
    "cost_left": 20.0,
    "opened": "2026-12-12T01:37:54Z",
    "url": "https://dexscreener.com/solana/8adchmsmcvdjokpgkiz8avxa2in5b2wn2allceylxhfg",
    "missing": 0,
-   "checked_ts": 1797046657.679541
+   "checked_ts": 1797046816.683121
   },
   "Bj2eMQrPiW4BDgmYtmppFfuJbrXYMJGVSCup8G7dpump": {
    "symbol": "TRUMPMAS",
    "qty": 264329.4379521425,
    "entry_px": 7.188e-05,
    "peak_px": 8.205578931063696e-05,
-   "last_px": 1.372e-06,
+   "last_px": 1.399e-06,
    "cost_left": 20.0,
    "opened": "2026-12-12T02:38:29Z",
    "url": "https://dexscreener.com/solana/eys6taizcfr4wdecrjq4f9mow1yaxesz2ltdexyxwgaq",
    "missing": 0,
-   "checked_ts": 1797046657.679541
+   "checked_ts": 1797046816.683121
   },
   "9CGcXbNM1sLHxbZSbNHaDL58MafBrYBySbTCmWWHMi7V": {
    "symbol": "bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins",
    "qty": 141896.93801344288,
    "entry_px": 0.0001339,
    "peak_px": 0.00020342258819228698,
-   "last_px": 0.0001353,
+   "last_px": 0.0001433,
    "cost_left": 20.0,
    "opened": "2026-12-12T02:38:29Z",
    "url": "https://dexscreener.com/solana/3nmtumdbjdtiq2vzqapbp8mpztpecpzeu8yznzfkykb3",
    "missing": 0,
-   "checked_ts": 1797046657.679541
+   "checked_ts": 1797046816.683121
   },
   "rk7F8kcTm8A1fMjvRJkCfCoxrk9WCgBYsEfYuuGpump": {
    "symbol": "doge64",
    "qty": 244971.63486333162,
    "entry_px": 7.756e-05,
-   "peak_px": 7.756e-05,
-   "last_px": 7.756e-05,
+   "peak_px": 9.314e-05,
+   "last_px": 9.314e-05,
    "cost_left": 20.0,
    "opened": "2026-12-12T03:37:37Z",
-   "url": "https://dexscreener.com/solana/a2vjb9sfex7kb1qn9qixf8xpwkkgb537dppsy6yby1cg"
+   "url": "https://dexscreener.com/solana/a2vjb9sfex7kb1qn9qixf8xpwkkgb537dppsy6yby1cg",
+   "missing": 0,
+   "checked_ts": 1797046816.683121
   },
   "8QopQTKF7BQtWDofFKPk9VFy5XKPz4zFu6DRoBaWuoxS": {
    "symbol": "Hamunigiri",
    "qty": 712945.5909943715,
    "entry_px": 2.665e-05,
    "peak_px": 2.665e-05,
-   "last_px": 2.665e-05,
+   "last_px": 2.353e-05,
    "cost_left": 20.0,
    "opened": "2026-12-12T03:37:37Z",
-   "url": "https://dexscreener.com/solana/5wfmpewixa8ybzvfpx2f46gku6kpzkeg1ljp6ukrmt6m"
+   "url": "https://dexscreener.com/solana/5wfmpewixa8ybzvfpx2f46gku6kpzkeg1ljp6ukrmt6m",
+   "missing": 0,
+   "checked_ts": 1797046816.683121
   }
  },
  "fees": 7.0,
