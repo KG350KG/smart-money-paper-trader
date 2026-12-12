@@ -1,2 +1,4 @@
 ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-12T00:26:09Z,lotto,BUY,CRYPTO,CuCQoyKWEBoLbRjMZeVzs5kfp3MB4uwVmfpU3gcEE7AS,173675,0.0001094,20.00,1.00,"37 min old, liq $22,186, mcap $109,403",
+2026-12-12T01:37:54Z,lotto,BUY,niggly,2terCBHMzv4E3bcCaBFHYFmJCEb4Ls2V9sPpYtfupump,562796,3.376e-05,20.00,1.00,"18 min old, liq $10,761, mcap $33,765",
+2026-12-12T01:37:54Z,lotto,BUY,mayaworld,8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump,1.01604e+06,1.87e-05,20.00,1.00,"6 min old, liq $7,711, mcap $18,682",
