@@ -43,3 +43,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-13T08:37:41Z,lotto,BUY,PULSE,3G2vUkGfnWbgZ8uaZckGPD7vBkhBpazd77mC5bTZpump,122265,0.0001554,20.00,1.00,"14 min old, liq $24,660, mcap $155,222",
 2026-12-13T08:37:41Z,lotto,BUY,Tuzki,seGFgVbBErLR8Cz9AQ4J9EuFJ8ZsVsGQTb8HGVypump,660181,2.878e-05,20.00,1.00,"5 min old, liq $10,272, mcap $28,784",
 2026-12-13T09:37:39Z,lotto,BUY,Uni,79sQTKMAW5VwP2RuvrBzzQspmE3cvtNSf5UjR5fJpump,303272,6.265e-05,20.00,1.00,"32 min old, liq $15,732, mcap $62,659",
+2026-12-13T10:37:35Z,lotto,BUY,QCAT,Do19B14zpQW1QNXwbHc7rBcAA7kCorzTazSgrapZpump,830057,2.289e-05,20.00,1.00,"42 min old, liq $8,664, mcap $22,859",
