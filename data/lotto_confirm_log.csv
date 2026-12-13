@@ -1,3 +1,4 @@
 ts,lotto_buy_ts,symbol,token,lotto_price,age_at_pick_min,decision,c2_close,c2_vs_lotto_price,c2_candle,quote,age_now_min,mins_after_c2_close,note
 2026-12-13T17:01:51Z,2026-12-13T16:37:38Z,MiaoMiao,6WLvAcdtSW2yixsJ96tWB3DGHbgQXL2zHrVMFZsmpump,3.4e-05,33.0,reject_safety,4.281476410322087e-05,1.259,exact,6.107e-05,57.3,11.9,rugcheck failed: HTTP Error 400: Bad Request
 2026-12-13T18:00:21Z,2026-12-13T17:37:39Z,BEATCAT,6GDZDod7AwA1usZNLYcFqfXRjX4k6Uc1SdKLEGYFpump,7.997e-05,37.0,reject_price,6.375363218615638e-05,0.797,exact,1.168e-06,59.2,10.4,
+2026-12-13T18:19:06Z,2026-12-13T17:55:32Z,WOMAN,67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y,6.253e-05,32.0,buy,5.795048304525648e-05,0.927,exact,5.961e-05,56.0,9.1,

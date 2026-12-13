@@ -1,1 +1,2 @@
 ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
+2026-12-13T18:19:06Z,lotto_confirm,BUY,WOMAN,67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y,318738,5.961e-05,20.00,1.00,"confirmed: 2nd candle closed at 0.93x of lotto's price, 56 min old",
