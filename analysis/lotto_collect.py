@@ -23,9 +23,16 @@ def gt(path):
 buys = [r for r in csv.DictReader(open("data/lotto_trades.csv")) if r["side"] == "BUY"]
 mints = list(dict.fromkeys(r["token"] for r in buys))
 pairs = mt.pairs_for(mints, None)
-out = {}
+RAW = "data/analysis/lotto_raw.json"
+os.makedirs("data/analysis", exist_ok=True)
+out = json.load(open(RAW)) if os.path.exists(RAW) else {}
+t0 = time.time()
 for r in buys:
     m = r["token"]
+    if m + "|" + r["ts"] in out:
+        continue
+    if time.time() - t0 > 30 * 60:
+        break
     rec = {"buy": r, "ds": pairs.get(m)}
     pool = (pairs.get(m) or {}).get("pairAddress")
     if not pool:
@@ -44,7 +51,7 @@ for r in buys:
         g = gt(f"pools/{pool}")
         rec["gt_pool"] = (g or {}).get("data", {}).get("attributes")
     try:
-        rep = mt.get_url(mt.RC + m + "/report")
+        t1 = time.time(); rep = mt.get_url(mt.RC + m + "/report"); print("rc secs", round(time.time() - t1), file=sys.stderr)
         keep = ["score", "score_normalised", "risks", "totalHolders", "creator", "creatorBalance",
                 "graphInsidersDetected", "insiderNetworks", "rugged", "launchpad", "verification",
                 "totalMarketLiquidity", "totalLPProviders", "detectedAt", "transferFee", "token"]
@@ -56,7 +63,6 @@ for r in buys:
     except Exception as e:
         rec["rc"] = {"error": str(e)}
     out[m + "|" + r["ts"]] = rec
-    print(r["symbol"], pool, len(rec.get("ohlcv") or []), file=sys.stderr)
-os.makedirs("data/analysis", exist_ok=True)
-json.dump(out, open("data/analysis/lotto_raw.json", "w"))
+    json.dump(out, open(RAW, "w"))
+    print(r["symbol"], pool, len(rec.get("ohlcv") or []), round(time.time() - t0), file=sys.stderr)
 print("done", len(out))

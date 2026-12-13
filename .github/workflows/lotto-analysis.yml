@@ -2,17 +2,18 @@ name: lotto-analysis (one-off research)
 on: workflow_dispatch
 permissions:
   contents: write
-concurrency: paper-trade
+concurrency: lotto-analysis
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python analysis/lotto_collect.py
       - name: Commit results
+        if: always()
         run: |
           git config user.name "paper-trader-bot"
           git config user.email "actions@users.noreply.github.com"
