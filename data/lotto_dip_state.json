@@ -1,0 +1,51 @@
+{
+ "started": "2026-12-13T15:41:07Z",
+ "runs": 1,
+ "cash": 4940.0,
+ "open": {
+  "C2Qmxp4NnVKWF6nFE3s79n9XUFZVJEozikvrH77spump": {
+   "symbol": "BIRD",
+   "qty": 1082004.555808656,
+   "entry_px": 1.756e-05,
+   "peak_px": 1.756e-05,
+   "last_px": 1.756e-05,
+   "cost_left": 20.0,
+   "opened": "2026-12-13T15:41:07Z",
+   "url": "https://dexscreener.com/solana/4nwfbum7iuaytdkdqnklskxaw8a38tztpznykp2gksed"
+  },
+  "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
+   "symbol": "BRUME",
+   "qty": 152855.99356395815,
+   "entry_px": 0.0001243,
+   "peak_px": 0.0001243,
+   "last_px": 0.0001243,
+   "cost_left": 20.0,
+   "opened": "2026-12-13T15:41:07Z",
+   "url": "https://dexscreener.com/solana/a98t6kbejwyedequ9d5xr8nxrarrhr8privxszitssfm"
+  },
+  "7upa3ZgctPL7QNaXfaZ3F73JJjekbHQo9xnSarPopump": {
+   "symbol": "WAHA",
+   "qty": 1454823.889739663,
+   "entry_px": 1.306e-05,
+   "peak_px": 1.306e-05,
+   "last_px": 1.306e-05,
+   "cost_left": 20.0,
+   "opened": "2026-12-13T15:41:07Z",
+   "url": "https://dexscreener.com/solana/jbojmktydbpenszwkht1cjbtn3rncbp8fn83tpvrg8qk"
+  }
+ },
+ "fees": 3.0,
+ "realized": 0.0,
+ "tickets": 3,
+ "winners_5x": 0,
+ "rugs": 0,
+ "seen": [
+  "C2Qmxp4NnVKWF6nFE3s79n9XUFZVJEozikvrH77spump",
+  "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+  "7upa3ZgctPL7QNaXfaZ3F73JJjekbHQo9xnSarPopump"
+ ],
+ "daily": {
+  "2026-12-13": 3
+ },
+ "capital": 5000.0
+}
