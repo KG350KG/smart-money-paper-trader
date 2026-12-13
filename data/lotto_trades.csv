@@ -55,3 +55,6 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-13T17:37:39Z,lotto,BUY,BEATCAT,6GDZDod7AwA1usZNLYcFqfXRjX4k6Uc1SdKLEGYFpump,237589,7.997e-05,20.00,1.00,"37 min old, liq $17,089, mcap $79,911",
 2026-12-13T17:55:32Z,lotto,BUY,WOMAN,67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y,303854,6.253e-05,20.00,1.00,"32 min old, liq $15,474, mcap $62,533",
 2026-12-13T18:10:16Z,lotto,SELL,BEAT,3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump,55745.7,0.0006269,34.95,1.75,rider exit 3.1x (peak 8.5x),+21.20
+2026-12-13T20:37:44Z,lotto,BUY,xQc,2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump,156766,0.0001212,20.00,1.00,"59 min old, liq $30,703, mcap $121,130",
+2026-12-13T20:37:44Z,lotto,BUY,Charizard,EeQ4wJEXooXp9tjU9vifMEQkmnkjTeUmSN321M7cpump,694444,2.736e-05,20.00,1.00,"52 min old, liq $9,726, mcap $27,364",
+2026-12-13T20:37:44Z,lotto,BUY,STARKY,BiqKFx4AKjqoY6oQjLKb6HeCpphiv8LSwNfmTACVu9sj,808167,2.351e-05,20.00,1.00,"28 min old, liq $10,823, mcap $23,517",

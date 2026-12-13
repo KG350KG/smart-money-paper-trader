@@ -465,6 +465,36 @@
    "entry_px": 7.45125e-06,
    "peak_px": 0.0
   },
+  "2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump": {
+   "symbol": "xQc",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 3.0299999999999998e-05,
+   "peak_px": 0.0
+  },
+  "EeQ4wJEXooXp9tjU9vifMEQkmnkjTeUmSN321M7cpump": {
+   "symbol": "Charizard",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 6.84e-06,
+   "peak_px": 0.0
+  },
+  "BiqKFx4AKjqoY6oQjLKb6HeCpphiv8LSwNfmTACVu9sj": {
+   "symbol": "STARKY",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 5.8775e-06,
+   "peak_px": 0.0
+  },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
    "symbol": "BRUME",
    "books": [
