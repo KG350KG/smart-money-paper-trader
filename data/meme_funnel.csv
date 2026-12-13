@@ -1,2 +1,3 @@
-ts,live,pass_liq,eligible,wallet_checked,smart_0,smart_1,smart_2plus,rug_checked,rug_fail,bought
-2026-12-13T17:55:29Z,104,0,0,0,0,0,0,0,0,0
+ts,live,pass_liq,eligible,wallet_checked,smart_0,smart_1,smart_2plus,rug_checked,rug_fail,bought,dropped_before_wallet_check
+2026-12-13T17:55:29Z,104,0,0,0,0,0,0,0,0,0,
+2026-12-13T18:01:42Z,94,0,0,0,0,0,0,0,0,0,low_liq=29 not_watched=2 too_old=59 too_young=4
