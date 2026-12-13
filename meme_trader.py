@@ -10,9 +10,9 @@ Each run:
        age 30 min to 24 h, liquidity >= $25k, market cap $100k to $5M, liquidity/market cap >= 5%,
        1h volume >= $25k, >= 200 trades in 1h, buys >= 1.2x sells in 1h, 1h price change between 0% and +1000%,
        not dumping in the last 5 min (> -25%), has a website or X account. One entry per token, ever.
-  3. Exits (Kevin's rules): at 2x sell enough to recover the original $100 and let the rest ride;
+  3. Exits (owner's rules): at 2x sell enough to recover the original $100 and let the rest ride;
      the rider exits 40% off its peak, or 25% off peak with sellers outnumbering buyers (proxy for
-     'the wallets sell' until wallet tracking is added). Before 2x: -50% stop (Kevin widened it from -25% on 2026-12-08), 72 h time exit.
+     'the wallets sell' until wallet tracking is added). Before 2x: -50% stop (widened from -25% on 2026-12-08), 72 h time exit.
      Pool liquidity under $5k = rug (sell at half the quoted price).
   4. Costs: 3% per side (DEX fee + slippage + priority fee on small pools).
 
@@ -35,10 +35,10 @@ CFG = {
     "tp1": 2.0, "stop": 0.50, "trail": 0.40, "max_hold_h": 72, "rug_liq": 5_000, "cost": 0.03,
     "min_smart": 2, "smart_bootstrap": 30, "winner_mcap": 1_000_000, "winner_mult": 5.0,
     "max_wallet_checks_per_run": 8, "max_checks_per_token": 4, "watch_days": 7, "after_days": 7,
-    # anti-rug (Kevin, 2026-12-09): RugCheck must show LP >= 90% locked/burned, mint+freeze revoked,
+    # anti-rug (2026-12-09): RugCheck must show LP >= 90% locked/burned, mint+freeze revoked,
     # top 10 holders (pools excluded) <= 25%, no "danger" risks; momentum picks paused
     "min_lp_locked": 90.0, "max_top10": 25.0, "max_rug_checks_per_run": 12, "momentum_picks": False,
-    # blocked wallet group (Kevin, 2026-12-11): the same 3 wallets led us into CLAWDE, Cupsey, PQC,
+    # blocked wallet group (2026-12-11): the same 3 wallets led us into CLAWDE, Cupsey, PQC,
     # BITPE and QLAUDIA in run 2 (net -$200 on $500, 4 of 5 lost over 50%). They never count as smart.
     "blocked_wallets": [
         "7NNzakXLFv2VfhUuoZ9i4Uy4f63BDJcR96tMCucXa6KL",

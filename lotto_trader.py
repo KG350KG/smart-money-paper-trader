@@ -1,5 +1,5 @@
 """
-Lotto meme account (Kevin, 2026-12-12). PAPER TRADING ONLY: no real orders.
+Lotto meme account (2026-12-12). PAPER TRADING ONLY: no real orders.
 
 Idea: tiny tickets on very young Solana coins, no stop loss, hold for a rare 10x+.
 Most tickets are expected to go to zero; the ticket size is the risk control.
@@ -24,7 +24,7 @@ import meme_trader as mt
 
 CFG = {
     "start_cash": 5000.0, "ticket": 20.0, "cost": 0.05,
-    "max_new_per_run": 3, "max_new_per_day": 10**6, "max_open": 250,  # no daily cap (Kevin 2026-12-12)
+    "max_new_per_run": 3, "max_new_per_day": 10**6, "max_open": 250,  # no daily cap (2026-12-12)
     "min_age_min": 5, "max_age_min": 60, "min_liq": 5_000, "max_liq": 100_000,
     "min_mcap": 10_000, "max_mcap": 300_000, "min_txns_h1": 50, "min_chg_m5": -30.0,
     "tp1": 5.0, "tp1_frac": 0.40, "tp2": 20.0, "tp2_frac": 0.30, "trail": 0.60,
@@ -32,14 +32,14 @@ CFG = {
     "rug_liq": 1_000, "max_hold_h": 168, "max_rug_checks_per_run": 10,
 }
 
-# Second book, "lotto_dip" (Kevin, 2026-12-13): same tickets, exits and bankroll; only the entry differs.
+# Second book, "lotto_dip" (2026-12-13): same tickets, exits and bankroll; only the entry differs.
 # Buy coins that SURVIVED their first dump instead of buying into the first pump.
 DIP_CFG = dict(CFG, start_cash=5000.0, min_age_min=30, max_age_min=360, max_liq=150_000, max_mcap=1_000_000,
                min_pullback=0.40,   # price at least 40% below its highest 5-min close since launch
                max_pullback=0.85,   # but not more than 85% below it (that is a dead coin, not a dip)
                min_bounce=0.20,     # and at least 20% above the lowest close since that peak (buyers came back)
                max_candle_checks=12)
-# Books from the research doc "Solana Meme Lottos V2" (Kevin approved 2026-12-13). Thresholds stay fixed during the test.
+# Books from the research doc "Solana Meme Lottos V2" (approved 2026-12-13). Thresholds stay fixed during the test.
 # B "lotto_confirm": the same picks as A (lotto). Let the candle holding A's buy finish, then two full 5-min candles.
 #   Skip if the second full candle closes below 80% of A's buy price, or if the coin was under 15 min old when
 #   A picked it. Otherwise buy at a fresh quote. Rejected picks are not replaced. A's exits.

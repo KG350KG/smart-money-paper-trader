@@ -3,7 +3,7 @@
 Crypto signal paper trader: runs several $10k paper portfolios side by side, each driven by
 one kind of signal, so the data shows which (if any) has an edge after fees.
 
-Portfolios (all LONG-ONLY SPOT, the only thing a Toronto retail trader can do on a
+Portfolios (all LONG-ONLY SPOT, the only thing a Canadian retail trader can do on a
 registered Canadian platform):
   smart_money  Consensus of ~100 consistently profitable Hyperliquid traders' open positions.
   perp_flow    Perp positioning flow: price up + open interest (in coins) up over 24h, funding not crowded.
@@ -11,7 +11,7 @@ registered Canadian platform):
   combined     Hold a coin when at least 2 of the 3 signals above say long
                (both smart_money and perp_flow for coins with no ETF).
 Plus a research-only "shadow long/short" book that follows smart money both ways (not
-available to Ontario residents), and two benchmarks: BTC buy-and-hold and an equal-weight hold.
+available to retail traders here), and two benchmarks: BTC buy-and-hold and an equal-weight hold.
 
 Data: Hyperliquid public API and Farside's public tables. No API keys. No real orders, ever.
 Standard library only.
@@ -279,7 +279,7 @@ def rebalance(name, book, targets, mids, cfg, ts):
 
 
 def update_shadow_ls(state, agg, mids, cfg):
-    """Research only: follows smart money long AND short with perps (not available in Ontario)."""
+    """Research only: follows smart money long AND short with perps (not available to retail here)."""
     b = state.setdefault("shadow_ls", {"equity": cfg["start_cash_usd"], "pos": {}, "last_px": {}, "fees": 0.0})
     for c, notional in b["pos"].items():
         if c in mids and c in b["last_px"]:

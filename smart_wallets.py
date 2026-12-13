@@ -1,7 +1,7 @@
 """
 Smart-wallet layer for the meme coin paper trader (Helius, free tier).
 
-Idea (Kevin's): copy wallets with a record of buying early into tokens that later ran.
+Idea: copy wallets with a record of buying early into tokens that later ran.
   * A "winner" is a fresh Solana token that ran: market cap >= $1M and either >= 5x the market cap we
     first saw it at, or +500% in 24h while under 3 days old.
   * For each winner we read its first 100 transactions (oldest first) and credit every wallet whose
