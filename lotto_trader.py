@@ -64,8 +64,34 @@ def candle_high_since(pair, mint, since_ts):
         return None
 
 
+LAST_RC = {}
+
+
+def log_entry(d, ts, addr, p, rep):
+    """Research log: what we could see at the moment of each buy (no effect on trading).
+    Lets dead and winning tickets be compared later on facts from buy time, not today's state."""
+    tx = p.get("txns") or {}; vol = p.get("volume") or {}; ch = p.get("priceChange") or {}; info = p.get("info") or {}
+    th = rep.get("topHolders") or []
+    top10 = sum((h.get("pct") or 0) for h in th[:10]) if th else ""
+    row = [ts, p["baseToken"]["symbol"], addr, p.get("dexId", ""), p.get("priceUsd"),
+           round((datetime.now(timezone.utc).timestamp() * 1000 - (p.get("pairCreatedAt") or 0)) / 60000, 1),
+           (p.get("liquidity") or {}).get("usd"), p.get("marketCap") or p.get("fdv"),
+           (tx.get("m5") or {}).get("buys"), (tx.get("m5") or {}).get("sells"),
+           (tx.get("h1") or {}).get("buys"), (tx.get("h1") or {}).get("sells"),
+           vol.get("m5"), vol.get("h1"), ch.get("m5"), ch.get("h1"),
+           len(info.get("socials") or []), len(info.get("websites") or []), (p.get("boosts") or {}).get("active", 0),
+           rep.get("totalHolders", ""), round(top10, 2) if top10 != "" else "", rep.get("creatorBalance", ""),
+           rep.get("graphInsidersDetected", ""), rep.get("score_normalised", ""),
+           ";".join(r.get("name", "") for r in (rep.get("risks") or []))]
+    mt.append(os.path.join(d, "lotto_entries.csv"),
+              ["ts", "symbol", "token", "dex", "price", "age_min", "liq_usd", "mcap", "buys_m5", "sells_m5",
+               "buys_h1", "sells_h1", "vol_m5", "vol_h1", "chg_m5", "chg_h1", "socials", "websites", "boosts",
+               "holders", "top10_pct", "creator_balance", "insiders_detected", "rc_score", "rc_risks"], [row])
+
+
 def safe_to_sell(mint):
     rep = mt.get_url(mt.RC + mint + "/report")
+    LAST_RC[mint] = rep
     if rep.get("rugged"):
         return False, "flagged rugged"
     if rep.get("mintAuthority"):
@@ -178,6 +204,10 @@ def main():
                 st["cash"] -= c["ticket"]; st["fees"] += fee; st["tickets"] += 1
                 st["open"][addr] = {"symbol": p["baseToken"]["symbol"], "qty": qty, "entry_px": px, "peak_px": px,
                                     "last_px": px, "cost_left": c["ticket"], "opened": ts, "url": p.get("url", "")}
+                try:
+                    log_entry(d, ts, addr, p, LAST_RC.get(addr) or {})
+                except Exception as e:
+                    print(f"warn: entry log {addr}: {e}", file=sys.stderr)
                 rows.append([ts, "lotto", "BUY", p["baseToken"]["symbol"], addr, f"{qty:.6g}", f"{px:.6g}",
                              f"{c['ticket']:.2f}", f"{fee:.2f}", why, ""])
                 st["daily"][day] = st["daily"].get(day, 0) + 1; room -= 1
