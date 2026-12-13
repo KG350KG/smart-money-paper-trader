@@ -125,8 +125,14 @@ def candle_high_since(pair, mint, since_ts):
     Closes, not wicks: one-trade spikes on thin pools are not fills we could count on.
     Only candles that start after since_ts, so nothing from before we bought counts."""
     try:
-        o = gt_get(GT + pair + f"/ohlcv/minute?aggregate=5&limit=300&currency=usd&token={mint}")
-        rows = o["data"]["attributes"]["ohlcv_list"]
+        # the four lotto books often hold the same coin: share one fetch per coin per GitHub job (8 min cache)
+        cp = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), f"gt_{pair}_{mint}.json")
+        if os.path.exists(cp) and time.time() - os.path.getmtime(cp) < 480:
+            rows = json.load(open(cp))
+        else:
+            o = gt_get(GT + pair + f"/ohlcv/minute?aggregate=5&limit=300&currency=usd&token={mint}")
+            rows = o["data"]["attributes"]["ohlcv_list"]
+            json.dump(rows, open(cp, "w"))
         hs = [r[4] for r in rows if r[0] >= since_ts]
         return max(hs) if hs else None
     except Exception as e:
@@ -351,7 +357,10 @@ def main():
         pos["missing"] = 0
         px = float(p["priceUsd"]); liq = (p.get("liquidity") or {}).get("usd") or 0
         since = pos.get("checked_ts") or datetime.strptime(pos["opened"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
-        hi = candle_high_since(p.get("pairAddress", ""), addr, since) if p.get("pairAddress") else None
+        # skip the candle lookup for dead tickets (under 0.1x with nothing sold): a run from there to the next
+        # target and back inside one hour is not worth ~45 extra rate-limited calls per run
+        dead = px < 0.1 * pos["entry_px"] and not pos.get("hit") and not pos.get("tp1")
+        hi = candle_high_since(p.get("pairAddress", ""), addr, since) if p.get("pairAddress") and not dead else None
         pos["checked_ts"] = t.timestamp()
         if hi and hi > 50 * max(px, pos["peak_px"]):
             print(f"warn: ignoring implausible candle {hi} for {pos['symbol']}", file=sys.stderr); hi = None
