@@ -468,11 +468,13 @@
   "2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump": {
    "symbol": "xQc",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 3.0299999999999998e-05,
+   "entry_px": 1.465e-05,
    "peak_px": 0.0
   },
   "EeQ4wJEXooXp9tjU9vifMEQkmnkjTeUmSN321M7cpump": {
