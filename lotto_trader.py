@@ -3,6 +3,9 @@ Lotto meme account (Kevin, 2026-12-12). PAPER TRADING ONLY: no real orders.
 
 Idea: tiny tickets on very young Solana coins, no stop loss, hold for a rare 10x+.
 Most tickets are expected to go to zero; the ticket size is the risk control.
+Four books (all paper): lotto (A, below), lotto_dip, lotto_confirm (B) and lotto_early (C); see BOOKS.
+The original lotto keeps its state in data/lotto_book_state.json; data/lotto_state.json is a combined
+"watch view" for the 10-minute Cloudflare watcher (write_watch_view).
 Second book "lotto_dip" (--book lotto_dip, files data/lotto_dip_*) uses the same tickets and exits but buys coins
 that survived their first dump: 30 min-6 h old, 40-85% below their highest 5-min close, 20%+ off the low since,
 buyers >= sellers over 1 h and 5 min.
@@ -14,7 +17,7 @@ last hour, buyers >= sellers, and RugCheck shows mint + freeze authority revoked
 Exits: at 5x sell 40% (gets the ticket back about twice), at 20x sell another 30%,
 after 5x the rest rides until 60% off its peak; liquidity pulled = rug; 7-day time limit.
 """
-import argparse, json, os, sys, time
+import argparse, csv, json, os, sys, time
 from datetime import datetime, timezone
 
 import meme_trader as mt
@@ -25,6 +28,7 @@ CFG = {
     "min_age_min": 5, "max_age_min": 60, "min_liq": 5_000, "max_liq": 100_000,
     "min_mcap": 10_000, "max_mcap": 300_000, "min_txns_h1": 50, "min_chg_m5": -30.0,
     "tp1": 5.0, "tp1_frac": 0.40, "tp2": 20.0, "tp2_frac": 0.30, "trail": 0.60,
+    "targets": [(5.0, 0.40), (20.0, 0.30)],  # (multiple, share of the ORIGINAL ticket sold there); each fires once
     "rug_liq": 1_000, "max_hold_h": 168, "max_rug_checks_per_run": 10,
 }
 
@@ -35,7 +39,21 @@ DIP_CFG = dict(CFG, start_cash=5000.0, min_age_min=30, max_age_min=360, max_liq=
                max_pullback=0.85,   # but not more than 85% below it (that is a dead coin, not a dip)
                min_bounce=0.20,     # and at least 20% above the lowest close since that peak (buyers came back)
                max_candle_checks=12)
-BOOKS = {"lotto": CFG, "lotto_dip": DIP_CFG}
+# Books from the research doc "Solana Meme Lottos V2" (Kevin approved 2026-12-13). Thresholds stay fixed during the test.
+# B "lotto_confirm": the same picks as A (lotto). Let the candle holding A's buy finish, then two full 5-min candles.
+#   Skip if the second full candle closes below 80% of A's buy price, or if the coin was under 15 min old when
+#   A picked it. Otherwise buy at a fresh quote. Rejected picks are not replaced. A's exits.
+# C "lotto_early": exactly B's entries (copies B's buys at B's price). Sells 25% of the original ticket at 2.5x,
+#   30% at 5x, 20% at 10x, 10% at 20x, leaving a 15% runner; same 60% trail, rug and 7-day rules.
+CONFIRM_CFG = dict(CFG, min_age_at_pick=15, confirm_floor=0.80, late_after_min=20)
+EARLY_CFG = dict(CONFIRM_CFG, targets=[(2.5, 0.25), (5.0, 0.30), (10.0, 0.20), (20.0, 0.10)])
+BOOKS = {"lotto": CFG, "lotto_dip": DIP_CFG, "lotto_confirm": CONFIRM_CFG, "lotto_early": EARLY_CFG}
+
+
+def state_path(d, B):
+    # The deployed Cloudflare watcher reads data/lotto_state.json, so that name now holds a combined "watch view"
+    # of every lotto book (see write_watch_view); the original lotto book keeps its own state in lotto_book_state.json.
+    return os.path.join(d, "lotto_book_state.json" if B == "lotto" else f"{B}_state.json")
 
 
 def dip_ok(p, mint, c):
@@ -119,6 +137,40 @@ def candle_high_since(pair, mint, since_ts):
 LAST_RC = {}
 
 
+def write_watch_view(d):
+    """The deployed 10-minute Cloudflare watcher only reads meme_state.json and lotto_state.json and applies the
+    original lotto rule to lotto_state.json["open"] (5x sell, then 20x sell, 60% trail, liquidity < $1k).
+    To give every lotto book 10-minute exit checks without redeploying it, write lotto_state.json as one
+    synthetic position per coin, priced so the watcher fires as soon as ANY book holding that coin hits ANY of
+    its own rules: it is marked past 5x (tp1) so the watcher's "20x" line becomes the lowest next target of any
+    book (entry_px = target price / 20), and its "60% trail" line the highest trail trigger of any book
+    (peak_px = trigger / 0.4). The watcher then dispatches the exits run, where each book applies its own rules."""
+    old = os.path.join(d, "lotto_state.json")
+    if not os.path.exists(state_path(d, "lotto")) and os.path.exists(old) and "note" not in json.load(open(old)):
+        return  # the original lotto state has not been moved yet: never overwrite it
+    view = {}
+    for B, c in BOOKS.items():
+        sp = state_path(d, B)
+        if not os.path.exists(sp):
+            continue
+        for addr, pos in json.load(open(sp)).get("open", {}).items():
+            v = view.setdefault(addr, {"symbol": pos["symbol"], "up": [], "trail": [], "books": []})
+            v["books"].append(B)
+            hit = pos.get("hit") or (([5.0] if pos.get("tp1") else []) + ([20.0] if pos.get("tp2") else []))
+            nxt = [m for m, _ in c["targets"] if m not in hit]
+            if nxt:
+                v["up"].append(pos["entry_px"] * min(nxt))
+            if hit:
+                v["trail"].append(pos["peak_px"] * (1 - c["trail"]))
+    out = {}
+    for addr, v in view.items():
+        out[addr] = {"symbol": v["symbol"], "books": v["books"], "tp1": True, "tp2": False,
+                     "entry_px": (min(v["up"]) / 20.0) if v["up"] else 1e30,
+                     "peak_px": (max(v["trail"]) / 0.4) if v["trail"] else 0.0}
+    json.dump({"note": "watch view for the Cloudflare watcher; real lotto state is lotto_book_state.json",
+               "open": out}, open(os.path.join(d, "lotto_state.json"), "w"), indent=1)
+
+
 def log_entry(d, ts, addr, p, rep, book="lotto"):
     """Research log: what we could see at the moment of each buy (no effect on trading).
     Lets dead and winning tickets be compared later on facts from buy time, not today's state."""
@@ -135,10 +187,26 @@ def log_entry(d, ts, addr, p, rep, book="lotto"):
            rep.get("totalHolders", ""), round(top10, 2) if top10 != "" else "", rep.get("creatorBalance", ""),
            rep.get("graphInsidersDetected", ""), rep.get("score_normalised", ""),
            ";".join(r.get("name", "") for r in (rep.get("risks") or []))]
-    mt.append(os.path.join(d, f"{book}_entries.csv"),
-              ["ts", "symbol", "token", "dex", "price", "age_min", "liq_usd", "mcap", "buys_m5", "sells_m5",
-               "buys_h1", "sells_h1", "vol_m5", "vol_h1", "chg_m5", "chg_h1", "socials", "websites", "boosts",
-               "holders", "top10_pct", "creator_balance", "insiders_detected", "rc_score", "rc_risks"], [row])
+    # research doc item 5: pool, quote time, top-10 excluding pool/AMM accounts, linked-wallet hints, missing fields
+    known = rep.get("knownAccounts") or {}
+    amm = {k for k, v in known.items() if isinstance(v, dict) and str(v.get("type", "")).upper() in ("AMM", "POOL")}
+    ex = [h for h in th if h.get("address") not in amm and h.get("owner") not in amm]
+    top10_ex = round(sum((h.get("pct") or 0) for h in ex[:10]), 2) if th else ""
+    nets = rep.get("insiderNetworks") or []
+    row += [p.get("pairAddress", ""), ts, top10_ex, len(nets), sum(int(n.get("size") or 0) for n in nets if isinstance(n, dict)),
+            ";".join(k for k, v in [("top_holders", th), ("rugcheck", rep), ("socials", info.get("socials")),
+                                    ("txns_m5", tx.get("m5")), ("volume", vol)] if not v)]
+    header = ["ts", "symbol", "token", "dex", "price", "age_min", "liq_usd", "mcap", "buys_m5", "sells_m5",
+              "buys_h1", "sells_h1", "vol_m5", "vol_h1", "chg_m5", "chg_h1", "socials", "websites", "boosts",
+              "holders", "top10_pct", "creator_balance", "insiders_detected", "rc_score", "rc_risks",
+              "pool", "quote_ts", "top10_ex_pools_pct", "insider_networks", "insider_wallets", "missing"]
+    fp = os.path.join(d, f"{book}_entries.csv")
+    if os.path.exists(fp):  # older file with fewer columns: widen it once
+        old = list(csv.reader(open(fp)))
+        if old and len(old[0]) < len(header):
+            with open(fp, "w", newline="") as f:
+                csv.writer(f).writerows([header] + [r + [""] * (len(header) - len(r)) for r in old[1:]])
+    mt.append(fp, header, [row])
 
 
 def safe_to_sell(mint):
@@ -153,6 +221,85 @@ def safe_to_sell(mint):
     return True, "ok"
 
 
+def confirm_entries(d, c, st, t, ts, open_ticket):
+    """lotto_confirm (B): queue each new lotto (A) buy, then decide once two full 5-min candles after the candle
+    holding A's buy have closed. Every decision, including rejections and missing data, goes to
+    lotto_confirm_log.csv so they can be counted."""
+    now = t.timestamp()
+    q = st.setdefault("pending", {})
+    cur_ts = st.setdefault("cursor", st["started"])
+    ap_ = os.path.join(d, "lotto_trades.csv")
+    if os.path.exists(ap_):
+        for r in csv.DictReader(open(ap_)):
+            if r["side"] == "BUY" and r["portfolio"] == "lotto" and r["ts"] > cur_ts:
+                age = r["reason"].split(" min old")[0]
+                q[r["token"] + "|" + r["ts"]] = {"mint": r["token"], "symbol": r["symbol"], "a_ts": r["ts"],
+                                                 "p0": float(r["price"]), "age_at_pick": float(age) if age.replace(".", "").isdigit() else None}
+                st["cursor"] = max(st["cursor"], r["ts"])
+    log = []
+
+    def decide(k, it, decision, **kw):
+        log.append([ts, it["a_ts"], it["symbol"], it["mint"], it["p0"], it.get("age_at_pick"), decision,
+                    kw.get("c2_close", ""), kw.get("ratio", ""), kw.get("candle", ""), kw.get("quote", ""),
+                    kw.get("age_now", ""), kw.get("mins_after_c2", ""), kw.get("note", "")])
+        q.pop(k, None)
+
+    ready = {}
+    for k, it in list(q.items()):
+        a_t = datetime.strptime(it["a_ts"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+        c0 = int(a_t // 300) * 300
+        it["c2_start"], it["c2_end"] = c0 + 600, c0 + 900
+        if it.get("age_at_pick") is None or it["age_at_pick"] < c["min_age_at_pick"]:
+            decide(k, it, "reject_age", note=f"{it.get('age_at_pick')} min old at pick"); continue
+        if now < it["c2_end"] + 15:
+            continue  # second full candle not closed yet
+        ready[k] = it
+    pairs = mt.pairs_for(list({it["mint"] for it in ready.values()}), None) if ready else {}
+    for k, it in ready.items():
+        p = pairs.get(it["mint"])
+        late = round((now - it["c2_end"]) / 60, 1)
+        if not p or not p.get("priceUsd") or not p.get("pairAddress"):
+            decide(k, it, "no_quote", mins_after_c2=late); continue
+        try:
+            o = gt_get(GT + p["pairAddress"] + f"/ohlcv/minute?aggregate=5&limit=60&currency=usd&token={it['mint']}")
+            rows = sorted(o["data"]["attributes"]["ohlcv_list"])
+        except Exception as e:
+            decide(k, it, "missing_candles", mins_after_c2=late, note=str(e)[:80]); continue
+        exact = [r for r in rows if r[0] == it["c2_start"]]
+        prior = [r for r in rows if it["c2_start"] - 1800 <= r[0] <= it["c2_start"]]
+        if exact:
+            cc, how = exact[0][4], "exact"
+        elif prior:
+            cc, how = prior[-1][4], "carried (no trades in that candle)"
+        else:
+            decide(k, it, "missing_candles", mins_after_c2=late, note="no candle near C2"); continue
+        ratio = cc / it["p0"]
+        px = float(p["priceUsd"])
+        age_now = round((now * 1000 - (p.get("pairCreatedAt") or 0)) / 60000, 1)
+        kw = dict(c2_close=cc, ratio=round(ratio, 3), candle=how, quote=px, age_now=age_now, mins_after_c2=late)
+        if ratio < c["confirm_floor"]:
+            decide(k, it, "reject_price", **kw); continue
+        if st["cash"] < c["ticket"]:
+            decide(k, it, "no_cash", **kw); continue
+        try:
+            ok, why = safe_to_sell(it["mint"])
+        except Exception as e:
+            ok, why = False, f"rugcheck failed: {e}"
+        if not ok:
+            decide(k, it, "reject_safety", note=why, **kw); continue
+        open_ticket(it["mint"], it["symbol"], px,
+                    f"confirmed: 2nd candle closed at {ratio:.2f}x of lotto's price, {age_now:.0f} min old"
+                    + (f", {late:.0f} min late" if late > c["late_after_min"] else ""), p.get("url", ""))
+        try:
+            log_entry(d, ts, it["mint"], p, LAST_RC.get(it["mint"]) or {}, "lotto_confirm")
+        except Exception as e:
+            print(f"warn: entry log: {e}", file=sys.stderr)
+        decide(k, it, "late_buy" if late > c["late_after_min"] else "buy", **kw)
+    mt.append(os.path.join(d, "lotto_confirm_log.csv"),
+              ["ts", "lotto_buy_ts", "symbol", "token", "lotto_price", "age_at_pick_min", "decision", "c2_close",
+               "c2_vs_lotto_price", "c2_candle", "quote", "age_now_min", "mins_after_c2_close", "note"], log)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default="data")
@@ -161,8 +308,13 @@ def main():
     a = ap.parse_args()
     d, c, B = a.data_dir, BOOKS[a.book], a.book
     t = mt.now(); ts = mt.iso(t); day = ts[:10]
-    sp = os.path.join(d, f"{B}_state.json")
-    st = json.load(open(sp)) if os.path.exists(sp) else {
+    sp = state_path(d, B)
+    old = os.path.join(d, "lotto_state.json")
+    if B == "lotto" and not os.path.exists(sp) and os.path.exists(old) and "note" not in json.load(open(old)):
+        sp_load = old  # one-time move of the original lotto state to lotto_book_state.json
+    else:
+        sp_load = sp
+    st = json.load(open(sp_load)) if os.path.exists(sp_load) else {
         "started": ts, "runs": 0, "cash": c["start_cash"], "open": {}, "fees": 0.0, "realized": 0.0,
         "tickets": 0, "winners_5x": 0, "rugs": 0, "seen": [], "daily": {}, "capital": c["start_cash"]}
     st.setdefault("capital", 1000.0)  # money put in so far; raising start_cash tops the account up
@@ -212,28 +364,53 @@ def main():
             sell(addr, 1.0, px, f"time exit {mult:.2f}x")
         else:
             # take-profits act like resting limit orders: filled at the target if the price touched it
-            # at any point since the last run (from 5-min candle highs), else at the current price
-            if peak >= c["tp1"] and not pos.get("tp1"):
-                pos["tp1"] = True; st["winners_5x"] += 1
-                fill = max(px, pos["entry_px"] * c["tp1"])
-                sell(addr, c["tp1_frac"], fill, f"lotto hit {c['tp1']:.0f}x (peak {peak:.1f}x): sold {c['tp1_frac']:.0%}")
-            if addr in st["open"] and peak >= c["tp2"] and not pos.get("tp2"):
-                pos["tp2"] = True
-                fill = max(px, pos["entry_px"] * c["tp2"])
-                sell(addr, c["tp2_frac"] / (1 - c["tp1_frac"]), fill, f"lotto hit {c['tp2']:.0f}x (peak {peak:.1f}x): sold another {c['tp2_frac']:.0%}")
-            if addr in st["open"] and pos.get("tp1") and px <= pos["peak_px"] * (1 - c["trail"]):
+            # at any point since the last run (from 5-min candle closes), else at the current price
+            if "hit" not in pos:  # positions opened before targets were generic (lotto, lotto_dip)
+                pos["hit"] = ([5.0] if pos.get("tp1") else []) + ([20.0] if pos.get("tp2") else [])
+                pos["qty0"] = pos["qty"] / (0.3 if pos.get("tp2") else 0.6 if pos.get("tp1") else 1.0)
+            for m, f in sorted(c["targets"]):
+                if addr not in st["open"] or m in pos["hit"] or peak < m:
+                    continue
+                if m >= 5 and not any(h >= 5 for h in pos["hit"]):
+                    st["winners_5x"] += 1
+                pos["hit"].append(m); pos["tp1"] = True
+                frac = min(1.0, f * pos["qty0"] / pos["qty"])
+                sell(addr, frac, max(px, pos["entry_px"] * m),
+                     f"{B} hit {m:g}x (peak {peak:.1f}x): sold {f:.0%} of the ticket")
+            if addr in st["open"] and pos["hit"] and px <= pos["peak_px"] * (1 - c["trail"]):
                 sell(addr, 1.0, px, f"rider exit {mult:.1f}x (peak {peak:.1f}x)")
 
     # ---- buy new tickets
     notes = []
-    if not a.exits_only:
+
+    def open_ticket(addr, sym, px, why, url=""):
+        fee = c["ticket"] * c["cost"]; qty = (c["ticket"] - fee) / px
+        st["cash"] -= c["ticket"]; st["fees"] += fee; st["tickets"] += 1
+        st["open"][addr] = {"symbol": sym, "qty": qty, "entry_px": px, "peak_px": px, "last_px": px,
+                            "cost_left": c["ticket"], "opened": ts, "url": url, "hit": [], "qty0": qty}
+        rows.append([ts, B, "BUY", sym, addr, f"{qty:.6g}", f"{px:.6g}", f"{c['ticket']:.2f}", f"{fee:.2f}", why, ""])
+
+    if B == "lotto_confirm" and not a.exits_only:
+        confirm_entries(d, c, st, t, ts, open_ticket)
+    elif B == "lotto_early" and not a.exits_only:
+        # exactly B's entries: copy lotto_confirm's buys at lotto_confirm's price
+        bp = os.path.join(d, "lotto_confirm_trades.csv")
+        cur_ts = st.setdefault("cursor", st["started"])
+        if os.path.exists(bp):
+            for r in csv.DictReader(open(bp)):
+                if r["side"] == "BUY" and r["ts"] > cur_ts and r["token"] not in st["open"]:
+                    if st["cash"] < c["ticket"]:
+                        notes.append(f"no cash for {r['symbol']}"); continue
+                    open_ticket(r["token"], r["symbol"], float(r["price"]), "same entry as lotto_confirm: " + r["reason"])
+                    st["cursor"] = max(st["cursor"], r["ts"])
+    if not a.exits_only and B in ("lotto", "lotto_dip"):
         bought_today = st["daily"].get(day, 0)
         room = min(c["max_new_per_run"], c["max_new_per_day"] - bought_today, c["max_open"] - len(st["open"]),
                    int(st["cash"] // c["ticket"]))
         if room > 0:
             pool = mt.candidates(None)
             if B == "lotto_dip":  # older coins too: the ones the first lotto saw in recent runs
-                lp = os.path.join(d, "lotto_state.json")
+                lp = state_path(d, "lotto")
                 if os.path.exists(lp):
                     pool += [x for x in json.load(open(lp)).get("seen", [])[-60:] if x not in pool]
             addrs = [x for x in pool if x not in st["seen"] and x not in st["open"]]
@@ -273,7 +450,8 @@ def main():
                 qty = (c["ticket"] - fee) / px
                 st["cash"] -= c["ticket"]; st["fees"] += fee; st["tickets"] += 1
                 st["open"][addr] = {"symbol": p["baseToken"]["symbol"], "qty": qty, "entry_px": px, "peak_px": px,
-                                    "last_px": px, "cost_left": c["ticket"], "opened": ts, "url": p.get("url", "")}
+                                    "last_px": px, "cost_left": c["ticket"], "opened": ts, "url": p.get("url", ""),
+                                    "hit": [], "qty0": qty}
                 try:
                     log_entry(d, ts, addr, p, LAST_RC.get(addr) or {}, B)
                 except Exception as e:
@@ -292,6 +470,10 @@ def main():
     mt.append(os.path.join(d, f"{B}_equity.csv"), ["ts", "equity", "cash", "open_positions", "realized_pnl"],
               [[ts, f"{eq:.2f}", f"{st['cash']:.2f}", len(st["open"]), f"{st['realized']:.2f}"]])
     json.dump(st, open(sp, "w"), indent=1)
+    try:
+        write_watch_view(d)
+    except Exception as e:
+        print(f"warn: watch view: {e}", file=sys.stderr)
     lines = [f"# {B} meme account (paper only)", "",
              f"Last run {ts}. Started {st['started']}; ${st['capital']:,.0f} put in; ${c['ticket']:.0f} tickets.", "",
              f"Equity ${eq:,.2f} ({eq / st['capital'] - 1:+.1%}) · P&L ${eq - st['capital']:+,.2f} · cash ${st['cash']:,.2f} · open {len(st['open'])} · "
