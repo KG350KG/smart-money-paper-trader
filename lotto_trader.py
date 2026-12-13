@@ -289,8 +289,12 @@ def confirm_entries(d, c, st, t, ts, open_ticket):
             decide(k, it, "no_cash", **kw); continue
         try:
             ok, why = safe_to_sell(it["mint"])
-        except Exception as e:
-            ok, why = False, f"rugcheck failed: {e}"
+        except Exception:
+            time.sleep(30)  # RugCheck errors are usually brief: one more try before giving up on the ticket
+            try:
+                ok, why = safe_to_sell(it["mint"])
+            except Exception as e:
+                ok, why = False, f"rugcheck failed twice: {e}"
         if not ok:
             decide(k, it, "reject_safety", note=why, **kw); continue
         open_ticket(it["mint"], it["symbol"], px,
