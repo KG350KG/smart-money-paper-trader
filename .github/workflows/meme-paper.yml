@@ -13,7 +13,7 @@ concurrency: paper-trade
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +23,8 @@ jobs:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
       - name: Lotto account ($20 tickets on very young coins)
         run: python lotto_trader.py --data-dir data ${{ inputs.mode == 'exits' && '--exits-only' || '' }} || echo "lotto run failed"
+      - name: Lotto dip book (same tickets and exits; buys coins that survived their first dump)
+        run: python lotto_trader.py --book lotto_dip --data-dir data ${{ inputs.mode == 'exits' && '--exits-only' || '' }} || echo "lotto_dip run failed"
       - name: Commit results
         run: |
           git config user.name "paper-trader-bot"
