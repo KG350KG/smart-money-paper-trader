@@ -1,5 +1,5 @@
 // Meme price watcher: a free Cloudflare Worker (PAPER TRADING ONLY).
-// Every 10 minutes it reads the open meme and lotto positions from the GitHub repo,
+// Every 10 minutes it reads the open meme, lotto and lotto_dip positions from the GitHub repo,
 // checks their prices on DexScreener, and only when a held coin has moved
 // far enough to hit an exit rule does it start the quick "exits" run on GitHub.
 // The checks themselves run on Cloudflare, so they use no GitHub Actions minutes.
@@ -71,7 +71,8 @@ async function check(env, dispatch) {
   let books;
   try {
     books = [["meme", await readState(env, "meme_state.json"), memeRule],
-             ["lotto", await readState(env, "lotto_state.json"), lottoRule]];
+             ["lotto", await readState(env, "lotto_state.json"), lottoRule],
+             ["lotto_dip", await readState(env, "lotto_dip_state.json"), lottoRule]];
   } catch (e) { return { error: String(e.message || e) }; }
   const held = books.flatMap(([name, st, rule]) => Object.entries(st.open || {}).map(([a, pos]) => [name, a, pos, rule]));
   if (!held.length) return { held: 0, action: "none" };
@@ -87,7 +88,7 @@ async function check(env, dispatch) {
     const why = rule(pos, mult, 1 - px / peak, liq);
     if (why) moves.push(`${name} ${pos.symbol}: ${why}`);
   }
-  const counts = { meme: held.filter((h) => h[0] === "meme").length, lotto: held.filter((h) => h[0] === "lotto").length };
+  const counts = Object.fromEntries(books.map(([name]) => [name, held.filter((h) => h[0] === name).length]));
   if (!moves.length) return { held: counts, action: "none" };
   if (!dispatch) return { held: counts, action: "would run exits", moves };
 
