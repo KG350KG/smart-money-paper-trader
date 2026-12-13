@@ -171,16 +171,6 @@
    "entry_px": 4.2825e-06,
    "peak_px": 0.0
   },
-  "797qSCYL7HCUkNkHEAQqLLHZzp9BsY6KP438YkEGEWwe": {
-   "symbol": "MORPH",
-   "books": [
-    "lotto"
-   ],
-   "tp1": true,
-   "tp2": false,
-   "entry_px": 1.173e-05,
-   "peak_px": 6.959508035176685e-05
-  },
   "DVkaSUR2LJgvCwn8MTkHFSfpvxWReRwrMBuWrYLrpump": {
    "symbol": "DOUBLE",
    "books": [
@@ -450,8 +440,8 @@
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 4.67e-06,
-   "peak_px": 0.0
+   "entry_px": 1.868e-05,
+   "peak_px": 0.00010599398158472907
   },
   "6WLvAcdtSW2yixsJ96tWB3DGHbgQXL2zHrVMFZsmpump": {
    "symbol": "MiaoMiao",

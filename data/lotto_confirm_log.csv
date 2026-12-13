@@ -1,1 +1,2 @@
 ts,lotto_buy_ts,symbol,token,lotto_price,age_at_pick_min,decision,c2_close,c2_vs_lotto_price,c2_candle,quote,age_now_min,mins_after_c2_close,note
+2026-12-13T17:01:51Z,2026-12-13T16:37:38Z,MiaoMiao,6WLvAcdtSW2yixsJ96tWB3DGHbgQXL2zHrVMFZsmpump,3.4e-05,33.0,reject_safety,4.281476410322087e-05,1.259,exact,6.107e-05,57.3,11.9,rugcheck failed: HTTP Error 400: Bad Request

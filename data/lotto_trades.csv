@@ -50,3 +50,5 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-13T15:36:40Z,lotto,BUY,Vibed,3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump,507208,3.746e-05,20.00,1.00,"42 min old, liq $15,232, mcap $37,384",
 2026-12-13T15:36:40Z,lotto,BUY,EPEP,6dULNa8LGuqRSbK4A3Vjn97ei47hTrM67nKb5UrMhkHS,1.01713e+06,1.868e-05,20.00,1.00,"7 min old, liq $8,728, mcap $18,689",
 2026-12-13T16:37:38Z,lotto,BUY,MiaoMiao,6WLvAcdtSW2yixsJ96tWB3DGHbgQXL2zHrVMFZsmpump,558824,3.4e-05,20.00,1.00,"33 min old, liq $10,999, mcap $34,001",
+2026-12-13T16:57:37Z,lotto,SELL,MORPH,797qSCYL7HCUkNkHEAQqLLHZzp9BsY6KP438YkEGEWwe,971867,2.316e-05,22.51,1.13,rider exit 2.0x (peak 5.9x),+9.38
+2026-12-13T16:57:37Z,lotto,SELL,EPEP,6dULNa8LGuqRSbK4A3Vjn97ei47hTrM67nKb5UrMhkHS,406852,9.34e-05,38.00,1.90,lotto hit 5x (peak 5.7x): sold 40% of the ticket,+28.10
