@@ -1,37 +1,49 @@
 {
  "started": "2026-12-13T15:41:07Z",
- "runs": 1,
+ "runs": 2,
  "cash": 4940.0,
  "open": {
   "C2Qmxp4NnVKWF6nFE3s79n9XUFZVJEozikvrH77spump": {
    "symbol": "BIRD",
    "qty": 1082004.555808656,
    "entry_px": 1.756e-05,
-   "peak_px": 1.756e-05,
-   "last_px": 1.756e-05,
+   "peak_px": 2.498045966704888e-05,
+   "last_px": 2.326e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T15:41:07Z",
-   "url": "https://dexscreener.com/solana/4nwfbum7iuaytdkdqnklskxaw8a38tztpznykp2gksed"
+   "url": "https://dexscreener.com/solana/4nwfbum7iuaytdkdqnklskxaw8a38tztpznykp2gksed",
+   "missing": 0,
+   "checked_ts": 1797177511.849003,
+   "hit": [],
+   "qty0": 1082004.555808656
   },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
    "symbol": "BRUME",
    "qty": 152855.99356395815,
    "entry_px": 0.0001243,
    "peak_px": 0.0001243,
-   "last_px": 0.0001243,
+   "last_px": 9.834e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T15:41:07Z",
-   "url": "https://dexscreener.com/solana/a98t6kbejwyedequ9d5xr8nxrarrhr8privxszitssfm"
+   "url": "https://dexscreener.com/solana/a98t6kbejwyedequ9d5xr8nxrarrhr8privxszitssfm",
+   "missing": 0,
+   "checked_ts": 1797177511.849003,
+   "hit": [],
+   "qty0": 152855.99356395815
   },
   "7upa3ZgctPL7QNaXfaZ3F73JJjekbHQo9xnSarPopump": {
    "symbol": "WAHA",
    "qty": 1454823.889739663,
    "entry_px": 1.306e-05,
    "peak_px": 1.306e-05,
-   "last_px": 1.306e-05,
+   "last_px": 1.018e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T15:41:07Z",
-   "url": "https://dexscreener.com/solana/jbojmktydbpenszwkht1cjbtn3rncbp8fn83tpvrg8qk"
+   "url": "https://dexscreener.com/solana/jbojmktydbpenszwkht1cjbtn3rncbp8fn83tpvrg8qk",
+   "missing": 0,
+   "checked_ts": 1797177511.849003,
+   "hit": [],
+   "qty0": 1454823.889739663
   }
  },
  "fees": 3.0,
