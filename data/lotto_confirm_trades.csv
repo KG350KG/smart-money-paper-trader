@@ -1,3 +1,4 @@
 ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-13T18:19:06Z,lotto_confirm,BUY,WOMAN,67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y,318738,5.961e-05,20.00,1.00,"confirmed: 2nd candle closed at 0.93x of lotto's price, 56 min old",
 2026-12-13T21:01:46Z,lotto_confirm,BUY,xQc,2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump,162116,0.0001172,20.00,1.00,"confirmed: 2nd candle closed at 1.12x of lotto's price, 83 min old",
+2026-12-13T23:01:35Z,lotto_confirm,BUY,SI,CfKa7btUGXoGtXf21JkorqwgMFd9kMTeJ5ZXr9Vbpump,162950,0.0001166,20.00,1.00,"confirmed: 2nd candle closed at 1.30x of lotto's price, 40 min old",
