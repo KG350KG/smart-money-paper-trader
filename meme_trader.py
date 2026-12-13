@@ -356,6 +356,7 @@ def main():
         del watch[addr]
 
     picks = []
+    scanning = not a.exits_only  # (the name a is reused as a token address in the loops below)
     funnel = dict(live=0, pass_liq=0, eligible=0, wallet_checked=0, smart_0=0, smart_1=0, smart_2plus=0,
                   rug_checked=0, rug_fail=0, bought=0)
     if sw.enabled() and not a.exits_only:
@@ -427,7 +428,7 @@ def main():
         trades.append([ts, "meme", "BUY", p["baseToken"]["symbol"], addr, f"{qty:.6g}", f"{px:.10g}",
                        f"{c['bet']:.2f}", f"{fee:.2f}",
                        f"{why}; liq ${p['liquidity']['usd']:,.0f}, mcap ${p.get('marketCap') or p.get('fdv'):,.0f}", ""])
-    if not a.exits_only:  # where candidates drop out, one row per scan
+    if scanning:  # where candidates drop out, one row per scan
         append(os.path.join(d, "meme_funnel.csv"), ["ts"] + list(funnel), [[ts] + list(funnel.values())])
     # remember everything we looked at so we never chase a token later
     st["seen"] = (st["seen"] + list(new_pairs))[-5000:]
