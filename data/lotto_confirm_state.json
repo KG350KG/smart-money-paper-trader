@@ -1,6 +1,6 @@
 {
  "started": "2026-12-13T15:59:32Z",
- "runs": 29,
+ "runs": 30,
  "cash": 4960.0,
  "open": {
   "67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y": {
@@ -8,28 +8,28 @@
    "qty": 318738.4667002181,
    "entry_px": 5.961e-05,
    "peak_px": 5.961e-05,
-   "last_px": 2.139e-05,
+   "last_px": 1.444e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T18:19:06Z",
    "url": "https://dexscreener.com/solana/fdpeydatqavnthasrjpuzuzdv1uzalkpidq8pdvhy2zg",
    "hit": [],
    "qty0": 318738.4667002181,
    "missing": 0,
-   "checked_ts": 1797196462.735584
+   "checked_ts": 1797198151.680848
   },
   "2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump": {
    "symbol": "xQc",
    "qty": 162116.04095563138,
    "entry_px": 0.0001172,
-   "peak_px": 0.0001192,
-   "last_px": 0.0001192,
+   "peak_px": 0.0001269,
+   "last_px": 0.0001269,
    "cost_left": 20.0,
    "opened": "2026-12-13T21:01:46Z",
    "url": "https://dexscreener.com/solana/eghdqwb9itqmxqpfui9yqbxgyhwdcrgfybhvlnv7leq2",
    "hit": [],
    "qty0": 162116.04095563138,
    "missing": 0,
-   "checked_ts": 1797196462.735584
+   "checked_ts": 1797198151.680848
   }
  },
  "fees": 2.0,

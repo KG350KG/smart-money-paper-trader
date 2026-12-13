@@ -506,6 +506,16 @@
    "tp2": false,
    "entry_px": 3.1075e-05,
    "peak_px": 0.0
+  },
+  "BvP3pSw2qoVw3gCss3zUUsccxUV46n8zMmNDNpgppump": {
+   "symbol": "AUGHHH",
+   "books": [
+    "lotto_dip"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 3.075e-06,
+   "peak_px": 0.0
   }
  }
 }
