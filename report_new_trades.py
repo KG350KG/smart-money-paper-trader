@@ -26,6 +26,10 @@ eq = list(csv.DictReader(open(os.path.join(d, "equity.csv"))))
 latest = eq[-1]
 always = "--always" in sys.argv
 memeonly = "--meme-only" in sys.argv
+lottoonly = "--lotto-only" in sys.argv  # 2026-12-13: main books and the $2k meme account are paused
+if lottoonly:
+    new = []
+    meme = [t for t in meme if (t.get("portfolio") or "meme") in LOTTO]
 moved = {t["portfolio"] for t in new}  # 2-hourly: meme + lotto, plus any main-book trade and that book's total
 if not new and not meme and not always:
     print("NO_NEW_TRADES latest_run=" + latest["ts"])
@@ -40,20 +44,20 @@ for t in meme:
 if not new and not meme:
     out.append("No trades since the last report.")
 out.append("")
-out.append("Where every book stands (" + latest["ts"][:16].replace("T", " ") + " UTC for the main books):")
+out.append("Lotto books:" if lottoonly else "Where every book stands (" + latest["ts"][:16].replace("T", " ") + " UTC for the main books):")
 hold_n = {}
 stp0 = os.path.join(d, "state.json")
 if os.path.exists(stp0):
     for b, v in json.load(open(stp0)).get("books", {}).items():
         hold_n[b] = sum(1 for q in (v.get("holdings") or {}).values() if q)
-for k in ["smart_money", "perp_flow", "etf_flow", "combined", "perp_flow_steady", "smart_money_loose", "btc_hold", "ew_hold"]:
+for k in ([] if lottoonly else ["smart_money", "perp_flow", "etf_flow", "combined", "perp_flow_steady", "smart_money_loose", "btc_hold", "ew_hold"]):
     if not latest.get(k):
         continue  # book added later: no value in this row yet
     v = float(latest[k])
     h = "" if k.endswith("_hold") else (lambda n: f", {n} coin{'s' if n != 1 else ''} held" if n else ", all cash")(hold_n.get(k, 0))
     out.append(f"- {k} ($10k{', benchmark' if k.endswith('_hold') else ''}): ${v:,.2f} ({v/start-1:+.2%}){h}")
 me = os.path.join(d, "meme_equity.csv")
-if os.path.exists(me):
+if os.path.exists(me) and not lottoonly:
     m = list(csv.DictReader(open(me)))[-1]
     v = float(m["equity"])
     sp = os.path.join(d, "meme_state.json")
@@ -97,9 +101,9 @@ stp = os.path.join(d, "state.json")
 if os.path.exists(stp):
     for b, v in json.load(open(stp)).get("books", {}).items():
         for coin, q in (v.get("holdings") or {}).items():
-            if q and (not memeonly or b in moved):
+            if q and (not memeonly or b in moved) and not lottoonly:
                 held.append(f"{b} {q:.6g} {coin}")
-for name in ("meme",) + LOTTO:
+for name in (() if lottoonly else ("meme",)) + LOTTO:
     st_ = lstate(name) if name != "meme" else (json.load(open(os.path.join(d, "meme_state.json"))) if os.path.exists(os.path.join(d, "meme_state.json")) else {})
     if st_:
         for p in st_.get("open", {}).values():
