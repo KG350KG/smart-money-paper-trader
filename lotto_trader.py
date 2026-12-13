@@ -43,8 +43,7 @@ def dip_ok(p, mint, c):
     pair = p.get("pairAddress")
     if not pair:
         return False, "no pool"
-    o = mt.get_url(GT + pair + f"/ohlcv/minute?aggregate=5&limit=1000&currency=usd&token={mint}")
-    time.sleep(2.2)
+    o = gt_get(GT + pair + f"/ohlcv/minute?aggregate=5&limit=1000&currency=usd&token={mint}")
     rows = sorted(o["data"]["attributes"]["ohlcv_list"])
     if len(rows) < 6:
         return False, "too few candles"
@@ -88,14 +87,27 @@ def entry_ok(p, t, c):
 GT = "https://api.geckoterminal.com/api/v2/networks/solana/pools/"
 
 
+def gt_get(url):
+    """GeckoTerminal free tier allows ~30 calls a minute: pace calls and back off on 429."""
+    for i in range(3):
+        try:
+            r = mt.get_url(url)
+            time.sleep(2.5)
+            return r
+        except Exception as e:
+            if "429" in str(e) and i < 2:
+                time.sleep(30)
+                continue
+            raise
+
+
 def candle_high_since(pair, mint, since_ts):
     """Highest 5-minute candle CLOSE (USD price of our coin) since the last run, from GeckoTerminal, or None.
     Lets take-profits fill like resting limit orders without checking every few minutes.
     Closes, not wicks: one-trade spikes on thin pools are not fills we could count on.
     Only candles that start after since_ts, so nothing from before we bought counts."""
     try:
-        o = mt.get_url(GT + pair + f"/ohlcv/minute?aggregate=5&limit=300&currency=usd&token={mint}")
-        time.sleep(2.2)  # free tier: 30 calls a minute
+        o = gt_get(GT + pair + f"/ohlcv/minute?aggregate=5&limit=300&currency=usd&token={mint}")
         rows = o["data"]["attributes"]["ohlcv_list"]
         hs = [r[4] for r in rows if r[0] >= since_ts]
         return max(hs) if hs else None
