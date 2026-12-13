@@ -188,6 +188,28 @@ def passes(p, t, c):
     return True, "ok"
 
 
+def liq_fail(p, t, c):
+    """First reason passes_liq rejects a pair, or "" if it passes (for the funnel log)."""
+    liq = (p.get("liquidity") or {}).get("usd") or 0
+    mcap = p.get("marketCap") or p.get("fdv") or 0
+    if not p.get("pairCreatedAt") or not p.get("priceUsd"):
+        return "no_data"
+    age_min = (t.timestamp() * 1000 - p["pairCreatedAt"]) / 60000
+    if age_min < c["min_age_min"]:
+        return "too_young"
+    if age_min > c["max_age_h"] * 60:
+        return "too_old"
+    if liq < c["min_liq"]:
+        return "low_liq"
+    if not c["min_mcap"] <= mcap <= c["max_mcap"]:
+        return "mcap_range"
+    if liq / mcap < c["min_liq_mcap"]:
+        return "liq_vs_mcap"
+    if ((p.get("priceChange") or {}).get("m5") or 0) <= c["min_chg_m5"]:
+        return "m5_dump"
+    return ""
+
+
 def passes_liq(p, t, c):
     """Liquidity and safety only (no momentum): used for the smart-wallet path."""
     liq = (p.get("liquidity") or {}).get("usd") or 0
@@ -382,6 +404,10 @@ def main():
                      and a not in st.setdefault("bought", [])]
             funnel.update(live=len(live), pass_liq=sum(1 for a_, p_ in live.items() if a_ in watch and passes_liq(p_, t, c)),
                           eligible=len(cands))
+            for a_, p_ in live.items():
+                r_ = liq_fail(p_, t, c) if a_ in watch else "not_watched"
+                if r_:
+                    funnel["x_" + r_] = funnel.get("x_" + r_, 0) + 1
             for addr, p in cands[: c["max_wallet_checks_per_run"]]:
                 smart = reg.check_candidate(addr, watch[addr]["checks"] == 0, exclude={p.get("pairAddress")})
                 watch[addr]["checks"] += 1
@@ -429,7 +455,16 @@ def main():
                        f"{c['bet']:.2f}", f"{fee:.2f}",
                        f"{why}; liq ${p['liquidity']['usd']:,.0f}, mcap ${p.get('marketCap') or p.get('fdv'):,.0f}", ""])
     if scanning:  # where candidates drop out, one row per scan
-        append(os.path.join(d, "meme_funnel.csv"), ["ts"] + list(funnel), [[ts] + list(funnel.values())])
+        base = [k for k in funnel if not k.startswith("x_")]
+        why = " ".join(f"{k[2:]}={v}" for k, v in sorted(funnel.items()) if k.startswith("x_"))
+        fp_ = os.path.join(d, "meme_funnel.csv"); hdr = ["ts"] + base + ["dropped_before_wallet_check"]
+        if os.path.exists(fp_):
+            old = list(csv.reader(open(fp_)))
+            if old and old[0] != hdr:  # first version had no reasons column: widen it once
+                with open(fp_, "w", newline="") as f_:
+                    csv.writer(f_).writerows([hdr] + [r + [""] * (len(hdr) - len(r)) for r in old[1:]])
+        append(fp_, hdr,
+               [[ts] + [funnel[k] for k in base] + [why]])
     # remember everything we looked at so we never chase a token later
     st["seen"] = (st["seen"] + list(new_pairs))[-5000:]
 
