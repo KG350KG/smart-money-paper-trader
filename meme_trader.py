@@ -33,11 +33,14 @@ CFG = {
     "min_liq_mcap": 0.05, "min_vol_h1": 25_000, "min_txns_h1": 200, "min_buy_sell": 1.2,
     "min_chg_h1": 0.0, "max_chg_h1": 1000.0, "min_chg_m5": -25.0,
     "tp1": 2.0, "stop": 0.50, "trail": 0.40, "max_hold_h": 72, "rug_liq": 5_000, "cost": 0.03,
-    "min_smart": 2, "smart_bootstrap": 30, "winner_mcap": 1_000_000, "winner_mult": 5.0,
+    "min_smart": 1, "smart_bootstrap": 30, "winner_mcap": 1_000_000, "winner_mult": 5.0,
     "max_wallet_checks_per_run": 8, "max_checks_per_token": 4, "watch_days": 7, "after_days": 7,
     # anti-rug (2026-12-09): RugCheck must show LP >= 90% locked/burned, mint+freeze revoked,
     # top 10 holders (pools excluded) <= 25%, no "danger" risks; momentum picks paused
-    "min_lp_locked": 90.0, "max_top10": 25.0, "max_rug_checks_per_run": 12, "momentum_picks": False,
+    "min_lp_locked": 70.0, "max_top10": 25.0, "max_rug_checks_per_run": 12, "momentum_picks": False,
+    # loosened 2026-12-13 17:55 UTC (run 3 kept, no restart): no buy in 2 days. Only 15 smart wallets are
+    # known, so 2 of them on one coin almost never happens, and the only 2 coins that got there failed the LP
+    # lock (74%, 81%). min_smart 2 -> 1, min_lp_locked 90 -> 70. Danger flags, top-10 cap, blocked wallets unchanged.
     # blocked wallet group (2026-12-11): the same 3 wallets led us into CLAWDE, Cupsey, PQC,
     # BITPE and QLAUDIA in run 2 (net -$200 on $500, 4 of 5 lost over 50%). They never count as smart.
     "blocked_wallets": [
@@ -225,6 +228,10 @@ def main():
     st = json.load(open(sp)) if os.path.exists(sp) else {
         "started": ts, "runs": 0, "cash": c["start_cash"], "open": {}, "seen": [], "fees": 0.0,
         "realized": 0.0, "wins": 0, "losses": 0}
+    rc_log = st.setdefault("rule_changes", [])
+    if not any(r.get("id") == "loosen-2026-12-13" for r in rc_log):
+        rc_log.append({"id": "loosen-2026-12-13", "ts": "2026-12-13T17:55:00Z",
+                       "change": "min_smart 2->1, min_lp_locked 90->70 (no buys since run 3 began)"})
     trades = []
 
     def sell(addr, frac, price, why):
@@ -349,6 +356,8 @@ def main():
         del watch[addr]
 
     picks = []
+    funnel = dict(live=0, pass_liq=0, eligible=0, wallet_checked=0, smart_0=0, smart_1=0, smart_2plus=0,
+                  rug_checked=0, rug_fail=0, bought=0)
     if sw.enabled() and not a.exits_only:
         try:
             # 1) winners: refresh watched tokens (oldest first, 90 per run) + anything fresh that already ran
@@ -370,9 +379,13 @@ def main():
             cands = [(a, p) for a, p in live.items() if a in watch and passes_liq(p, t, c)
                      and watch[a]["checks"] < c["max_checks_per_token"] and a not in st["open"]
                      and a not in st.setdefault("bought", [])]
+            funnel.update(live=len(live), pass_liq=sum(1 for a_, p_ in live.items() if a_ in watch and passes_liq(p_, t, c)),
+                          eligible=len(cands))
             for addr, p in cands[: c["max_wallet_checks_per_run"]]:
                 smart = reg.check_candidate(addr, watch[addr]["checks"] == 0, exclude={p.get("pairAddress")})
                 watch[addr]["checks"] += 1
+                funnel["wallet_checked"] += 1
+                funnel["smart_" + ("2plus" if len(smart) >= 2 else str(len(smart)))] += 1
                 if len(smart) >= c["min_smart"]:
                     picks.append((len(smart), addr, p, smart))
         except Exception as e:
@@ -392,16 +405,17 @@ def main():
         if not fx:
             if rc_left <= 0:
                 break
-            rc_left -= 1
+            rc_left -= 1; funnel["rug_checked"] += 1
             try:
                 ok, why_rc = rug_check(addr, p.get("pairAddress"), c)
             except Exception as e:
                 ok, why_rc = False, f"rugcheck error {str(e)[:60]}"
             if not ok:
+                funnel["rug_fail"] += 1
                 notes.append(f"skipped {p['baseToken']['symbol']} ({nsmart} smart wallets): {why_rc}")
                 st.setdefault("bought", []).append(addr)  # do not re-check every run
                 continue
-        n_new += 1
+        n_new += 1; funnel["bought"] += 1
         px = float(p["priceUsd"])
         fee = c["bet"] * c["cost"]
         qty = (c["bet"] - fee) / px
@@ -413,6 +427,8 @@ def main():
         trades.append([ts, "meme", "BUY", p["baseToken"]["symbol"], addr, f"{qty:.6g}", f"{px:.10g}",
                        f"{c['bet']:.2f}", f"{fee:.2f}",
                        f"{why}; liq ${p['liquidity']['usd']:,.0f}, mcap ${p.get('marketCap') or p.get('fdv'):,.0f}", ""])
+    if not a.exits_only:  # where candidates drop out, one row per scan
+        append(os.path.join(d, "meme_funnel.csv"), ["ts"] + list(funnel), [[ts] + list(funnel.values())])
     # remember everything we looked at so we never chase a token later
     st["seen"] = (st["seen"] + list(new_pairs))[-5000:]
 
