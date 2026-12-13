@@ -453,6 +453,16 @@
    "entry_px": 8.5e-06,
    "peak_px": 0.0
   },
+  "6GDZDod7AwA1usZNLYcFqfXRjX4k6Uc1SdKLEGYFpump": {
+   "symbol": "BEATCAT",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 1.99925e-05,
+   "peak_px": 0.0
+  },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
    "symbol": "BRUME",
    "books": [
