@@ -1,6 +1,6 @@
 {
  "started": "2026-12-13T15:59:32Z",
- "runs": 30,
+ "runs": 31,
  "cash": 4960.0,
  "open": {
   "67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y": {
@@ -8,28 +8,28 @@
    "qty": 318738.4667002181,
    "entry_px": 5.961e-05,
    "peak_px": 5.961e-05,
-   "last_px": 1.444e-05,
+   "last_px": 2.062e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T18:19:10Z",
    "url": "",
    "hit": [],
    "qty0": 318738.4667002181,
    "missing": 0,
-   "checked_ts": 1797198152.13038
+   "checked_ts": 1797198863.984236
   },
   "2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump": {
    "symbol": "xQc",
    "qty": 162116.04095563138,
    "entry_px": 0.0001172,
    "peak_px": 0.0001269,
-   "last_px": 0.0001269,
+   "last_px": 8.575e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T21:01:58Z",
    "url": "",
    "hit": [],
    "qty0": 162116.04095563138,
    "missing": 0,
-   "checked_ts": 1797198152.13038
+   "checked_ts": 1797198863.984236
   }
  },
  "fees": 2.0,
