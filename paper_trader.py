@@ -28,7 +28,14 @@ LEADERBOARD = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard"
 FARSIDE = {"BTC": "https://farside.co.uk/btc/", "ETH": "https://farside.co.uk/eth/", "SOL": "https://farside.co.uk/sol/"}
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
-BOOKS = ["smart_money", "perp_flow", "etf_flow", "combined"]
+BOOKS = ["smart_money", "perp_flow", "etf_flow", "combined", "perp_flow_steady", "smart_money_loose"]
+# Added 2026-12-13 (paper only, the original four books are unchanged):
+# - perp_flow_steady: perp_flow's own enter/exit rules, but each coin gets a fixed 20% slot bought from cash,
+#   holdings are never trimmed or re-weighted when another coin enters or leaves, and a coin is held at least
+#   24h before the exit rule can sell it. Tests whether perp_flow's churn (about $58 of fees in one day) costs it.
+# - smart_money_loose: smart_money with a lower bar (consensus >= 0.15, breadth >= 0, exit below 0.05 or
+#   breadth < 0). The cohort has been net short almost every coin; at this bar only ADA qualified in the
+#   first 9 days.
 
 CONFIG = {
     "start_cash_usd": 10_000.0,
@@ -60,7 +67,10 @@ CONFIG = {
     "fee_rate": 0.0040,             # Kraken Pro starter taker fee per side
     "slippage": 0.0010,
     "max_drawdown_kill": 0.25,
+    # perp_flow_steady
+    "steady_slot": 0.20, "steady_max_coins": 5, "steady_min_hold_h": 24, "steady_min_buy_usd": 100,
 }
+LOOSE = {"enter_consensus": 0.15, "enter_breadth": 0.0, "exit_consensus": 0.05, "exit_breadth_min": 0.0}
 
 
 def now_iso():
@@ -145,7 +155,7 @@ def smc_longs(agg, held, cfg):
     for c, a in agg.items():
         enough = a["holders"] >= cfg["min_holders"]
         if c in held:
-            if enough and a["consensus"] >= cfg["exit_consensus"] and a["breadth"] > 0:
+            if enough and a["consensus"] >= cfg["exit_consensus"] and a["breadth"] >= cfg.get("exit_breadth_min", 1e-9):
                 out.add(c)
         elif enough and a["consensus"] >= cfg["enter_consensus"] and a["breadth"] >= cfg["enter_breadth"]:
             out.add(c)
@@ -278,6 +288,35 @@ def rebalance(name, book, targets, mids, cfg, ts):
     return trades
 
 
+def steady_rebalance(name, book, longs, mids, cfg, ts):
+    """perp_flow_steady: sell only on the exit rule after the minimum hold (or the kill switch); buy new coins
+    with cash into fixed slots; never resize what is already held."""
+    trades, cost = [], cfg["fee_rate"] + cfg["slippage"]
+    opened = book.setdefault("opened", {})
+    eq = equity(book, mids)
+    for c in sorted(book["holdings"]):
+        held_h = (parse_ts(ts) - parse_ts(opened.get(c, ts))).total_seconds() / 3600
+        if book["killed"] or (c not in longs and held_h >= cfg["steady_min_hold_h"]):
+            qty = book["holdings"].pop(c); px = mids[c]
+            notional = qty * px; fee = notional * cost
+            book["cash"] += notional - fee; book["fees_paid"] += fee; book["trades"] += 1
+            opened.pop(c, None)
+            trades.append([ts, name, "SELL", c, f"{qty:.8f}", f"{px:.6f}", f"{notional:.2f}", f"{fee:.2f}"])
+    if book["killed"]:
+        return trades
+    for c in sorted(longs):
+        if c in book["holdings"] or len(book["holdings"]) >= cfg["steady_max_coins"]:
+            continue
+        notional = min(cfg["steady_slot"] * eq, book["cash"] / (1 + cost))
+        if notional < cfg["steady_min_buy_usd"]:
+            break
+        px = mids[c]; fee = notional * cost; qty = notional / px
+        book["cash"] -= notional + fee; book["fees_paid"] += fee; book["trades"] += 1
+        book["holdings"][c] = qty; opened[c] = ts
+        trades.append([ts, name, "BUY", c, f"{qty:.8f}", f"{px:.6f}", f"{notional:.2f}", f"{fee:.2f}"])
+    return trades
+
+
 def update_shadow_ls(state, agg, mids, cfg):
     """Research only: follows smart money long AND short with perps (not available to retail here)."""
     b = state.setdefault("shadow_ls", {"equity": cfg["start_cash_usd"], "pos": {}, "last_px": {}, "fees": 0.0})
@@ -300,6 +339,13 @@ def update_shadow_ls(state, agg, mids, cfg):
 
 # ================================================================ io
 def append_csv(path, header, rows):
+    if os.path.exists(path):  # header changed (new books added): rewrite the old rows under the new header once
+        old = list(csv.reader(open(path)))
+        if old and old[0] != header:
+            idx = {h: i for i, h in enumerate(old[0])}
+            with open(path, "w", newline="") as f:
+                csv.writer(f).writerows([header] + [[r[idx[h]] if h in idx and idx[h] < len(r) else "" for h in header]
+                                                    for r in old[1:]])
     new = not os.path.exists(path)
     with open(path, "a", newline="") as f:
         w = csv.writer(f)
@@ -420,6 +466,9 @@ def main():
     if agg:
         longs["smart_money"] = smc_longs(agg, held["smart_money"], cfg)
     longs["perp_flow"] = perp_longs(feats, held["perp_flow"], cfg)
+    longs["perp_flow_steady"] = perp_longs(feats, held["perp_flow_steady"], cfg)
+    if agg:
+        longs["smart_money_loose"] = smc_longs(agg, held["smart_money_loose"], {**cfg, **LOOSE})
     if len(flows) == len(FARSIDE):
         longs["etf_flow"] = etf_longs(esig)
     if "smart_money" in longs:
@@ -443,6 +492,10 @@ def main():
         bk["peak"] = max(bk["peak"], eq0)
         if not bk["killed"] and eq0 < bk["peak"] * (1 - cfg["max_drawdown_kill"]):
             bk["killed"] = True
+        if n == "perp_flow_steady":
+            all_trades += steady_rebalance(n, bk, longs[n], mids, cfg, ts)
+            bk["peak"] = max(bk["peak"], equity(bk, mids))
+            continue
         if bk["killed"]:
             tg = {}
         elif n in longs:

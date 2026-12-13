@@ -40,13 +40,15 @@ for t in meme:
 if not new and not meme:
     out.append("No trades since the last report.")
 out.append("")
-out.append("Where every book stands (" + latest["ts"][:16].replace("T", " ") + " UTC for the 4 main books):")
+out.append("Where every book stands (" + latest["ts"][:16].replace("T", " ") + " UTC for the main books):")
 hold_n = {}
 stp0 = os.path.join(d, "state.json")
 if os.path.exists(stp0):
     for b, v in json.load(open(stp0)).get("books", {}).items():
         hold_n[b] = sum(1 for q in (v.get("holdings") or {}).values() if q)
-for k in ["smart_money", "perp_flow", "etf_flow", "combined", "btc_hold", "ew_hold"]:
+for k in ["smart_money", "perp_flow", "etf_flow", "combined", "perp_flow_steady", "smart_money_loose", "btc_hold", "ew_hold"]:
+    if not latest.get(k):
+        continue  # book added later: no value in this row yet
     v = float(latest[k])
     h = "" if k.endswith("_hold") else (lambda n: f", {n} coin{'s' if n != 1 else ''} held" if n else ", all cash")(hold_n.get(k, 0))
     out.append(f"- {k} ($10k{', benchmark' if k.endswith('_hold') else ''}): ${v:,.2f} ({v/start-1:+.2%}){h}")
