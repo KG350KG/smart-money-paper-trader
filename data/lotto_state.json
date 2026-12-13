@@ -463,6 +463,16 @@
    "entry_px": 1.99925e-05,
    "peak_px": 0.0
   },
+  "67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y": {
+   "symbol": "WOMAN",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 1.56325e-05,
+   "peak_px": 0.0
+  },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
    "symbol": "BRUME",
    "books": [

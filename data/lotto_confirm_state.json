@@ -1,6 +1,6 @@
 {
  "started": "2026-12-13T15:59:32Z",
- "runs": 11,
+ "runs": 12,
  "cash": 5000.0,
  "open": {},
  "fees": 0.0,
@@ -12,15 +12,15 @@
  "daily": {},
  "capital": 5000.0,
  "pending": {
-  "6GDZDod7AwA1usZNLYcFqfXRjX4k6Uc1SdKLEGYFpump|2026-12-13T17:37:39Z": {
-   "mint": "6GDZDod7AwA1usZNLYcFqfXRjX4k6Uc1SdKLEGYFpump",
-   "symbol": "BEATCAT",
-   "a_ts": "2026-12-13T17:37:39Z",
-   "p0": 7.997e-05,
-   "age_at_pick": 37.0,
-   "c2_start": 1797183900,
-   "c2_end": 1797184200
+  "67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y|2026-12-13T17:55:32Z": {
+   "mint": "67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y",
+   "symbol": "WOMAN",
+   "a_ts": "2026-12-13T17:55:32Z",
+   "p0": 6.253e-05,
+   "age_at_pick": 32.0,
+   "c2_start": 1797185100,
+   "c2_end": 1797185400
   }
  },
- "cursor": "2026-12-13T17:37:39Z"
+ "cursor": "2026-12-13T17:55:32Z"
 }
