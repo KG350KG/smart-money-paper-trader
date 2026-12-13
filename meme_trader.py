@@ -29,7 +29,7 @@ DS = "https://api.dexscreener.com"
 UA = "Mozilla/5.0 (paper-trader research bot)"
 CFG = {
     "start_cash": 2000.0, "bet": 100.0, "max_new_per_run": 5, "max_open": 15,
-    "min_age_min": 60, "max_age_h": 24, "min_liq": 50_000, "min_mcap": 100_000, "max_mcap": 5_000_000,
+    "min_age_min": 60, "max_age_h": 24, "min_liq": 25_000, "min_mcap": 100_000, "max_mcap": 5_000_000,
     "min_liq_mcap": 0.05, "min_vol_h1": 25_000, "min_txns_h1": 200, "min_buy_sell": 1.2,
     "min_chg_h1": 0.0, "max_chg_h1": 1000.0, "min_chg_m5": -25.0,
     "tp1": 2.0, "stop": 0.50, "trail": 0.40, "max_hold_h": 72, "rug_liq": 5_000, "cost": 0.03,
@@ -41,6 +41,8 @@ CFG = {
     # loosened 2026-12-13 17:55 UTC (run 3 kept, no restart): no buy in 2 days. Only 15 smart wallets are
     # known, so 2 of them on one coin almost never happens, and the only 2 coins that got there failed the LP
     # lock (74%, 81%). min_smart 2 -> 1, min_lp_locked 90 -> 70. Danger flags, top-10 cap, blocked wallets unchanged.
+    # 18:10 UTC: the new funnel log showed 0 of 94 scanned coins reach the wallet check (59 over 24h old,
+    # 29 under $50k liquidity), so min_liq 50k -> 25k too.
     # blocked wallet group (2026-12-11): the same 3 wallets led us into CLAWDE, Cupsey, PQC,
     # BITPE and QLAUDIA in run 2 (net -$200 on $500, 4 of 5 lost over 50%). They never count as smart.
     "blocked_wallets": [
@@ -254,6 +256,9 @@ def main():
     if not any(r.get("id") == "loosen-2026-12-13" for r in rc_log):
         rc_log.append({"id": "loosen-2026-12-13", "ts": "2026-12-13T17:55:00Z",
                        "change": "min_smart 2->1, min_lp_locked 90->70 (no buys since run 3 began)"})
+    if not any(r.get("id") == "loosen-liq-2026-12-13" for r in rc_log):
+        rc_log.append({"id": "loosen-liq-2026-12-13", "ts": "2026-12-13T18:10:00Z",
+                       "change": "min_liq 50k->25k (0 of 94 coins reached the wallet check)"})
     trades = []
 
     def sell(addr, frac, price, why):
