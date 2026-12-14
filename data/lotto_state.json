@@ -596,13 +596,12 @@
    "symbol": "BCAT",
    "books": [
     "lotto",
-    "lotto_confirm",
-    "lotto_early"
+    "lotto_confirm"
    ],
    "tp1": true,
    "tp2": false,
    "entry_px": 2.9125e-05,
-   "peak_px": 0.00046758767060130956
+   "peak_px": 0.0
   },
   "83MN9Y9Fkb8yjvbBuSssf7do6QS2FJquj5RRTQTkpump": {
    "symbol": "BROKCAT",
