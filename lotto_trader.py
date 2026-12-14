@@ -373,7 +373,13 @@ def main():
         # skip the candle lookup for dead tickets (under 0.1x with nothing sold): a run from there to the next
         # target and back inside one hour is not worth ~45 extra rate-limited calls per run
         dead = px < 0.1 * pos["entry_px"] and not pos.get("hit") and not pos.get("tp1")
-        hi = candle_high_since(p.get("pairAddress", ""), addr, since) if p.get("pairAddress") and not dead else None
+        # a quote 10x+ above the last price must show up in real trades (GeckoTerminal candles), else it is a
+        # bad DexScreener quote (XTC 2026-12-14: 0.001005 quoted while every trade printed ~2e-06) and is skipped
+        jump = px > 10 * max(pos.get("last_px") or 0, pos["peak_px"])
+        hi = candle_high_since(p.get("pairAddress", ""), addr, since) if p.get("pairAddress") and (jump or not dead) else None
+        if jump and (not hi or hi < 0.5 * px):
+            print(f"warn: ignoring unconfirmed quote {px} for {pos['symbol']} (candle high {hi})", file=sys.stderr)
+            continue
         pos["checked_ts"] = t.timestamp()
         if hi and hi > 50 * max(px, pos["peak_px"]):
             print(f"warn: ignoring implausible candle {hi} for {pos['symbol']}", file=sys.stderr); hi = None

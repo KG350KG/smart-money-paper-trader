@@ -19,6 +19,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T19:44:21Z,lotto_dip,BUY,BDOG,Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH,124021,0.0001532,20.00,1.00,"265 min old, liq $35,203, mcap $153,232, 53% off its peak, +145% off the low",
 2026-12-14T20:43:56Z,lotto_dip,BUY,ABTC,BVxLZp89zQUqNL54ZVouABNqdUGgSVF5MZP76NpsXgft,588417,3.229e-05,20.00,1.00,"138 min old, liq $14,267, mcap $32,291, 62% off its peak, +24% off the low",
 2026-12-14T21:52:35Z,lotto_dip,BUY,DRKT,F9b1WdM5vBivjay9rJDeea3hWpiuZrncqVyPRiVDpump,325398,5.839e-05,20.00,1.00,"93 min old, liq $15,184, mcap $58,391, 67% off its peak, +171% off the low",
-2026-12-14T22:44:35Z,lotto_dip,SELL,XTC,5Sig9zMJpaLF2KLBw8Fr42FuhxA2gsJSTV6FiCigpump,280029,0.001005,281.43,14.07,lotto_dip hit 5x (peak 37.0x): sold 40% of the ticket,+259.36
-2026-12-14T22:44:35Z,lotto_dip,SELL,XTC,5Sig9zMJpaLF2KLBw8Fr42FuhxA2gsJSTV6FiCigpump,210022,0.001005,211.07,10.55,lotto_dip hit 20x (peak 37.0x): sold 30% of the ticket,+194.52
 2026-12-14T22:44:35Z,lotto_dip,BUY,PQC,6BJPH8VNVP7PkUMExiiUS6pz6ZVC1pkse4pvU5gRpump,1.00476e+06,1.891e-05,20.00,1.00,"77 min old, liq $7,927, mcap $18,916, 73% off its peak, +239% off the low",
