@@ -603,7 +603,9 @@
   "E4h6B6miEHgvXFU5uRAHk5V8hzhDZ47mGJEZUHHspump": {
    "symbol": "WEIGHTS",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
@@ -623,11 +625,13 @@
   "8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump": {
    "symbol": "BCAT",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 2.9125e-05,
+   "entry_px": 1.5099999999999998e-05,
    "peak_px": 0.0
   },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
