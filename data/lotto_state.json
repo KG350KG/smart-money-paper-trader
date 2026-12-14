@@ -654,16 +654,6 @@
    "tp2": false,
    "entry_px": 1.23e-05,
    "peak_px": 7.507931039853247e-05
-  },
-  "Gv5pv7yFkdeVoqnKUQn5qsh3zuSoLbcAL5ikqQ9XHmN": {
-   "symbol": "ANIME",
-   "books": [
-    "lotto_dip"
-   ],
-   "tp1": true,
-   "tp2": false,
-   "entry_px": 8.465e-06,
-   "peak_px": 0.0
   }
  }
 }

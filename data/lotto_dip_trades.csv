@@ -9,3 +9,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T03:40:35Z,lotto_dip,BUY,RUNEX,Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH,413583,4.594e-05,20.00,1.00,"99 min old, liq $17,061, mcap $45,716, 42% off its peak, +23% off the low",
 2026-12-14T04:41:24Z,lotto_dip,BUY,ANIME,Gv5pv7yFkdeVoqnKUQn5qsh3zuSoLbcAL5ikqQ9XHmN,561134,3.386e-05,20.00,1.00,"107 min old, liq $10,098, mcap $14,247, 74% off its peak, +115% off the low",
 2026-12-14T05:41:46Z,lotto_dip,BUY,Thingy-Bob,7qiaDNLiPJadSkHmVDHaprqfvbCsCdiyojbgbhBRpump,978877,1.941e-05,20.00,1.00,"95 min old, liq $8,116, mcap $19,413, 76% off its peak, +45% off the low",
+2026-12-14T05:54:21Z,lotto_dip,SELL,ANIME,Gv5pv7yFkdeVoqnKUQn5qsh3zuSoLbcAL5ikqQ9XHmN,561134,2.731e-05,15.32,0.77,rug (liquidity $236),-5.44
