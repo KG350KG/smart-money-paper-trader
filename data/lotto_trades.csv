@@ -63,3 +63,5 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-13T23:37:45Z,lotto,BUY,GIN,3GLVUd1bJk1LwmBkyuLmBQijpMZtPvNjNZF9qDVqpump,1.07405e+06,1.769e-05,20.00,1.00,"20 min old, liq $7,519, mcap $17,667",
 2026-12-14T00:02:41Z,lotto,BUY,WOT,56TqELz3iQeV31Ka9gdpHuwTdbMFkM3L5vQUnnvypump,446533,4.255e-05,20.00,1.00,"25 min old, liq $13,144, mcap $42,557",
 2026-12-14T00:02:41Z,lotto,BUY,XMAS,2ndLezp47MFFmvV7NNSQHMu9Sv654CXCNTARogTupump,160881,0.0001181,20.00,1.00,"16 min old, liq $21,164, mcap $118,146",
+2026-12-14T00:37:44Z,lotto,BUY,BitDog,3BGAHr9UhrfnjwSpsjYzocV31HwfeXDmZJZPHnzhpump,94012.9,0.0002021,20.00,1.00,"38 min old, liq $28,663, mcap $202,092",
+2026-12-14T00:37:44Z,lotto,BUY,REFLEX,2PwDyX5piSmw1vCzwbUDJYebGWN8DGqxFkQwh8xBQNzf,1.3167e+06,1.443e-05,20.00,1.00,"33 min old, liq $7,827, mcap $14,410",
