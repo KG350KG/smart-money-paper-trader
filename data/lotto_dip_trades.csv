@@ -15,3 +15,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T11:02:24Z,lotto_dip,SELL,GLOOSH,4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump,37512.3,0.001048,39.31,1.97,lotto_dip hit 5x (peak 5.9x): sold 40% of the ticket,+29.35
 2026-12-14T13:55:48Z,lotto_dip,BUY,XTC,5Sig9zMJpaLF2KLBw8Fr42FuhxA2gsJSTV6FiCigpump,700074,2.714e-05,20.00,1.00,"48 min old, liq $9,800, mcap $26,979, 45% off its peak, +89% off the low",
 2026-12-14T15:42:13Z,lotto_dip,SELL,GLOOSH,4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump,56268.5,0.0005447,30.65,1.53,rider exit 2.7x (peak 7.0x),+17.12
+2026-12-14T18:03:22Z,lotto_dip,SELL,AUGHHH,BvP3pSw2qoVw3gCss3zUUsccxUV46n8zMmNDNpgppump,926829,2.826e-05,26.19,1.31,rider exit 2.3x (peak 7.3x),+12.88

@@ -743,21 +743,25 @@
   "HsZJzHBYQy2Z1goLskXTk68F6YTMh84vbM3zzUNvpump": {
    "symbol": "Solchy",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 3.4625e-05,
+   "entry_px": 1.875e-05,
    "peak_px": 0.0
   },
   "jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY": {
    "symbol": "CLANKER",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 6.135e-05,
+   "entry_px": 2.90375e-05,
    "peak_px": 0.0
   },
   "FXnbVFe7VZHz2FaetZ61Fi4naCu6WmkEMMEihV38pump": {
@@ -779,16 +783,6 @@
    "tp2": false,
    "entry_px": 3.1075e-05,
    "peak_px": 0.0
-  },
-  "BvP3pSw2qoVw3gCss3zUUsccxUV46n8zMmNDNpgppump": {
-   "symbol": "AUGHHH",
-   "books": [
-    "lotto_dip"
-   ],
-   "tp1": true,
-   "tp2": false,
-   "entry_px": 1.23e-05,
-   "peak_px": 8.958184916289956e-05
   }
  }
 }

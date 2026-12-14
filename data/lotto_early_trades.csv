@@ -18,3 +18,5 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T14:03:45Z,lotto_early,SELL,RUNEX,Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH,290461,5.097e-05,14.80,0.74,rider exit 1.0x (peak 2.6x),-0.94
 2026-12-14T14:57:02Z,lotto_early,BUY,SEALED,BiNsGhFUx1ahn1vdCs3Rin21p3wojAzUtBZjksLsETCH,443407,4.285e-05,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 0.87x of lotto's price, 48 min old",
 2026-12-14T15:56:41Z,lotto_early,BUY,BDOG,Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH,89160,0.0002131,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 1.54x of lotto's price, 37 min old",
+2026-12-14T18:04:19Z,lotto_early,BUY,Solchy,HsZJzHBYQy2Z1goLskXTk68F6YTMh84vbM3zzUNvpump,126667,0.00015,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 1.17x of lotto's price, 46 min old",
+2026-12-14T18:04:19Z,lotto_early,BUY,CLANKER,jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY,81790.8,0.0002323,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 0.90x of lotto's price, 77 min old",
