@@ -565,8 +565,8 @@
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 6.1325e-06,
-   "peak_px": 0.0
+   "entry_px": 1.1485e-05,
+   "peak_px": 0.0001276
   },
   "3hQNvPq1mQMxJ4gwHa1kqYmUNXo5FMyNpFndkCqXpump": {
    "symbol": "ADELIE",
