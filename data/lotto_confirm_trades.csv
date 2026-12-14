@@ -5,3 +5,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T00:41:35Z,lotto_confirm,BUY,WOT,56TqELz3iQeV31Ka9gdpHuwTdbMFkM3L5vQUnnvypump,515324,3.687e-05,20.00,1.00,"confirmed: 2nd candle closed at 1.05x of lotto's price, 64 min old, 27 min late",
 2026-12-14T00:41:35Z,lotto_confirm,BUY,XMAS,2ndLezp47MFFmvV7NNSQHMu9Sv654CXCNTARogTupump,1.77239e+07,1.072e-06,20.00,1.00,"confirmed: 2nd candle closed at 1.07x of lotto's price, 55 min old, 27 min late",
 2026-12-14T03:01:46Z,lotto_confirm,BUY,RUNEX,Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH,387281,4.906e-05,20.00,1.00,"confirmed: 2nd candle closed at 0.98x of lotto's price, 60 min old",
+2026-12-14T03:54:22Z,lotto_confirm,BUY,ADELIE,3hQNvPq1mQMxJ4gwHa1kqYmUNXo5FMyNpFndkCqXpump,62397.4,0.0003045,20.00,1.00,"confirmed: 2nd candle closed at 1.09x of lotto's price, 63 min old",

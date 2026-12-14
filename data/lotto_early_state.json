@@ -1,21 +1,21 @@
 {
  "started": "2026-12-13T15:59:32Z",
- "runs": 55,
- "cash": 4880.0,
+ "runs": 56,
+ "cash": 4860.0,
  "open": {
   "67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y": {
    "symbol": "WOMAN",
    "qty": 318738.4667002181,
    "entry_px": 5.961e-05,
    "peak_px": 5.961e-05,
-   "last_px": 1.175e-05,
+   "last_px": 1.111e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T18:19:10Z",
    "url": "",
    "hit": [],
    "qty0": 318738.4667002181,
    "missing": 0,
-   "checked_ts": 1797219766.225761
+   "checked_ts": 1797220474.82993
   },
   "2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump": {
    "symbol": "xQc",
@@ -29,7 +29,7 @@
    "hit": [],
    "qty0": 162116.04095563138,
    "missing": 0,
-   "checked_ts": 1797219766.225761
+   "checked_ts": 1797220474.82993
   },
   "CfKa7btUGXoGtXf21JkorqwgMFd9kMTeJ5ZXr9Vbpump": {
    "symbol": "SI",
@@ -43,21 +43,21 @@
    "hit": [],
    "qty0": 162950.25728987993,
    "missing": 0,
-   "checked_ts": 1797219766.225761
+   "checked_ts": 1797220474.82993
   },
   "56TqELz3iQeV31Ka9gdpHuwTdbMFkM3L5vQUnnvypump": {
    "symbol": "WOT",
    "qty": 515324.1117439653,
    "entry_px": 3.687e-05,
    "peak_px": 6.0252876949029803e-05,
-   "last_px": 8.432e-06,
+   "last_px": 8.944e-06,
    "cost_left": 20.0,
    "opened": "2026-12-14T00:42:21Z",
    "url": "",
    "hit": [],
    "qty0": 515324.1117439653,
    "missing": 0,
-   "checked_ts": 1797219766.225761
+   "checked_ts": 1797220474.82993
   },
   "2ndLezp47MFFmvV7NNSQHMu9Sv654CXCNTARogTupump": {
    "symbol": "XMAS",
@@ -72,30 +72,42 @@
    "qty0": 17723880.597014923,
    "note": "entry restored 2026-12-14: the 1.072e-06 quote was real (XMAS rugged between the candle read and the buy)",
    "missing": 0,
-   "checked_ts": 1797219766.225761
+   "checked_ts": 1797220474.82993
   },
   "Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH": {
    "symbol": "RUNEX",
    "qty": 387280.88055442314,
    "entry_px": 4.906e-05,
    "peak_px": 7.348e-05,
-   "last_px": 4.239e-05,
+   "last_px": 5.156e-05,
    "cost_left": 20.0,
    "opened": "2026-12-14T03:02:07Z",
    "url": "",
    "hit": [],
    "qty0": 387280.88055442314,
    "missing": 0,
-   "checked_ts": 1797219766.225761
+   "checked_ts": 1797220474.82993
+  },
+  "3hQNvPq1mQMxJ4gwHa1kqYmUNXo5FMyNpFndkCqXpump": {
+   "symbol": "ADELIE",
+   "qty": 62397.372742200336,
+   "entry_px": 0.0003045,
+   "peak_px": 0.0003045,
+   "last_px": 0.0003045,
+   "cost_left": 20.0,
+   "opened": "2026-12-14T03:54:34Z",
+   "url": "",
+   "hit": [],
+   "qty0": 62397.372742200336
   }
  },
- "fees": 6.0,
+ "fees": 7.0,
  "realized": 0.0,
- "tickets": 6,
+ "tickets": 7,
  "winners_5x": 0,
  "rugs": 0,
  "seen": [],
  "daily": {},
  "capital": 5000.0,
- "cursor": "2026-12-14T03:01:46Z"
+ "cursor": "2026-12-14T03:54:22Z"
 }
