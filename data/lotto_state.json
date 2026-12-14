@@ -675,11 +675,13 @@
   "6xk5fdddwWkzT2VwG27Ayh5avkBDENhBH4Ftj3q8pump": {
    "symbol": "snowball",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 1.58275e-05,
+   "entry_px": 7.82625e-06,
    "peak_px": 0.0
   },
   "2MQKK2bkQ2zxiS5gFHvSNAyniRDrZE3QLncZya34pump": {
