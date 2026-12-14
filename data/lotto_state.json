@@ -830,11 +830,13 @@
   "Qs37PWxDELar6hguZk5yo7Tp1rmaPUrxbZ9b2U6pump": {
    "symbol": "HAMX",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 6.2425e-05,
+   "entry_px": 3.86875e-05,
    "peak_px": 0.0
   },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {

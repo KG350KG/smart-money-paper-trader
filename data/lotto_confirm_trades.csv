@@ -18,3 +18,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T18:03:34Z,lotto_confirm,BUY,Solchy,HsZJzHBYQy2Z1goLskXTk68F6YTMh84vbM3zzUNvpump,126667,0.00015,20.00,1.00,"confirmed: 2nd candle closed at 1.17x of lotto's price, 46 min old",
 2026-12-14T18:03:34Z,lotto_confirm,BUY,CLANKER,jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY,81790.8,0.0002323,20.00,1.00,"confirmed: 2nd candle closed at 0.90x of lotto's price, 77 min old",
 2026-12-14T18:57:17Z,lotto_confirm,BUY,Hamunigiri,6Z3U9t4uKxmCEGgtdfCwq4WUMYGXC2Mc9nBZUa6jpump,157415,0.0001207,20.00,1.00,"confirmed: 2nd candle closed at 0.96x of lotto's price, 43 min old",
+2026-12-14T23:04:24Z,lotto_confirm,BUY,HAMX,Qs37PWxDELar6hguZk5yo7Tp1rmaPUrxbZ9b2U6pump,61389.3,0.0003095,20.00,1.00,"confirmed: 2nd candle closed at 1.16x of lotto's price, 61 min old",
