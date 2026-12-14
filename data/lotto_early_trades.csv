@@ -16,3 +16,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T12:26:29Z,lotto_early,SELL,RUNEX,Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH,96820.2,0.0001276,12.35,0.62,lotto_early hit 2.5x (peak 2.6x): sold 25% of the ticket,+6.74
 2026-12-14T12:56:45Z,lotto_early,BUY,Inscribe,7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump,147173,0.0001291,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 0.88x of lotto's price, 43 min old",
 2026-12-14T14:03:45Z,lotto_early,SELL,RUNEX,Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH,290461,5.097e-05,14.80,0.74,rider exit 1.0x (peak 2.6x),-0.94
+2026-12-14T14:57:02Z,lotto_early,BUY,SEALED,BiNsGhFUx1ahn1vdCs3Rin21p3wojAzUtBZjksLsETCH,443407,4.285e-05,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 0.87x of lotto's price, 48 min old",
