@@ -653,11 +653,13 @@
   "4F3GzggqKquHDUkVXCqv6L1Mp9RjpyrdK4tsmp9Ypump": {
    "symbol": "GCAT",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 2.8524999999999995e-05,
+   "entry_px": 2.65125e-05,
    "peak_px": 0.0
   },
   "AQe4teGpqWgxqKJQ3ZjygFFxNEX5kRFFL4EovrA5pump": {

@@ -11,3 +11,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T06:56:05Z,lotto_early,SELL,BCAT,8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump,39321.2,0.0003181,12.51,0.63,lotto_early hit 2.5x (peak 2.6x): sold 25% of the ticket,+6.88
 2026-12-14T06:56:05Z,lotto_early,BUY,BROKCAT,83MN9Y9Fkb8yjvbBuSssf7do6QS2FJquj5RRTQTkpump,192055,9.893e-05,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 0.93x of lotto's price, 50 min old",
 2026-12-14T06:56:05Z,lotto_early,BUY,kitchen,f6nHoaaSYHgcm6HPtep7xrwSyFwuEqvYJX1WG5xpump,2.06522e+06,9.2e-06,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 0.86x of lotto's price, 38 min old",
+2026-12-14T08:56:44Z,lotto_early,BUY,GCAT,4F3GzggqKquHDUkVXCqv6L1Mp9RjpyrdK4tsmp9Ypump,89580.4,0.0002121,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 1.63x of lotto's price, 53 min old",
