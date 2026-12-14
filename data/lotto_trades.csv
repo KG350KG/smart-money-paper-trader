@@ -86,3 +86,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T13:57:43Z,lotto,SELL,DAUNTLESS,EjHFefFvbHHt8Fzq4DnTtMLQeXCWCkybkVS5m6DWUKYa,342342,0.0001152,39.44,1.97,lotto hit 5x (peak 5.3x): sold 40% of the ticket,+29.47
 2026-12-14T14:37:42Z,lotto,SELL,DAUNTLESS,EjHFefFvbHHt8Fzq4DnTtMLQeXCWCkybkVS5m6DWUKYa,513514,4.511e-05,23.16,1.16,rider exit 2.0x (peak 5.3x),+10.01
 2026-12-14T14:37:42Z,lotto,BUY,SEALED,BiNsGhFUx1ahn1vdCs3Rin21p3wojAzUtBZjksLsETCH,330953,5.741e-05,20.00,1.00,"29 min old, liq $19,031, mcap $57,322",
+2026-12-14T15:37:47Z,lotto,BUY,BDOG,Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH,138686,0.000137,20.00,1.00,"19 min old, liq $32,177, mcap $137,073",
