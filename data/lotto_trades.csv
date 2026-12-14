@@ -90,3 +90,6 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T16:37:42Z,lotto,SELL,mayaworld,8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump,1.01604e+06,0,0.00,0.00,delisted,-20.00
 2026-12-14T16:37:42Z,lotto,BUY,2FRENS,7NNUpN8wDcnmytPJq5ZBeqCWufiL5kNCh9ZBTLVwpump,135135,0.0001406,20.00,1.00,"11 min old, liq $23,442, mcap $140,679",
 2026-12-14T16:37:42Z,lotto,BUY,Node² ,CdVAzq6Q5Uuj1dkCnF8Zawpyyn6hAspSqhQ9zuQ2node,1.55229e+06,1.224e-05,20.00,1.00,"21 min old, liq $7,067, mcap $12,247",
+2026-12-14T17:37:32Z,lotto,BUY,Solchy,HsZJzHBYQy2Z1goLskXTk68F6YTMh84vbM3zzUNvpump,137184,0.0001385,20.00,1.00,"20 min old, liq $38,704, mcap $138,381",
+2026-12-14T17:37:32Z,lotto,BUY,CLANKER,jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY,77424.6,0.0002454,20.00,1.00,"51 min old, liq $31,905, mcap $245,455",
+2026-12-14T17:37:32Z,lotto,BUY,LEECH,FXnbVFe7VZHz2FaetZ61Fi4naCu6WmkEMMEihV38pump,390545,4.865e-05,20.00,1.00,"12 min old, liq $13,208, mcap $48,601",
