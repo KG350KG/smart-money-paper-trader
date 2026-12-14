@@ -579,12 +579,23 @@
    "symbol": "RUNEX",
    "books": [
     "lotto",
+    "lotto_dip",
     "lotto_confirm",
     "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
    "entry_px": 6.1325e-06,
+   "peak_px": 0.0
+  },
+  "3hQNvPq1mQMxJ4gwHa1kqYmUNXo5FMyNpFndkCqXpump": {
+   "symbol": "ADELIE",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 6.045e-05,
    "peak_px": 0.0
   },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {

@@ -6,3 +6,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T00:05:23Z,lotto_dip,BUY,GIN,3GLVUd1bJk1LwmBkyuLmBQijpMZtPvNjNZF9qDVqpump,1.19122e+06,1.595e-05,20.00,1.00,"47 min old, liq $7,216, mcap $15,933, 54% off its peak, +596% off the low",
 2026-12-14T01:02:04Z,lotto_dip,SELL,AUGHHH,BvP3pSw2qoVw3gCss3zUUsccxUV46n8zMmNDNpgppump,617886,6.411e-05,39.61,1.98,lotto_dip hit 5x (peak 6.1x): sold 40% of the ticket,+29.63
 2026-12-14T02:41:07Z,lotto_dip,BUY,SOLAMAI,3srTEghGDmFBnrAEE9VhJxPgQt87WZd3kKjDU9mopump,1.00105e+06,1.898e-05,20.00,1.00,"82 min old, liq $7,816, mcap $18,982, 46% off its peak, +60% off the low",
+2026-12-14T03:40:35Z,lotto_dip,BUY,RUNEX,Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH,413583,4.594e-05,20.00,1.00,"99 min old, liq $17,061, mcap $45,716, 42% off its peak, +23% off the low",

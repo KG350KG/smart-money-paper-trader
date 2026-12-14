@@ -68,3 +68,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T01:38:00Z,lotto,BUY,SOLAMAI,3srTEghGDmFBnrAEE9VhJxPgQt87WZd3kKjDU9mopump,625617,3.037e-05,20.00,1.00,"19 min old, liq $10,149, mcap $30,376",
 2026-12-14T02:37:53Z,lotto,BUY,vVAULT,3CJvRhpUuuuSWcbw44Mf6mCAmdpByTQrDpdnVxVKpump,130048,0.0001461,20.00,1.00,"39 min old, liq $24,978, mcap $146,149",
 2026-12-14T02:37:53Z,lotto,BUY,RUNEX,Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH,253502,7.495e-05,20.00,1.00,"36 min old, liq $22,271, mcap $74,576",
+2026-12-14T03:37:42Z,lotto,BUY,ADELIE,3hQNvPq1mQMxJ4gwHa1kqYmUNXo5FMyNpFndkCqXpump,78577.3,0.0002418,20.00,1.00,"46 min old, liq $31,287, mcap $241,790",
