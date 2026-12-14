@@ -632,27 +632,31 @@
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 1.5099999999999998e-05,
-   "peak_px": 0.0
+   "entry_px": 2.9125e-05,
+   "peak_px": 0.0003181
   },
   "83MN9Y9Fkb8yjvbBuSssf7do6QS2FJquj5RRTQTkpump": {
    "symbol": "BROKCAT",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 2.7949999999999995e-05,
+   "entry_px": 1.236625e-05,
    "peak_px": 0.0
   },
   "f6nHoaaSYHgcm6HPtep7xrwSyFwuEqvYJX1WG5xpump": {
    "symbol": "kitchen",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 3.0975e-06,
+   "entry_px": 1.15e-06,
    "peak_px": 0.0
   },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
