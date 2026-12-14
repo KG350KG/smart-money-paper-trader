@@ -391,7 +391,7 @@
    "tp1": true,
    "tp2": false,
    "entry_px": 3.746e-05,
-   "peak_px": 0.00026327672260163164
+   "peak_px": 0.000275409463374854
   },
   "6WLvAcdtSW2yixsJ96tWB3DGHbgQXL2zHrVMFZsmpump": {
    "symbol": "MiaoMiao",
@@ -842,11 +842,13 @@
   "Ary73sgj15mLkebtYr3hHCcu9q3FHt46eYudTwJNpump": {
    "symbol": "Hamsey",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 3.53e-05,
+   "entry_px": 1.9425e-05,
    "peak_px": 0.0
   },
   "HWAZ8ny55YTUpwWCKWUZd4V8QbemXQPWS4vPFT3Upump": {
