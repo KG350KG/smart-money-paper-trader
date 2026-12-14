@@ -23,3 +23,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T18:57:23Z,lotto_early,BUY,Hamunigiri,6Z3U9t4uKxmCEGgtdfCwq4WUMYGXC2Mc9nBZUa6jpump,157415,0.0001207,20.00,1.00,"same entry as lotto_confirm: confirmed: 2nd candle closed at 0.96x of lotto's price, 43 min old",
 2026-12-14T20:04:21Z,lotto_early,SELL,BCAT,8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump,117964,0.0001859,21.93,1.10,rider exit 1.5x (peak 3.9x),+5.83
 2026-12-14T20:36:52Z,lotto_early,SELL,Hamunigiri,6Z3U9t4uKxmCEGgtdfCwq4WUMYGXC2Mc9nBZUa6jpump,39353.8,0.0003365,13.24,0.66,lotto_early hit 2.5x (peak 2.8x): sold 25% of the ticket,+7.58
+2026-12-14T20:56:52Z,lotto_early,SELL,Hamunigiri,6Z3U9t4uKxmCEGgtdfCwq4WUMYGXC2Mc9nBZUa6jpump,118061,0.0001291,15.24,0.76,rider exit 1.1x (peak 2.8x),-0.52
