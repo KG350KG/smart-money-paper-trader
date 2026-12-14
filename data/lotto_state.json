@@ -502,11 +502,32 @@
   "3GLVUd1bJk1LwmBkyuLmBQijpMZtPvNjNZF9qDVqpump": {
    "symbol": "GIN",
    "books": [
+    "lotto",
+    "lotto_dip"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 3.9875e-06,
+   "peak_px": 0.0
+  },
+  "56TqELz3iQeV31Ka9gdpHuwTdbMFkM3L5vQUnnvypump": {
+   "symbol": "WOT",
+   "books": [
     "lotto"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 4.4225e-06,
+   "entry_px": 1.06375e-05,
+   "peak_px": 0.0
+  },
+  "2ndLezp47MFFmvV7NNSQHMu9Sv654CXCNTARogTupump": {
+   "symbol": "XMAS",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 2.9525e-05,
    "peak_px": 0.0
   },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
