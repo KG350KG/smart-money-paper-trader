@@ -87,3 +87,6 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T14:37:42Z,lotto,SELL,DAUNTLESS,EjHFefFvbHHt8Fzq4DnTtMLQeXCWCkybkVS5m6DWUKYa,513514,4.511e-05,23.16,1.16,rider exit 2.0x (peak 5.3x),+10.01
 2026-12-14T14:37:42Z,lotto,BUY,SEALED,BiNsGhFUx1ahn1vdCs3Rin21p3wojAzUtBZjksLsETCH,330953,5.741e-05,20.00,1.00,"29 min old, liq $19,031, mcap $57,322",
 2026-12-14T15:37:47Z,lotto,BUY,BDOG,Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH,138686,0.000137,20.00,1.00,"19 min old, liq $32,177, mcap $137,073",
+2026-12-14T16:37:42Z,lotto,SELL,mayaworld,8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump,1.01604e+06,0,0.00,0.00,delisted,-20.00
+2026-12-14T16:37:42Z,lotto,BUY,2FRENS,7NNUpN8wDcnmytPJq5ZBeqCWufiL5kNCh9ZBTLVwpump,135135,0.0001406,20.00,1.00,"11 min old, liq $23,442, mcap $140,679",
+2026-12-14T16:37:42Z,lotto,BUY,Node² ,CdVAzq6Q5Uuj1dkCnF8Zawpyyn6hAspSqhQ9zuQ2node,1.55229e+06,1.224e-05,20.00,1.00,"21 min old, liq $7,067, mcap $12,247",
