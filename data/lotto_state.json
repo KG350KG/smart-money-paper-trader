@@ -799,11 +799,12 @@
   "BVxLZp89zQUqNL54ZVouABNqdUGgSVF5MZP76NpsXgft": {
    "symbol": "ABTC",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_dip"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 2.3635e-05,
+   "entry_px": 8.0725e-06,
    "peak_px": 0.0
   },
   "6arRvXvZzRDKYS8NC5Hchi35mdjR91inBgmz2ym2pump": {
