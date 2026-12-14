@@ -1,6 +1,6 @@
 {
  "started": "2026-12-13T15:59:32Z",
- "runs": 48,
+ "runs": 49,
  "cash": 4900.0,
  "open": {
   "67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y": {
@@ -8,63 +8,63 @@
    "qty": 318738.4667002181,
    "entry_px": 5.961e-05,
    "peak_px": 5.961e-05,
-   "last_px": 1.475e-05,
+   "last_px": 1.318e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T18:19:10Z",
    "url": "",
    "hit": [],
    "qty0": 318738.4667002181,
    "missing": 0,
-   "checked_ts": 1797212570.731124
+   "checked_ts": 1797213708.64181
   },
   "2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump": {
    "symbol": "xQc",
    "qty": 162116.04095563138,
    "entry_px": 0.0001172,
    "peak_px": 0.0001269,
-   "last_px": 1.368e-06,
+   "last_px": 1.446e-06,
    "cost_left": 20.0,
    "opened": "2026-12-13T21:01:58Z",
    "url": "",
    "hit": [],
    "qty0": 162116.04095563138,
    "missing": 0,
-   "checked_ts": 1797212570.731124
+   "checked_ts": 1797213708.64181
   },
   "CfKa7btUGXoGtXf21JkorqwgMFd9kMTeJ5ZXr9Vbpump": {
    "symbol": "SI",
    "qty": 162950.25728987993,
    "entry_px": 0.0001166,
    "peak_px": 0.000278,
-   "last_px": 1.206e-06,
+   "last_px": 1.252e-06,
    "cost_left": 20.0,
    "opened": "2026-12-13T23:01:41Z",
    "url": "",
    "hit": [],
    "qty0": 162950.25728987993,
    "missing": 0,
-   "checked_ts": 1797212570.731124
+   "checked_ts": 1797213708.64181
   },
   "56TqELz3iQeV31Ka9gdpHuwTdbMFkM3L5vQUnnvypump": {
    "symbol": "WOT",
    "qty": 515324.1117439653,
    "entry_px": 3.687e-05,
    "peak_px": 6.0252876949029803e-05,
-   "last_px": 2.313e-05,
+   "last_px": 1.386e-05,
    "cost_left": 20.0,
    "opened": "2026-12-14T00:42:21Z",
    "url": "",
    "hit": [],
    "qty0": 515324.1117439653,
    "missing": 0,
-   "checked_ts": 1797212570.731124
+   "checked_ts": 1797213708.64181
   },
   "2ndLezp47MFFmvV7NNSQHMu9Sv654CXCNTARogTupump": {
    "symbol": "XMAS",
    "qty": 17723880.597014923,
    "entry_px": 1.072e-06,
    "peak_px": 1.091e-06,
-   "last_px": 1.091e-06,
+   "last_px": 1.062e-06,
    "cost_left": 20.0,
    "opened": "2026-12-14T00:42:21Z",
    "url": "",
@@ -72,7 +72,7 @@
    "qty0": 17723880.597014923,
    "note": "entry restored 2026-12-14: the 1.072e-06 quote was real (XMAS rugged between the candle read and the buy)",
    "missing": 0,
-   "checked_ts": 1797212570.731124
+   "checked_ts": 1797213708.64181
   }
  },
  "fees": 5.0,
