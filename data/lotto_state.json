@@ -683,16 +683,6 @@
    "entry_px": 1.30675e-05,
    "peak_px": 0.0
   },
-  "EjHFefFvbHHt8Fzq4DnTtMLQeXCWCkybkVS5m6DWUKYa": {
-   "symbol": "DAUNTLESS",
-   "books": [
-    "lotto"
-   ],
-   "tp1": true,
-   "tp2": false,
-   "entry_px": 2.22e-05,
-   "peak_px": 0.00011742053624046326
-  },
   "7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump": {
    "symbol": "Inscribe",
    "books": [
@@ -714,6 +704,16 @@
    "tp1": true,
    "tp2": false,
    "entry_px": 5.6725e-06,
+   "peak_px": 0.0
+  },
+  "BiNsGhFUx1ahn1vdCs3Rin21p3wojAzUtBZjksLsETCH": {
+   "symbol": "SEALED",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 1.43525e-05,
    "peak_px": 0.0
   },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
