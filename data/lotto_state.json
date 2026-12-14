@@ -651,6 +651,7 @@
    "symbol": "kitchen",
    "books": [
     "lotto",
+    "lotto_dip",
     "lotto_confirm",
     "lotto_early"
    ],
