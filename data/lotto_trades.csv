@@ -93,3 +93,6 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T17:37:32Z,lotto,BUY,Solchy,HsZJzHBYQy2Z1goLskXTk68F6YTMh84vbM3zzUNvpump,137184,0.0001385,20.00,1.00,"20 min old, liq $38,704, mcap $138,381",
 2026-12-14T17:37:32Z,lotto,BUY,CLANKER,jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY,77424.6,0.0002454,20.00,1.00,"51 min old, liq $31,905, mcap $245,455",
 2026-12-14T17:37:32Z,lotto,BUY,LEECH,FXnbVFe7VZHz2FaetZ61Fi4naCu6WmkEMMEihV38pump,390545,4.865e-05,20.00,1.00,"12 min old, liq $13,208, mcap $48,601",
+2026-12-14T18:37:48Z,lotto,BUY,Shitcoiners,S1HfS6vHJSkik6C4F7i9J6W5kK4F9Wsw5x3cDURpump,141791,0.000134,20.00,1.00,"10 min old, liq $22,820, mcap $134,011",
+2026-12-14T18:37:48Z,lotto,BUY,Hamunigiri,6Z3U9t4uKxmCEGgtdfCwq4WUMYGXC2Mc9nBZUa6jpump,127688,0.0001488,20.00,1.00,"24 min old, liq $23,883, mcap $148,889",
+2026-12-14T18:37:48Z,lotto,BUY,ABTC,BVxLZp89zQUqNL54ZVouABNqdUGgSVF5MZP76NpsXgft,200973,9.454e-05,20.00,1.00,"12 min old, liq $25,633, mcap $94,541",

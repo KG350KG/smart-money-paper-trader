@@ -774,6 +774,36 @@
    "entry_px": 1.21625e-05,
    "peak_px": 0.0
   },
+  "S1HfS6vHJSkik6C4F7i9J6W5kK4F9Wsw5x3cDURpump": {
+   "symbol": "Shitcoiners",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 3.35e-05,
+   "peak_px": 0.0
+  },
+  "6Z3U9t4uKxmCEGgtdfCwq4WUMYGXC2Mc9nBZUa6jpump": {
+   "symbol": "Hamunigiri",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 3.72e-05,
+   "peak_px": 0.0
+  },
+  "BVxLZp89zQUqNL54ZVouABNqdUGgSVF5MZP76NpsXgft": {
+   "symbol": "ABTC",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 2.3635e-05,
+   "peak_px": 0.0
+  },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
    "symbol": "BRUME",
    "books": [

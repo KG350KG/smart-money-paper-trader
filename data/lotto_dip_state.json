@@ -1,6 +1,6 @@
 {
  "started": "2026-12-13T15:41:07Z",
- "runs": 118,
+ "runs": 119,
  "cash": 4903.537246820678,
  "open": {
   "C2Qmxp4NnVKWF6nFE3s79n9XUFZVJEozikvrH77spump": {
@@ -8,12 +8,12 @@
    "qty": 1082004.555808656,
    "entry_px": 1.756e-05,
    "peak_px": 2.498045966704888e-05,
-   "last_px": 2.196e-06,
+   "last_px": 2.226e-06,
    "cost_left": 20.0,
    "opened": "2026-12-13T15:41:07Z",
    "url": "https://dexscreener.com/solana/4nwfbum7iuaytdkdqnklskxaw8a38tztpznykp2gksed",
    "missing": 0,
-   "checked_ts": 1797271402.106074,
+   "checked_ts": 1797273831.75533,
    "hit": [],
    "qty0": 1082004.555808656
   },
@@ -22,12 +22,12 @@
    "qty": 152855.99356395815,
    "entry_px": 0.0001243,
    "peak_px": 0.0001243,
-   "last_px": 2.818e-05,
+   "last_px": 2.268e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T15:41:07Z",
    "url": "https://dexscreener.com/solana/a98t6kbejwyedequ9d5xr8nxrarrhr8privxszitssfm",
    "missing": 0,
-   "checked_ts": 1797271402.106074,
+   "checked_ts": 1797273831.75533,
    "hit": [],
    "qty0": 152855.99356395815
   },
@@ -41,7 +41,7 @@
    "opened": "2026-12-13T15:41:07Z",
    "url": "https://dexscreener.com/solana/jbojmktydbpenszwkht1cjbtn3rncbp8fn83tpvrg8qk",
    "missing": 0,
-   "checked_ts": 1797271402.106074,
+   "checked_ts": 1797273831.75533,
    "hit": [],
    "qty0": 1454823.889739663
   },
@@ -50,84 +50,84 @@
    "qty": 1191222.5705329152,
    "entry_px": 1.595e-05,
    "peak_px": 1.595e-05,
-   "last_px": 3.767e-06,
+   "last_px": 3.689e-06,
    "cost_left": 20.0,
    "opened": "2026-12-14T00:05:23Z",
    "url": "https://dexscreener.com/solana/dpb54y6kzopycsyhthuv91corf1ljmmgpjbyjiqb6we6",
    "hit": [],
    "qty0": 1191222.5705329152,
    "missing": 0,
-   "checked_ts": 1797271402.106074
+   "checked_ts": 1797273831.75533
   },
   "3srTEghGDmFBnrAEE9VhJxPgQt87WZd3kKjDU9mopump": {
    "symbol": "SOLAMAI",
    "qty": 1001053.7407797681,
    "entry_px": 1.898e-05,
    "peak_px": 4.24352339823431e-05,
-   "last_px": 4.04e-05,
+   "last_px": 2.819e-05,
    "cost_left": 20.0,
    "opened": "2026-12-14T02:41:07Z",
    "url": "https://dexscreener.com/solana/7nd4vqvu7gow8dwjg6amoor3ehjszuwqwyutambhw3sb",
    "hit": [],
    "qty0": 1001053.7407797681,
    "missing": 0,
-   "checked_ts": 1797271402.106074
+   "checked_ts": 1797273831.75533
   },
   "Fez4C1YAW77DvWrmB3Wzr4zqQWGgiBSWQGnD2gQAETCH": {
    "symbol": "RUNEX",
    "qty": 413582.934262081,
    "entry_px": 4.594e-05,
    "peak_px": 0.0001263,
-   "last_px": 7.104e-05,
+   "last_px": 8.63e-05,
    "cost_left": 20.0,
    "opened": "2026-12-14T03:40:35Z",
    "url": "https://dexscreener.com/solana/2jjqapuagsk9sk3nkk6sfiedwbtjgx64wwdbdywozsjg",
    "hit": [],
    "qty0": 413582.934262081,
    "missing": 0,
-   "checked_ts": 1797271402.106074
+   "checked_ts": 1797273831.75533
   },
   "7qiaDNLiPJadSkHmVDHaprqfvbCsCdiyojbgbhBRpump": {
    "symbol": "Thingy-Bob",
    "qty": 978876.8675940237,
    "entry_px": 1.941e-05,
    "peak_px": 2.3160924309344394e-05,
-   "last_px": 9.498e-06,
+   "last_px": 7.619e-06,
    "cost_left": 20.0,
    "opened": "2026-12-14T05:41:46Z",
    "url": "https://dexscreener.com/solana/gfyxejt44smvcjws2e2n7pq6xubwuc37he46robnkefq",
    "hit": [],
    "qty0": 978876.8675940237,
    "missing": 0,
-   "checked_ts": 1797271402.106074
+   "checked_ts": 1797273831.75533
   },
   "f6nHoaaSYHgcm6HPtep7xrwSyFwuEqvYJX1WG5xpump": {
    "symbol": "kitchen",
    "qty": 1669595.7820738137,
    "entry_px": 1.138e-05,
    "peak_px": 1.773385574204696e-05,
-   "last_px": 1.032e-05,
+   "last_px": 9.794e-06,
    "cost_left": 20.0,
    "opened": "2026-12-14T07:42:00Z",
    "url": "https://dexscreener.com/solana/d35thcf6s7abt7cpgypvfheew5xlkzvtj62fypbhgkf8",
    "hit": [],
    "qty0": 1669595.7820738137,
    "missing": 0,
-   "checked_ts": 1797271402.106074
+   "checked_ts": 1797273831.75533
   },
   "5Sig9zMJpaLF2KLBw8Fr42FuhxA2gsJSTV6FiCigpump": {
    "symbol": "XTC",
    "qty": 700073.6919675755,
    "entry_px": 2.714e-05,
    "peak_px": 2.714e-05,
-   "last_px": 2.281e-06,
+   "last_px": 2.301e-06,
    "cost_left": 20.0,
    "opened": "2026-12-14T13:55:48Z",
    "url": "https://dexscreener.com/solana/6ohf4kl9exjamnharf5uqr4bjv5aiyjtrfzrfhvndze4",
    "hit": [],
    "qty0": 700073.6919675755,
    "missing": 0,
-   "checked_ts": 1797271402.106074
+   "checked_ts": 1797273831.75533
   }
  },
  "fees": 19.554591937930386,
