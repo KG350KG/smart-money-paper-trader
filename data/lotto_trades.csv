@@ -100,3 +100,5 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T21:30:16Z,lotto,SELL,Vibed,3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump,202883,0.0001889,38.32,1.92,lotto hit 5x (peak 5.2x): sold 40% of the ticket,+28.41
 2026-12-14T21:46:07Z,lotto,BUY,PQC,6BJPH8VNVP7PkUMExiiUS6pz6ZVC1pkse4pvU5gRpump,548499,3.464e-05,20.00,1.00,"19 min old, liq $11,138, mcap $34,647",
 2026-12-14T22:38:03Z,lotto,BUY,HAMX,Qs37PWxDELar6hguZk5yo7Tp1rmaPUrxbZ9b2U6pump,76091.3,0.0002497,20.00,1.00,"35 min old, liq $35,950, mcap $249,247",
+2026-12-14T23:37:40Z,lotto,BUY,Hamsey,Ary73sgj15mLkebtYr3hHCcu9q3FHt46eYudTwJNpump,134561,0.0001412,20.00,1.00,"37 min old, liq $23,276, mcap $141,191",
+2026-12-14T23:37:40Z,lotto,BUY,HAMX,HWAZ8ny55YTUpwWCKWUZd4V8QbemXQPWS4vPFT3Upump,110209,0.0001724,20.00,1.00,"14 min old, liq $25,788, mcap $172,377",
