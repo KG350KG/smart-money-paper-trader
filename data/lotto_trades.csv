@@ -81,3 +81,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T09:37:56Z,lotto,BUY,JEPA,2MQKK2bkQ2zxiS5gFHvSNAyniRDrZE3QLncZya34pump,363497,5.227e-05,20.00,1.00,"34 min old, liq $13,797, mcap $52,272",
 2026-12-14T09:37:56Z,lotto,BUY,DAUNTLESS,EjHFefFvbHHt8Fzq4DnTtMLQeXCWCkybkVS5m6DWUKYa,855856,2.22e-05,20.00,1.00,"11 min old, liq $10,272, mcap $22,207",
 2026-12-14T10:37:39Z,lotto,SELL,CTO,Fr1sapx829MkojZPSKVzmbeFqk6yQBBa8EmVo4Vpump,218290,0,0.00,0.00,delisted,-20.00
+2026-12-14T12:37:58Z,lotto,BUY,Inscribe,7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump,106264,0.0001788,20.00,1.00,"25 min old, liq $27,487, mcap $178,829",
