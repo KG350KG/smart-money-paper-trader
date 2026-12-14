@@ -61,16 +61,16 @@
   },
   "2ndLezp47MFFmvV7NNSQHMu9Sv654CXCNTARogTupump": {
    "symbol": "XMAS",
-   "qty": 150466.88008764898,
-   "entry_px": 0.000126273635692667,
-   "peak_px": 0.000126273635692667,
+   "qty": 17723880.597014923,
+   "entry_px": 1.072e-06,
+   "peak_px": 1.091e-06,
    "last_px": 1.091e-06,
    "cost_left": 20.0,
    "opened": "2026-12-14T00:42:21Z",
    "url": "",
    "hit": [],
-   "qty0": 150466.88008764898,
-   "note": "entry repriced 2026-12-14: bad DexScreener quote 1.072e-06 replaced by the C2 candle close",
+   "qty0": 17723880.597014923,
+   "note": "entry restored 2026-12-14: the 1.072e-06 quote was real (XMAS rugged between the candle read and the buy)",
    "missing": 0,
    "checked_ts": 1797212570.731124
   }
