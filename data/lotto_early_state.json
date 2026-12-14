@@ -1,6 +1,6 @@
 {
  "started": "2026-12-13T15:59:32Z",
- "runs": 128,
+ "runs": 129,
  "cash": 4705.57675852105,
  "open": {
   "67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y": {
@@ -8,14 +8,14 @@
    "qty": 318738.4667002181,
    "entry_px": 5.961e-05,
    "peak_px": 5.961e-05,
-   "last_px": 2.62e-05,
+   "last_px": 2.773e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T18:19:10Z",
    "url": "",
    "hit": [],
    "qty0": 318738.4667002181,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump": {
    "symbol": "xQc",
@@ -29,21 +29,21 @@
    "hit": [],
    "qty0": 162116.04095563138,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "CfKa7btUGXoGtXf21JkorqwgMFd9kMTeJ5ZXr9Vbpump": {
    "symbol": "SI",
    "qty": 162950.25728987993,
    "entry_px": 0.0001166,
    "peak_px": 0.000278,
-   "last_px": 1.321e-06,
+   "last_px": 1.312e-06,
    "cost_left": 20.0,
    "opened": "2026-12-13T23:01:41Z",
    "url": "",
    "hit": [],
    "qty0": 162950.25728987993,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "56TqELz3iQeV31Ka9gdpHuwTdbMFkM3L5vQUnnvypump": {
    "symbol": "WOT",
@@ -57,7 +57,7 @@
    "hit": [],
    "qty0": 515324.1117439653,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "2ndLezp47MFFmvV7NNSQHMu9Sv654CXCNTARogTupump": {
    "symbol": "XMAS",
@@ -72,7 +72,7 @@
    "qty0": 17723880.597014923,
    "note": "entry restored 2026-12-14: the 1.072e-06 quote was real (XMAS rugged between the candle read and the buy)",
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "3hQNvPq1mQMxJ4gwHa1kqYmUNXo5FMyNpFndkCqXpump": {
    "symbol": "ADELIE",
@@ -86,7 +86,7 @@
    "hit": [],
    "qty0": 62397.372742200336,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "E4h6B6miEHgvXFU5uRAHk5V8hzhDZ47mGJEZUHHspump": {
    "symbol": "WEIGHTS",
@@ -100,7 +100,7 @@
    "hit": [],
    "qty0": 87076.07699358388,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "83MN9Y9Fkb8yjvbBuSssf7do6QS2FJquj5RRTQTkpump": {
    "symbol": "BROKCAT",
@@ -114,21 +114,21 @@
    "hit": [],
    "qty0": 192054.9883756191,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "f6nHoaaSYHgcm6HPtep7xrwSyFwuEqvYJX1WG5xpump": {
    "symbol": "kitchen",
    "qty": 2065217.391304348,
    "entry_px": 9.2e-06,
    "peak_px": 1.773385574204696e-05,
-   "last_px": 4.941e-06,
+   "last_px": 4.578e-06,
    "cost_left": 20.0,
    "opened": "2026-12-14T06:56:05Z",
    "url": "",
    "hit": [],
    "qty0": 2065217.391304348,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "4F3GzggqKquHDUkVXCqv6L1Mp9RjpyrdK4tsmp9Ypump": {
    "symbol": "GCAT",
@@ -142,91 +142,91 @@
    "hit": [],
    "qty0": 89580.38661008958,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "6xk5fdddwWkzT2VwG27Ayh5avkBDENhBH4Ftj3q8pump": {
    "symbol": "snowball",
    "qty": 303465.9000159719,
    "entry_px": 6.261e-05,
    "peak_px": 9.117e-05,
-   "last_px": 1.158e-05,
+   "last_px": 9.401e-06,
    "cost_left": 20.0,
    "opened": "2026-12-14T09:56:35Z",
    "url": "",
    "hit": [],
    "qty0": 303465.9000159719,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump": {
    "symbol": "Inscribe",
    "qty": 147172.7343144849,
    "entry_px": 0.0001291,
    "peak_px": 0.0001726886309679698,
-   "last_px": 2.574e-05,
+   "last_px": 2.269e-05,
    "cost_left": 20.0,
    "opened": "2026-12-14T12:56:45Z",
    "url": "",
    "hit": [],
    "qty0": 147172.7343144849,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "BiNsGhFUx1ahn1vdCs3Rin21p3wojAzUtBZjksLsETCH": {
    "symbol": "SEALED",
    "qty": 443407.23453908984,
    "entry_px": 4.285e-05,
    "peak_px": 4.285e-05,
-   "last_px": 1.561e-05,
+   "last_px": 1.581e-05,
    "cost_left": 20.0,
    "opened": "2026-12-14T14:57:02Z",
    "url": "",
    "hit": [],
    "qty0": 443407.23453908984,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH": {
    "symbol": "BDOG",
    "qty": 89160.01877053027,
    "entry_px": 0.0002131,
    "peak_px": 0.00033236106208630467,
-   "last_px": 0.0001458,
+   "last_px": 0.0001744,
    "cost_left": 20.0,
    "opened": "2026-12-14T15:56:41Z",
    "url": "",
    "hit": [],
    "qty0": 89160.01877053027,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "HsZJzHBYQy2Z1goLskXTk68F6YTMh84vbM3zzUNvpump": {
    "symbol": "Solchy",
    "qty": 126666.66666666667,
    "entry_px": 0.00015,
    "peak_px": 0.0001565002816157675,
-   "last_px": 0.0001178,
+   "last_px": 0.0001199,
    "cost_left": 20.0,
    "opened": "2026-12-14T18:04:19Z",
    "url": "",
    "hit": [],
    "qty0": 126666.66666666667,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   },
   "jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY": {
    "symbol": "CLANKER",
    "qty": 81790.78777442961,
    "entry_px": 0.0002323,
    "peak_px": 0.00032656646343244523,
-   "last_px": 0.0002653,
+   "last_px": 0.0002843,
    "cost_left": 20.0,
    "opened": "2026-12-14T18:04:19Z",
    "url": "",
    "hit": [],
    "qty0": 81790.78777442961,
    "missing": 0,
-   "checked_ts": 1797284251.687092
+   "checked_ts": 1797285254.606962
   }
  },
  "fees": 23.504039922160477,

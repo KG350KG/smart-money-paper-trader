@@ -98,3 +98,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T18:37:48Z,lotto,BUY,ABTC,BVxLZp89zQUqNL54ZVouABNqdUGgSVF5MZP76NpsXgft,200973,9.454e-05,20.00,1.00,"12 min old, liq $25,633, mcap $94,541",
 2026-12-14T19:37:52Z,lotto,BUY,SI,6arRvXvZzRDKYS8NC5Hchi35mdjR91inBgmz2ym2pump,118602,0.0001602,20.00,1.00,"10 min old, liq $25,026, mcap $160,247",
 2026-12-14T21:30:16Z,lotto,SELL,Vibed,3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump,202883,0.0001889,38.32,1.92,lotto hit 5x (peak 5.2x): sold 40% of the ticket,+28.41
+2026-12-14T21:46:07Z,lotto,BUY,PQC,6BJPH8VNVP7PkUMExiiUS6pz6ZVC1pkse4pvU5gRpump,548499,3.464e-05,20.00,1.00,"19 min old, liq $11,138, mcap $34,647",
