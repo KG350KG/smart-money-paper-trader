@@ -600,6 +600,36 @@
    "entry_px": 3.80625e-05,
    "peak_px": 0.0
   },
+  "E4h6B6miEHgvXFU5uRAHk5V8hzhDZ47mGJEZUHHspump": {
+   "symbol": "WEIGHTS",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 2.4875e-05,
+   "peak_px": 0.0
+  },
+  "7qiaDNLiPJadSkHmVDHaprqfvbCsCdiyojbgbhBRpump": {
+   "symbol": "Thingy-Bob",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 1.9415e-05,
+   "peak_px": 0.0
+  },
+  "8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump": {
+   "symbol": "BCAT",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 2.9125e-05,
+   "peak_px": 0.0
+  },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
    "symbol": "BRUME",
    "books": [
@@ -619,6 +649,16 @@
    "tp2": false,
    "entry_px": 1.23e-05,
    "peak_px": 7.507931039853247e-05
+  },
+  "Gv5pv7yFkdeVoqnKUQn5qsh3zuSoLbcAL5ikqQ9XHmN": {
+   "symbol": "ANIME",
+   "books": [
+    "lotto_dip"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 8.465e-06,
+   "peak_px": 0.0
   }
  }
 }
