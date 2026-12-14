@@ -709,7 +709,8 @@
   "5Sig9zMJpaLF2KLBw8Fr42FuhxA2gsJSTV6FiCigpump": {
    "symbol": "XTC",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_dip"
    ],
    "tp1": true,
    "tp2": false,
