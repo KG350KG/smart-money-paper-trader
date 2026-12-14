@@ -787,11 +787,13 @@
   "6Z3U9t4uKxmCEGgtdfCwq4WUMYGXC2Mc9nBZUa6jpump": {
    "symbol": "Hamunigiri",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 3.72e-05,
+   "entry_px": 1.5087500000000003e-05,
    "peak_px": 0.0
   },
   "BVxLZp89zQUqNL54ZVouABNqdUGgSVF5MZP76NpsXgft": {
