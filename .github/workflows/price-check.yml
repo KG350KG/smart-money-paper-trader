@@ -1,0 +1,12 @@
+name: price-check (one-off quote sanity check, logs only)
+on:
+  workflow_dispatch:
+    inputs:
+      mint: { required: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 analysis/price_check.py "${{ inputs.mint }}"
