@@ -281,6 +281,15 @@ def confirm_entries(d, c, st, t, ts, open_ticket):
             decide(k, it, "missing_candles", mins_after_c2=late, note="no candle near C2"); continue
         ratio = cc / it["p0"]
         px = float(p["priceUsd"])
+        if not 1 / 3 <= px / cc <= 3:  # quote far from the candle we just read: ask once more, then skip the ticket
+            time.sleep(5)
+            p2 = mt.pairs_for([it["mint"]], None).get(it["mint"]) or {}
+            px2 = float(p2.get("priceUsd") or 0)
+            if px2 and 1 / 3 <= px2 / cc <= 3:
+                p, px = p2, px2
+            else:
+                decide(k, it, "bad_quote", c2_close=cc, ratio=round(ratio, 3), candle=how, quote=px, mins_after_c2=late,
+                       note=f"quote {px:.4g} vs candle close {cc:.4g}"); continue
         age_now = round((now * 1000 - (p.get("pairCreatedAt") or 0)) / 60000, 1)
         kw = dict(c2_close=cc, ratio=round(ratio, 3), candle=how, quote=px, age_now=age_now, mins_after_c2=late)
         if ratio < c["confirm_floor"]:
