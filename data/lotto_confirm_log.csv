@@ -22,3 +22,4 @@ ts,lotto_buy_ts,symbol,token,lotto_price,age_at_pick_min,decision,c2_close,c2_vs
 2026-12-14T06:55:18Z,2026-12-14T06:37:50Z,kitchen,f6nHoaaSYHgcm6HPtep7xrwSyFwuEqvYJX1WG5xpump,1.239e-05,21.0,buy,1.063519562357411e-05,0.858,exact,9.2e-06,38.1,5.3,
 2026-12-14T08:55:58Z,2026-12-14T08:37:52Z,GCAT,4F3GzggqKquHDUkVXCqv6L1Mp9RjpyrdK4tsmp9Ypump,0.0001141,35.0,buy,0.00018596724833692,1.63,exact,0.0002121,53.4,6.0,
 2026-12-14T08:55:58Z,2026-12-14T08:37:52Z,Dumbell,AQe4teGpqWgxqKJQ3ZjygFFxNEX5kRFFL4EovrA5pump,2.763e-05,41.0,missing_candles,,,,,,6.0,no candle near C2
+2026-12-14T09:44:13Z,2026-12-14T09:37:56Z,DAUNTLESS,EjHFefFvbHHt8Fzq4DnTtMLQeXCWCkybkVS5m6DWUKYa,2.22e-05,11.0,reject_age,,,,,,,11.0 min old at pick

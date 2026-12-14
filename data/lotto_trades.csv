@@ -77,3 +77,6 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T07:57:51Z,lotto,SELL,bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins,9CGcXbNM1sLHxbZSbNHaDL58MafBrYBySbTCmWWHMi7V,141897,2.84e-05,4.03,0.20,rug (liquidity $102),-16.17
 2026-12-14T08:37:52Z,lotto,BUY,GCAT,4F3GzggqKquHDUkVXCqv6L1Mp9RjpyrdK4tsmp9Ypump,166521,0.0001141,20.00,1.00,"35 min old, liq $21,735, mcap $114,128",
 2026-12-14T08:37:52Z,lotto,BUY,Dumbell,AQe4teGpqWgxqKJQ3ZjygFFxNEX5kRFFL4EovrA5pump,687658,2.763e-05,20.00,1.00,"41 min old, liq $10,260, mcap $27,591",
+2026-12-14T09:37:56Z,lotto,BUY,snowball,6xk5fdddwWkzT2VwG27Ayh5avkBDENhBH4Ftj3q8pump,300111,6.331e-05,20.00,1.00,"44 min old, liq $15,509, mcap $63,252",
+2026-12-14T09:37:56Z,lotto,BUY,JEPA,2MQKK2bkQ2zxiS5gFHvSNAyniRDrZE3QLncZya34pump,363497,5.227e-05,20.00,1.00,"34 min old, liq $13,797, mcap $52,272",
+2026-12-14T09:37:56Z,lotto,BUY,DAUNTLESS,EjHFefFvbHHt8Fzq4DnTtMLQeXCWCkybkVS5m6DWUKYa,855856,2.22e-05,20.00,1.00,"11 min old, liq $10,272, mcap $22,207",

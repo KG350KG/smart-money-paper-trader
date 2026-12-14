@@ -623,7 +623,7 @@
    "tp1": true,
    "tp2": false,
    "entry_px": 2.9125e-05,
-   "peak_px": 0.000456
+   "peak_px": 0.00046758767060130956
   },
   "83MN9Y9Fkb8yjvbBuSssf7do6QS2FJquj5RRTQTkpump": {
    "symbol": "BROKCAT",
@@ -670,6 +670,36 @@
    "tp1": true,
    "tp2": false,
    "entry_px": 6.9074999999999995e-06,
+   "peak_px": 0.0
+  },
+  "6xk5fdddwWkzT2VwG27Ayh5avkBDENhBH4Ftj3q8pump": {
+   "symbol": "snowball",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 1.58275e-05,
+   "peak_px": 0.0
+  },
+  "2MQKK2bkQ2zxiS5gFHvSNAyniRDrZE3QLncZya34pump": {
+   "symbol": "JEPA",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 1.30675e-05,
+   "peak_px": 0.0
+  },
+  "EjHFefFvbHHt8Fzq4DnTtMLQeXCWCkybkVS5m6DWUKYa": {
+   "symbol": "DAUNTLESS",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 5.55e-06,
    "peak_px": 0.0
   },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
