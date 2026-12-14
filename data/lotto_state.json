@@ -650,6 +650,26 @@
    "entry_px": 1.15e-06,
    "peak_px": 0.0
   },
+  "4F3GzggqKquHDUkVXCqv6L1Mp9RjpyrdK4tsmp9Ypump": {
+   "symbol": "GCAT",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 2.8524999999999995e-05,
+   "peak_px": 0.0
+  },
+  "AQe4teGpqWgxqKJQ3ZjygFFxNEX5kRFFL4EovrA5pump": {
+   "symbol": "Dumbell",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 6.9074999999999995e-06,
+   "peak_px": 0.0
+  },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
    "symbol": "BRUME",
    "books": [
