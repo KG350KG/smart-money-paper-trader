@@ -27,10 +27,11 @@ jobs:
         run: python lotto_trader.py --data-dir data ${{ (inputs.mode == 'exits' || inputs.mode == 'confirm') && '--exits-only' || '' }} || echo "lotto run failed"
       - name: Lotto dip book (same tickets and exits; buys coins that survived their first dump)
         run: python lotto_trader.py --book lotto_dip --data-dir data ${{ (inputs.mode == 'exits' || inputs.mode == 'confirm') && '--exits-only' || '' }} || echo "lotto_dip run failed"
+      # B and C run their entry checks in every mode (incl. the 10-min exits runs) so decisions land soon after C2 closes
       - name: Lotto confirm book B (lotto's picks, only if they held 80% two candles later)
-        run: python lotto_trader.py --book lotto_confirm --data-dir data ${{ inputs.mode == 'exits' && '--exits-only' || '' }} || echo "lotto_confirm run failed"
+        run: python lotto_trader.py --book lotto_confirm --data-dir data || echo "lotto_confirm run failed"
       - name: Lotto early book C (B's entries, earlier partial sells)
-        run: python lotto_trader.py --book lotto_early --data-dir data ${{ inputs.mode == 'exits' && '--exits-only' || '' }} || echo "lotto_early run failed"
+        run: python lotto_trader.py --book lotto_early --data-dir data || echo "lotto_early run failed"
       - name: Commit results
         run: |
           git config user.name "paper-trader-bot"
