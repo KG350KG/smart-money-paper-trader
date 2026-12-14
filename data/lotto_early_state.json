@@ -1,6 +1,6 @@
 {
  "started": "2026-12-13T15:59:32Z",
- "runs": 47,
+ "runs": 48,
  "cash": 4900.0,
  "open": {
   "67f88ZPKkuKxbHU5JUPKiGJdGkPGwwWQT47MC6GRHV5Y": {
@@ -8,14 +8,14 @@
    "qty": 318738.4667002181,
    "entry_px": 5.961e-05,
    "peak_px": 5.961e-05,
-   "last_px": 1.72e-05,
+   "last_px": 1.475e-05,
    "cost_left": 20.0,
    "opened": "2026-12-13T18:19:10Z",
    "url": "",
    "hit": [],
    "qty0": 318738.4667002181,
    "missing": 0,
-   "checked_ts": 1797212020.571908
+   "checked_ts": 1797212570.731124
   },
   "2jNvcPWx4FqG7eFWoCCzEKfUqgSaym94KQ3CopoQpump": {
    "symbol": "xQc",
@@ -29,7 +29,7 @@
    "hit": [],
    "qty0": 162116.04095563138,
    "missing": 0,
-   "checked_ts": 1797212020.571908
+   "checked_ts": 1797212570.731124
   },
   "CfKa7btUGXoGtXf21JkorqwgMFd9kMTeJ5ZXr9Vbpump": {
    "symbol": "SI",
@@ -43,21 +43,21 @@
    "hit": [],
    "qty0": 162950.25728987993,
    "missing": 0,
-   "checked_ts": 1797212020.571908
+   "checked_ts": 1797212570.731124
   },
   "56TqELz3iQeV31Ka9gdpHuwTdbMFkM3L5vQUnnvypump": {
    "symbol": "WOT",
    "qty": 515324.1117439653,
    "entry_px": 3.687e-05,
    "peak_px": 6.0252876949029803e-05,
-   "last_px": 2.143e-05,
+   "last_px": 2.313e-05,
    "cost_left": 20.0,
    "opened": "2026-12-14T00:42:21Z",
    "url": "",
    "hit": [],
    "qty0": 515324.1117439653,
    "missing": 0,
-   "checked_ts": 1797212020.571908
+   "checked_ts": 1797212570.731124
   },
   "2ndLezp47MFFmvV7NNSQHMu9Sv654CXCNTARogTupump": {
    "symbol": "XMAS",
@@ -72,7 +72,7 @@
    "qty0": 150466.88008764898,
    "note": "entry repriced 2026-12-14: bad DexScreener quote 1.072e-06 replaced by the C2 candle close",
    "missing": 0,
-   "checked_ts": 1797212020.571908
+   "checked_ts": 1797212570.731124
   }
  },
  "fees": 5.0,

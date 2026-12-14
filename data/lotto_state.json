@@ -554,6 +554,16 @@
    "entry_px": 3.6075e-06,
    "peak_px": 0.0
   },
+  "3srTEghGDmFBnrAEE9VhJxPgQt87WZd3kKjDU9mopump": {
+   "symbol": "SOLAMAI",
+   "books": [
+    "lotto"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 7.5925000000000006e-06,
+   "peak_px": 0.0
+  },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
    "symbol": "BRUME",
    "books": [
