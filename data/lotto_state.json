@@ -615,11 +615,12 @@
   "7qiaDNLiPJadSkHmVDHaprqfvbCsCdiyojbgbhBRpump": {
    "symbol": "Thingy-Bob",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_dip"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 1.9415e-05,
+   "entry_px": 4.8525e-06,
    "peak_px": 0.0
   },
   "8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump": {
