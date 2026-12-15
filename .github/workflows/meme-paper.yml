@@ -15,7 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      # ref: main, not the dispatch-time commit: a run queued behind another (concurrency) must start from the
+      # state that run just pushed, or its commit conflicts on rebase and the whole run is lost
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Meme smart-wallet account ($2k) - PAUSED 2026-12-13 19:00 UTC, state kept; delete the if line to resume

@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }  # start from the latest pushed state, not the dispatch-time commit
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python paper_trader.py --data-dir data
