@@ -864,11 +864,13 @@
   "7hDkBt2HhcRJtMQrTVEVMY7XvJbekRrXxe1FbS39pump": {
    "symbol": "Pikku",
    "books": [
-    "lotto"
+    "lotto",
+    "lotto_confirm",
+    "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 1.71275e-05,
+   "entry_px": 1.134e-05,
    "peak_px": 0.0
   },
   "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump": {
