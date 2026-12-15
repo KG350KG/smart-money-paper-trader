@@ -87,8 +87,14 @@ for B, label in (("lotto", "lotto (A)"), ("lotto_dip", "lotto_dip (buys after th
         tk[a] = tk.get(a, 0.0) + p["qty"] * p["last_px"]
     best = max(tk.values()) if tk else 0.0
     ex = f", without best ticket ${pnl - best:+,.2f}" if len(tk) > 1 else ""
-    ok = "on track" if pnl > 0 and n >= 200 else ("profitable so far" if pnl > 0 else "not there yet")
-    out.append(f"- {label} (${cap/1000:g}k, $20 tickets): ${v:,.2f}, {no} open, {n}/200 tickets, P&L ${pnl:+,.2f} (${per:+,.2f} per ticket{ex}), {ok}")
+    # 2026-12-15: A and B closed to new tickets (open ones run out); lotto_dip and C stop at 50 tickets
+    goal = {"lotto_dip": 50, "lotto_early": 50}.get(B, 200)
+    ok = "on track" if pnl > 0 and n >= goal else ("profitable so far" if pnl > 0 else "not there yet")
+    if B in ("lotto", "lotto_confirm"):
+        ok = "CLOSED to new buys, open tickets running out"
+    elif n >= goal:
+        ok += f", reached {goal} tickets: no new buys"
+    out.append(f"- {label} (${cap/1000:g}k, $20 tickets): ${v:,.2f}, {no} open, {n}/{goal} tickets, P&L ${pnl:+,.2f} (${per:+,.2f} per ticket{ex}), {ok}")
 cl = os.path.join(d, "lotto_confirm_log.csv")
 if os.path.exists(cl):
     from collections import Counter

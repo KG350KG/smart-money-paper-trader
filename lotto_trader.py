@@ -47,6 +47,13 @@ DIP_CFG = dict(CFG, start_cash=5000.0, min_age_min=30, max_age_min=360, max_liq=
 #   30% at 5x, 20% at 10x, 10% at 20x, leaving a 15% runner; same 60% trail, rug and 7-day rules.
 CONFIRM_CFG = dict(CFG, min_age_at_pick=15, confirm_floor=0.80, late_after_min=20)
 EARLY_CFG = dict(CONFIRM_CFG, targets=[(2.5, 0.25), (5.0, 0.30), (10.0, 0.20), (20.0, 0.10)])
+# 2026-12-15 (Kevin approved): A and B are CLOSED to new tickets; their open tickets keep their normal exits.
+# A still scans and B still runs its 80% check, but as SIGNALS only (data/lotto_signals.csv,
+# data/lotto_confirm_signals.csv), because C copies B's entries and B follows A's picks.
+# lotto_dip and C keep buying until 50 tickets each, then stop too (open tickets keep running).
+CLOSED = {"lotto", "lotto_confirm"}
+MAX_TICKETS = {"lotto_dip": 50, "lotto_early": 50}
+SIG_COLS = ["ts", "portfolio", "side", "symbol", "token", "qty", "price", "notional_usd", "fee_usd", "reason", "pnl_usd"]
 BOOKS = {"lotto": CFG, "lotto_dip": DIP_CFG, "lotto_confirm": CONFIRM_CFG, "lotto_early": EARLY_CFG}
 
 
@@ -234,10 +241,14 @@ def confirm_entries(d, c, st, t, ts, open_ticket):
     now = t.timestamp()
     q = st.setdefault("pending", {})
     cur_ts = st.setdefault("cursor", st["started"])
-    ap_ = os.path.join(d, "lotto_trades.csv")
-    if os.path.exists(ap_):
-        for r in csv.DictReader(open(ap_)):
-            if r["side"] == "BUY" and r["portfolio"] == "lotto" and r["ts"] > cur_ts:
+    a_rows = []
+    for fn in ("lotto_trades.csv", "lotto_signals.csv"):  # A's real buys, then A's signal-only picks once closed
+        ap_ = os.path.join(d, fn)
+        if os.path.exists(ap_):
+            a_rows += list(csv.DictReader(open(ap_)))
+    if a_rows:
+        for r in a_rows:
+            if r["side"] in ("BUY", "SIGNAL") and r["portfolio"] == "lotto" and r["ts"] > cur_ts:
                 age = r["reason"].split(" min old")[0]
                 q[r["token"] + "|" + r["ts"]] = {"mint": r["token"], "symbol": r["symbol"], "a_ts": r["ts"],
                                                  "p0": float(r["price"]), "age_at_pick": float(age) if age.replace(".", "").isdigit() else None}
@@ -411,8 +422,13 @@ def main():
     # ---- buy new tickets
     notes = []
 
+    sig_rows = []
+
     def open_ticket(addr, sym, px, why, url=""):
         fee = c["ticket"] * c["cost"]; qty = (c["ticket"] - fee) / px
+        if B in CLOSED:  # closed to new tickets: record the entry as a signal for the books that follow it
+            sig_rows.append([ts, B, "SIGNAL", sym, addr, f"{qty:.6g}", f"{px:.6g}", "0.00", "0.00", why, ""])
+            return
         st["cash"] -= c["ticket"]; st["fees"] += fee; st["tickets"] += 1
         st["open"][addr] = {"symbol": sym, "qty": qty, "entry_px": px, "peak_px": px, "last_px": px,
                             "cost_left": c["ticket"], "opened": ts, "url": url, "hit": [], "qty0": qty}
@@ -422,11 +438,18 @@ def main():
         confirm_entries(d, c, st, t, ts, open_ticket)
     elif B == "lotto_early" and not a.exits_only:
         # exactly B's entries: copy lotto_confirm's buys at lotto_confirm's price
-        bp = os.path.join(d, "lotto_confirm_trades.csv")
+        b_rows = []
+        for fn in ("lotto_confirm_trades.csv", "lotto_confirm_signals.csv"):  # B's buys, then B's signals once closed
+            bp = os.path.join(d, fn)
+            if os.path.exists(bp):
+                b_rows += list(csv.DictReader(open(bp)))
+        b_rows.sort(key=lambda r: r["ts"])
         cur_ts = st.setdefault("cursor", st["started"])
-        if os.path.exists(bp):
-            for r in csv.DictReader(open(bp)):
-                if r["side"] == "BUY" and r["ts"] > cur_ts and r["token"] not in st["open"]:
+        if b_rows:
+            for r in b_rows:
+                if r["side"] in ("BUY", "SIGNAL") and r["ts"] > cur_ts and r["token"] not in st["open"]:
+                    if st["tickets"] >= MAX_TICKETS.get(B, 10**9):
+                        st["cursor"] = max(st["cursor"], r["ts"]); continue
                     if st["cash"] < c["ticket"]:
                         notes.append(f"no cash for {r['symbol']}"); continue
                     open_ticket(r["token"], r["symbol"], float(r["price"]), "same entry as lotto_confirm: " + r["reason"])
@@ -434,7 +457,7 @@ def main():
     if not a.exits_only and B in ("lotto", "lotto_dip"):
         bought_today = st["daily"].get(day, 0)
         room = min(c["max_new_per_run"], c["max_new_per_day"] - bought_today, c["max_open"] - len(st["open"]),
-                   int(st["cash"] // c["ticket"]))
+                   int(st["cash"] // c["ticket"]), MAX_TICKETS.get(B, 10**9) - st["tickets"])
         if room > 0:
             pool = mt.candidates(None)
             if B == "lotto_dip":  # older coins too: the ones the first lotto saw in recent runs
@@ -476,6 +499,11 @@ def main():
                     continue
                 px = float(p["priceUsd"]); fee = c["ticket"] * c["cost"]
                 qty = (c["ticket"] - fee) / px
+                if B in CLOSED:  # signal only: B (and through B, C) still follow A's picks
+                    sig_rows.append([ts, B, "SIGNAL", p["baseToken"]["symbol"], addr, f"{qty:.6g}", f"{px:.6g}",
+                                     "0.00", "0.00", why, ""])
+                    room -= 1
+                    continue
                 st["cash"] -= c["ticket"]; st["fees"] += fee; st["tickets"] += 1
                 st["open"][addr] = {"symbol": p["baseToken"]["symbol"], "qty": qty, "entry_px": px, "peak_px": px,
                                     "last_px": px, "cost_left": c["ticket"], "opened": ts, "url": p.get("url", ""),
@@ -491,6 +519,8 @@ def main():
     st["daily"] = {k: v for k, v in st["daily"].items() if k >= day[:8] + "01" or k == day}
 
     # ---- save
+    if sig_rows:
+        mt.append(os.path.join(d, f"{B}_signals.csv"), SIG_COLS, sig_rows)
     mt.append(os.path.join(d, f"{B}_trades.csv"),
               ["ts", "portfolio", "side", "symbol", "token", "qty", "price", "notional_usd", "fee_usd", "reason", "pnl_usd"], rows)
     held_v = sum(p["qty"] * p["last_px"] for p in st["open"].values())
