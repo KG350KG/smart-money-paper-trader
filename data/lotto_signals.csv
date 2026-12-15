@@ -1,2 +1,5 @@
 ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-15T01:37:57Z,lotto,SIGNAL,BERD,3NbKpTQhGQQfX4P3xXKxt4tkc55iBR8GKLimgvFnym2S,494534,3.842e-05,0.00,0.00,"42 min old, liq $12,806, mcap $38,422",
+2026-12-15T02:37:45Z,lotto,SIGNAL,LUCI,22jFpmMc5E5jHzry8ncTCSwd5UyMQ2mQguEy2pqHpump,645819,2.942e-05,0.00,0.00,"17 min old, liq $9,919, mcap $29,427",
+2026-12-15T02:37:45Z,lotto,SIGNAL,CSC,4Grbb8nHgJQytMp4HQGSHEFH3CUfYboenWC5jiX4STNK,175115,0.0001085,0.00,0.00,"10 min old, liq $21,143, mcap $108,565",
+2026-12-15T02:37:45Z,lotto,SIGNAL,Basilisk,2oa38LraV7FWTbF4vfiuAHvYMAgPoC6em4RuGPuvFYR3,1.81644e+06,1.046e-05,0.00,0.00,"42 min old, liq $6,434, mcap $10,468",

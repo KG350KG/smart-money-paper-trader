@@ -181,16 +181,6 @@
    "entry_px": 2.038e-05,
    "peak_px": 0.0
   },
-  "GhGTbUEdgr9jt94wcXnKuZRxYxkA6mTsQptqr9wwpump": {
-   "symbol": "DECINTERN",
-   "books": [
-    "lotto"
-   ],
-   "tp1": true,
-   "tp2": false,
-   "entry_px": 2.30875e-05,
-   "peak_px": 0.0
-  },
   "FXc6AYdyTTWEGFUSvuKwNXRRUqWqJ1maoSeAQCdVpump": {
    "symbol": "throwing",
    "books": [
@@ -821,12 +811,13 @@
    "symbol": "HAMX",
    "books": [
     "lotto",
+    "lotto_dip",
     "lotto_confirm",
     "lotto_early"
    ],
    "tp1": true,
    "tp2": false,
-   "entry_px": 3.86875e-05,
+   "entry_px": 1.77775e-05,
    "peak_px": 0.0
   },
   "Ary73sgj15mLkebtYr3hHCcu9q3FHt46eYudTwJNpump": {
