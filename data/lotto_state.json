@@ -640,16 +640,6 @@
    "entry_px": 2.65125e-05,
    "peak_px": 0.0
   },
-  "AQe4teGpqWgxqKJQ3ZjygFFxNEX5kRFFL4EovrA5pump": {
-   "symbol": "Dumbell",
-   "books": [
-    "lotto"
-   ],
-   "tp1": true,
-   "tp2": false,
-   "entry_px": 6.9074999999999995e-06,
-   "peak_px": 0.0
-  },
   "6xk5fdddwWkzT2VwG27Ayh5avkBDENhBH4Ftj3q8pump": {
    "symbol": "snowball",
    "books": [
@@ -901,6 +891,16 @@
    "tp1": true,
    "tp2": false,
    "entry_px": 4.3e-06,
+   "peak_px": 0.0
+  },
+  "3NbKpTQhGQQfX4P3xXKxt4tkc55iBR8GKLimgvFnym2S": {
+   "symbol": "BERD",
+   "books": [
+    "lotto_early"
+   ],
+   "tp1": true,
+   "tp2": false,
+   "entry_px": 6.542499999999999e-06,
    "peak_px": 0.0
   }
  }

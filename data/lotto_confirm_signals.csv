@@ -1,0 +1,2 @@
+ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
+2026-12-15T01:56:52Z,lotto_confirm,SIGNAL,BERD,3NbKpTQhGQQfX4P3xXKxt4tkc55iBR8GKLimgvFnym2S,363011,5.234e-05,0.00,0.00,"confirmed: 2nd candle closed at 1.53x of lotto's price, 60 min old",

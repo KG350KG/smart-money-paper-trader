@@ -103,3 +103,4 @@ ts,portfolio,side,symbol,token,qty,price,notional_usd,fee_usd,reason,pnl_usd
 2026-12-14T23:37:40Z,lotto,BUY,Hamsey,Ary73sgj15mLkebtYr3hHCcu9q3FHt46eYudTwJNpump,134561,0.0001412,20.00,1.00,"37 min old, liq $23,276, mcap $141,191",
 2026-12-14T23:37:40Z,lotto,BUY,HAMX,HWAZ8ny55YTUpwWCKWUZd4V8QbemXQPWS4vPFT3Upump,110209,0.0001724,20.00,1.00,"14 min old, liq $25,788, mcap $172,377",
 2026-12-15T00:37:41Z,lotto,BUY,Pikku,7hDkBt2HhcRJtMQrTVEVMY7XvJbekRrXxe1FbS39pump,277332,6.851e-05,20.00,1.00,"32 min old, liq $15,860, mcap $68,514",
+2026-12-15T01:50:16Z,lotto,SELL,Dumbell,AQe4teGpqWgxqKJQ3ZjygFFxNEX5kRFFL4EovrA5pump,687658,6.04e-07,0.42,0.02,rug (liquidity $812),-19.61
